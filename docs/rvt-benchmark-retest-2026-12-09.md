@@ -35,6 +35,9 @@ every BIMCraft count, refusal and diagnostic. Corrections and additions:
    when `--memory-limit` is set.
 7. School and Snowdon, not tested in WASM by the report, also open and export
    there with the same counts as native.
+8. **BIMCraft imports UNBC completely when given more time**: 25.8 minutes,
+   1.27 GiB peak, GLB and IFC exported. The benchmark's 300 s stop was a time
+   limit, not a memory or version failure.
 
 ## Inputs
 
@@ -266,12 +269,52 @@ benchmark's version) both DXF prints succeeded.
 Not retested: rvt-rs parameter JSONL counts, `rvt-schedule` CSVs, the native
 SVG plans and the IfcOpenShell tessellation samples.
 
-## BIMCraft (`f76d1858`) — paused, not built
+## BIMCraft (`IPedrax/BIMCraft` at `f76d1858`)
 
-The first `cargo build --release` was killed with SIGKILL while compiling
-`bimcraft-core` (memory pressure from parallel builds on a 15 GB machine);
-the second build was interrupted by a container restart. No BIMCraft claim has
-been retested yet. Rebuild with `-j1` or after other jobs finish.
+Built from source (`cargo build --release --locked -p bimcraft-cli`, 16 min
+with no other jobs running; the earlier SIGKILL was memory pressure from
+parallel builds). The benchmark used the CI artifact of the same commit. The
+benchmark's `run_benchmark.py` was rerun unchanged except for paths (now taken
+from `BIMCRAFT_ROOT` / `BIMCRAFT_CLI`), with its limits: 300 s, 3,072 MiB
+address space, 2 threads.
+
+| Model | Native inventory (total / placed / rooms) | Imported incl. levels | Rooms | GLB | IFC | Import time | Same as benchmark |
+|---|---:|---:|---:|---|---|---:|---|
+| rac | 1,220 / 893 / 14 | 482 | 11 | 456 meshes, 236,262 triangles | 7,866,107 bytes | 3.9 s | yes |
+| school | 8,990 / 7,693 / 91 | 5,580 | 53 | 5,486 meshes, 640,741 triangles | 22,645,571 bytes | 11.9 s | yes |
+| snowdon | 16,059 / 14,531 / 54 | 7,496 | 22 | refused: 3,285,860 > 1,600,000 triangles | 111,156,790 bytes, from saved BIMC (60.8 s, 1.83 GiB) | 86.7 s | yes (IFC 13 bytes longer, identical entity counts by type) |
+| unbc | 51,654 / 49,689 / 0 | not reached | — | — | — | killed at 300 s, 751 MiB | yes |
+
+Importer message counts (67 / 63 / 134) and IFC entity counts by type are
+identical to the benchmark on all three completed models; BIMC sizes differ by
+a few bytes. Original RVT hashes were unchanged after every run.
+
+| Claim | Retest | Verdict |
+|---|---|---|
+| Rooms 14→11, 91→53, 54→22, attributed to imported walls not enclosing the room box (no curtain walls / room separation lines) | same counts and messages | confirmed |
+| RAC: 10 openings narrowed, 2 skylights left out | same message, same IDs | confirmed |
+| Snowdon GLB refused at the hard-coded triangle cap; no CLI override | `MAX_TRIS = 1_600_000` in `crates/core/src/gltf.rs`; same refusal | confirmed |
+| Snowdon IFC can be exported separately from the saved BIMC | `bimcraft-cli convert` succeeded | confirmed |
+| UNBC import not finished within 300 s (not proof the version is unsupported) | killed at 300.06 s; inventory (`info`) succeeded in 2.3 s | confirmed |
+| CLI exports newly allocated BIMCraft IDs, not Revit IDs | GLB node names are BIMCraft IDs (`100006`…); 0 native IDs in RAC's GLB/IFC and Snowdon's IFC (School: 6 and 1 coincidental numeric matches) | confirmed |
+| Library exposes an origins map the CLI discards | `bimcraft_rvt::import_path_with_origins` exists (`crates/rvt/src/import.rs:241`); the CLI calls `import_path` (`apps/bimcraft-cli/src/revit.rs:39`) | confirmed |
+
+**New: UNBC completes with a longer limit.** Rerun with 1,800 s and 8 GiB
+(still 2 threads), the import, BIMC save, GLB and IFC exports all succeeded in
+1,549 s (25.8 min; 1,532 s of user CPU, so essentially single-threaded) at a
+peak of 1.27 GiB, well under the benchmark's 3 GiB cap: only the time budget
+stopped it before. Result: 37,801 imported objects including 13 levels (26,222
+components, 9,347 walls, 1,754 doors, 311 columns, 74 floors, 48 ceilings, 20
+roofs, 12 windows); GLB 35,970 meshes and 1,084,791 triangles (under the cap);
+IFC 81.9 MB. Its 126 importer messages include 18,062 mullions and 6,231
+curtain panels imported from their type shape without connectors, 7,514 walls
+kept as their saved graphics until edited, 1,818 curtain/storefront walls
+drawing nothing of their own, and several thousand zero-volume elements left
+out (`bimcraft/results/unbc-long/import-summary.json`). These are counts of
+BIMCraft objects, not a fidelity measure; no geometry comparison was run.
+
+Not retested: the IfcOpenShell audit of Snowdon's IFC (7,447 physical
+elements, no duplicate GlobalIds) and the GLB numeric validation.
 
 ## Reproduction
 
