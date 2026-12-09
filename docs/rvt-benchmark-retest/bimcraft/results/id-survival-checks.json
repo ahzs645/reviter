@@ -1,0 +1,109 @@
+{
+ "rac": {
+  "native_rooms": 14,
+  "native_inventory_total": 1220,
+  "native_placed": 893,
+  "native_detail_ids": 887,
+  "imported_categories": {
+   "ceiling": 2,
+   "component": 345,
+   "door": 11,
+   "floor": 8,
+   "footing": 23,
+   "level": 6,
+   "roof": 2,
+   "room": 11,
+   "structuralcolumn": 3,
+   "wall": 56,
+   "window": 15
+  },
+  "imported_total_incl_levels": 482,
+  "imported_rooms": 11,
+  "room_related_diagnostics": [
+   "3 rooms left out, the walls imported do not enclose its box (curtain walls and room separation lines are not imported) (ids 857279, 857545, 857552)"
+  ],
+  "glb_node_name_examples": [
+   "100006",
+   "100007",
+   "100008",
+   "100009",
+   "100010"
+  ],
+  "glb_node_extras_examples": [
+   "{\"category\": \"wall\", \"guid\": \"20dc260b-4e02-40f5-b154-3e9aee731df1\", \"id\": 100006}",
+   "{\"category\": \"wall\", \"guid\": \"8bdb4a70-84c0-4d64-b8ef-e54eece9ea07\", \"id\": 100007}",
+   "{\"category\": \"wall\", \"guid\": \"20fbe592-7e4f-468b-92e7-d0164307de5f\", \"id\": 100008}"
+  ],
+  "glb_numeric_tokens_matching_native_ids": 0,
+  "glb_numeric_tokens": 1588,
+  "ifc_numeric_string_tokens": 399,
+  "ifc_numeric_tokens_matching_native_ids": 0
+ },
+ "school": {
+  "native_rooms": 91,
+  "native_inventory_total": 8990,
+  "native_placed": 7693,
+  "native_detail_ids": 7687,
+  "imported_categories": {
+   "beam": 38,
+   "ceiling": 65,
+   "component": 4932,
+   "door": 83,
+   "floor": 16,
+   "level": 5,
+   "roof": 6,
+   "room": 53,
+   "shaft": 2,
+   "structuralcolumn": 176,
+   "wall": 180,
+   "window": 24
+  },
+  "imported_total_incl_levels": 5580,
+  "imported_rooms": 53,
+  "room_related_diagnostics": [
+   "38 rooms left out, the walls imported do not enclose its box (curtain walls and room separation lines are not imported) (ids 177304, 177305, 177315, 177318, 177320, 177321, 177329, 177330, \u2026)"
+  ],
+  "glb_node_name_examples": [
+   "100005",
+   "100008",
+   "100016",
+   "100017",
+   "100018"
+  ],
+  "glb_node_extras_examples": [
+   "{\"category\": \"wall\", \"guid\": \"50b60fae-1fc4-4f7c-894c-e12f37d66468\", \"id\": 100005}",
+   "{\"category\": \"wall\", \"guid\": \"788eef64-12cd-48d6-8212-c9d1089dc599\", \"id\": 100008}",
+   "{\"category\": \"wall\", \"guid\": \"e9ecea83-9e21-430f-90cc-a08892903677\", \"id\": 100016}"
+  ],
+  "glb_numeric_tokens_matching_native_ids": 6,
+  "glb_numeric_tokens": 13170,
+  "ifc_numeric_string_tokens": 5375,
+  "ifc_numeric_tokens_matching_native_ids": 1
+ },
+ "snowdon": {
+  "native_rooms": 54,
+  "native_inventory_total": 16059,
+  "native_placed": 14531,
+  "native_detail_ids": 14511,
+  "imported_categories": {
+   "ceiling": 71,
+   "column": 118,
+   "component": 5654,
+   "door": 133,
+   "floor": 217,
+   "level": 18,
+   "roof": 20,
+   "room": 22,
+   "shaft": 9,
+   "wall": 1128,
+   "window": 106
+  },
+  "imported_total_incl_levels": 7496,
+  "imported_rooms": 22,
+  "room_related_diagnostics": [
+   "32 rooms left out, the walls imported do not enclose its box (curtain walls and room separation lines are not imported) (ids 828508, 828515, 828518, 828521, 828534, 828537, 828540, 828548, \u2026)"
+  ],
+  "ifc_numeric_string_tokens": 6473,
+  "ifc_numeric_tokens_matching_native_ids": 0
+ }
+}

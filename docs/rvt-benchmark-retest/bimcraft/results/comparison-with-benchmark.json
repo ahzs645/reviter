@@ -1,0 +1,165 @@
+{
+ "rac": {
+  "retest": {
+   "native_total": 1220,
+   "native_placed": 893,
+   "native_rooms": 14,
+   "imported_total": 482,
+   "imported_rooms": 11,
+   "skipped_messages": 67,
+   "import_exit": 0,
+   "timed_out": false,
+   "seconds": 3.922,
+   "peak_rss_mib": 224.8,
+   "glb_mesh_instances": 456,
+   "glb_triangles": 236262,
+   "ifc_bytes": 7866107,
+   "ifc_entities": 14252,
+   "bimc_bytes": 21669477,
+   "stderr_tail": null
+  },
+  "benchmark": {
+   "native_total": 1220,
+   "native_placed": 893,
+   "native_rooms": 14,
+   "imported_total": 482,
+   "imported_rooms": 11,
+   "skipped_messages": 67,
+   "import_exit": 0,
+   "timed_out": false,
+   "seconds": 4.575,
+   "peak_rss_mib": 220.8,
+   "glb_mesh_instances": 456,
+   "glb_triangles": 236262,
+   "ifc_bytes": 7866107,
+   "ifc_entities": 14252,
+   "bimc_bytes": 21669469,
+   "stderr_tail": null
+  },
+  "differs": [
+   "bimc_bytes"
+  ]
+ },
+ "school": {
+  "retest": {
+   "native_total": 8990,
+   "native_placed": 7693,
+   "native_rooms": 91,
+   "imported_total": 5580,
+   "imported_rooms": 53,
+   "skipped_messages": 63,
+   "import_exit": 0,
+   "timed_out": false,
+   "seconds": 11.876,
+   "peak_rss_mib": 522.6,
+   "glb_mesh_instances": 5486,
+   "glb_triangles": 640741,
+   "ifc_bytes": 22645571,
+   "ifc_entities": 97886,
+   "bimc_bytes": 43033856,
+   "stderr_tail": null
+  },
+  "benchmark": {
+   "native_total": 8990,
+   "native_placed": 7693,
+   "native_rooms": 91,
+   "imported_total": 5580,
+   "imported_rooms": 53,
+   "skipped_messages": 63,
+   "import_exit": 0,
+   "timed_out": false,
+   "seconds": 14.044,
+   "peak_rss_mib": 504.9,
+   "glb_mesh_instances": 5486,
+   "glb_triangles": 640741,
+   "ifc_bytes": 22645571,
+   "ifc_entities": 97886,
+   "bimc_bytes": 43033871,
+   "stderr_tail": null
+  },
+  "differs": [
+   "bimc_bytes"
+  ]
+ },
+ "snowdon": {
+  "retest": {
+   "native_total": 16059,
+   "native_placed": 14531,
+   "native_rooms": 54,
+   "imported_total": 7496,
+   "imported_rooms": 22,
+   "skipped_messages": 134,
+   "import_exit": 1,
+   "timed_out": false,
+   "seconds": 86.668,
+   "peak_rss_mib": 1721.6,
+   "glb_mesh_instances": null,
+   "glb_triangles": null,
+   "ifc_bytes": 111156790,
+   "ifc_entities": 218444,
+   "bimc_bytes": 201113536,
+   "stderr_tail": null
+  },
+  "benchmark": {
+   "native_total": 16059,
+   "native_placed": 14531,
+   "native_rooms": 54,
+   "imported_total": 7496,
+   "imported_rooms": 22,
+   "skipped_messages": 134,
+   "import_exit": 1,
+   "timed_out": false,
+   "seconds": 110.697,
+   "peak_rss_mib": 1704.4,
+   "glb_mesh_instances": null,
+   "glb_triangles": null,
+   "ifc_bytes": 111156777,
+   "ifc_entities": 218444,
+   "bimc_bytes": 201113510,
+   "stderr_tail": null
+  },
+  "differs": [
+   "bimc_bytes",
+   "ifc_bytes"
+  ]
+ },
+ "unbc": {
+  "retest": {
+   "native_total": 51654,
+   "native_placed": 49689,
+   "native_rooms": 0,
+   "imported_total": null,
+   "imported_rooms": null,
+   "skipped_messages": null,
+   "import_exit": -9,
+   "timed_out": true,
+   "seconds": 300.062,
+   "peak_rss_mib": 751.5,
+   "glb_mesh_instances": null,
+   "glb_triangles": null,
+   "ifc_bytes": null,
+   "ifc_entities": null,
+   "bimc_bytes": null,
+   "stderr_tail": null
+  },
+  "benchmark": {
+   "native_total": 51654,
+   "native_placed": 49689,
+   "native_rooms": 0,
+   "imported_total": null,
+   "imported_rooms": null,
+   "skipped_messages": null,
+   "import_exit": -9,
+   "timed_out": true,
+   "seconds": 300.087,
+   "peak_rss_mib": 748.5,
+   "glb_mesh_instances": null,
+   "glb_triangles": null,
+   "ifc_bytes": null,
+   "ifc_entities": null,
+   "bimc_bytes": null,
+   "stderr_tail": null
+  },
+  "differs": []
+ }
+}

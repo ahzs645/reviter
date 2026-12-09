@@ -5,7 +5,36 @@ benchmark recorded). This document re-runs the benchmark from
 `rvt-benchmark-evidence.zip` (SHA-256
 `246eaf2d070fdf5eb2654e7487a519a126ca4aab5e1c9eb4f5d5b45225ebe04f`) on a
 separate Linux container, rebuilding every third-party tool from source at the
-recorded commit, and checks each claim of the report.
+recorded commit, and checks each claim of the report. It was completed in a
+second session after a container restart interrupted the first.
+
+## Summary
+
+Nearly every measured claim reproduces exactly: input hashes; Reviter, RvtIO,
+rvt-rs and BIMCraft counts; RvtIO outputs byte for byte; rvt-rs ID matches and
+5 cm bounds on all four models through two independent ID mappings; the UNBC
+WASM GLB byte for byte; rvt-prt sheet inventories and drawing statistics; and
+every BIMCraft count, refusal and diagnostic. Corrections and additions:
+
+1. **rvt-rs WASM does not reject unknown option names** (the report says it
+   does). `serde-wasm-bindgen` ignores keys it does not look up, so
+   `deny_unknown_fields` has no effect; a misspelled limit is silently ignored.
+2. **The UNBC wall 1734187 discrepancy is a build-target difference, not
+   native vs WASM.** A glibc native build matches WASM; a musl build (the
+   official CLI's target) reproduces the report's "native" vertices. It is the
+   only UNBC element whose bounds differ between builds; neither build
+   matches the reference.
+3. **Reviter's own geometry is about as accurate as RvtIO's** on matched IDs
+   (UNBC 99.3% within 5 cm against 99.6%). Its GLB writes feet, not metres,
+   and drops per-element ownership. 10 UNBC stair IDs are missing from its
+   element manifest even though their runs and landings are drawn.
+4. rvt-rs's weakest result is Snowdon (974 / 1,310 within 5 cm): every miss is
+   a Basic Wall whose length differs by 0.06–0.25 m.
+5. RvtIO's duplicated UNBC GlobalIds are 2 values each shared by 4 entities.
+6. rvt-prt mislabels a missing optional dependency (ezdxf) as "out of memory"
+   when `--memory-limit` is set.
+7. School and Snowdon, not tested in WASM by the report, also open and export
+   there with the same counts as native.
 
 ## Inputs
 
@@ -117,22 +146,125 @@ byte-identical to the benchmark's outputs on all four models.
 RvtIO's IFC is IFC2X3. Not re-tested: the regrouping follow-up for Top Rails /
 stairs and the write-check stages.
 
-## rvt-rs 0.29.0 and rvt-prt 0.2.0 — paused, partial
+## rvt-rs 0.29.0 (`4980cbef`) and rvt-prt 0.2.0 (`8f031c18`)
 
-Cloned `DrunkOnJava/rvt-rs` at `4980cbef` and `puzzbobb/rvt-prt` at
-`8f031c18`; github.com release downloads are refused by this environment's
-proxy, so everything is built from source (git clone and crates.io work).
+github.com release downloads are refused by this environment's proxy, so both
+were built from source at the recorded commits (rustc 1.97.0, `--locked`; Node 22.23.5):
+the native CLIs for `x86_64-unknown-linux-gnu`; `rvt-wasm` for
+`wasm32-unknown-unknown` with `wasm-bindgen` 0.2.118 (`--target nodejs`, the
+version in the lockfile); one extra `rvt-gltf` for
+`x86_64-unknown-linux-musl`, the target of the official CLI the report used;
+and the rvt-prt wheel with maturin (it pins `rvt = 0.28.0` from crates.io, as
+the report states). The benchmark's own commands and limits were used.
 
-- Native CLIs (`rvt-info`, `rvt-ifc`, `rvt-gltf`, `rvt-elements`,
-  `rvt-sheet`, `rvt-schedule`) built successfully.
-- Native IFC + GLB done for rac, school and snowdon (observations in
-  `docs/rvt-benchmark-retest/rvt-rs/results/native/`; IFC building elements
-  with geometry: 455, 5,597 and 6,102). **unbc not yet run.**
-- WASM build and rvt-prt (maturin) build were mid-compile when the container
-  restarted. Not yet tested: WASM open/GLB on rac and unbc (report: UNBC
-  ≈137 s, 2.10 GiB), the WASM API change, the 425 / 5,470 / 1,310 / 36,124 ID
-  matches, UNBC 35,237 within 5 cm, wall 1734187, and rvt-prt sheet listing
-  and RAC A102 / School A1 prints.
+### rvt-rs native
+
+| Model | Decoded records | Exported / with geometry / box bodies | IFC time, peak RSS | GLB bytes (= benchmark) |
+|---|---:|---:|---:|---:|
+| rac | 642 | 467 / 455 / 14 | 7.6 s, 310 MiB | 26,576,256 |
+| school | 5,819 | 5,631 / 5,597 / 30 | 11.0 s, 415 MiB | 58,241,440 |
+| snowdon | 6,367 | 6,180 / 6,102 / 141 | 47.4 s, 1,257 MiB | 245,342,408 |
+| unbc | 38,179 | 38,091 / 36,174 / 144 | 62.6 s, 1,542 MiB | 70,915,044 |
+
+`rvt-ifc` diagnostics are line-for-line the benchmark's apart from a few
+written-byte counts (School identical). UNBC reproduces every stated figure:
+13 storeys, 1,917 elements carried by their parts, 28,141 of 28,181 box bodies
+replaced from saved graphics (842,759 triangles), 527 Revit properties on 293
+elements and 38 types with 38 named parameters left out, a 227.5 MB IFC. Times
+are lower than the report's on this machine; they are single observations.
+
+### Identity and bounds (rvt-rs)
+
+| Model | Direct ID matches | Within 5 cm | Report | Verdict |
+|---|---:|---:|---|---|
+| rac | 425 / 444 | 388 | 425 / 388 | confirmed |
+| school | 5,470 / 5,473 | 5,416 | 5,470 / 5,416 | confirmed |
+| snowdon | 1,310 / 1,310 | 974 | 1,310 / 974 | confirmed |
+| unbc | 36,124 / 36,422 | 35,237 | 36,124 / 35,237 | confirmed |
+
+These were obtained twice: from the native GLB through the benchmark's
+`map_glb_source_ids.py` (IFC Name + type → Tag; every drawable node mapped,
+same counts as the benchmark), and independently from the WASM GLB through the
+model's entity table (`extras.entityIndex` → `BuildingElement.type_guid`). Both
+give the same numbers on every model. UNBC's 298 misses are the same set the
+report describes.
+
+Snowdon's 974 / 1,310 (74%) is the weakest bounds result of the readers
+(RvtIO 1,301). All 336 misses are Basic Walls (partitions, chase walls,
+rainscreen exterior walls) whose height and thickness agree but whose length
+differs by 0.06–0.25 m (median 0.13 m): consistent with wall-end join
+trimming, though the cause was not traced.
+
+### rvt-rs WebAssembly
+
+| Model | Open (geometry) | Scene + GLB | Counts vs native | GLB |
+|---|---:|---:|---|---|
+| rac | 13.0 s | 1.9 s | same | geometry buffer byte-identical to native |
+| school | 17.5 s | 5.6 s | same | geometry buffer byte-identical to native |
+| snowdon | 76.2 s | 14.3 s | same | 9 position arrays differ, no element bounds change |
+| unbc | 83.8 s | 11.2 s | same | **byte-identical to the benchmark's official WASM GLB** (`1f77926a…`) |
+
+The report tested only RAC and UNBC; School and Snowdon also open in WASM.
+Process peaks were 0.72 / 1.01 / 3.33 / 2.09 GiB (UNBC: report 2.10 GiB). The
+harness opened each model twice (see the next point), so whole-process times
+are not comparable with the report's.
+
+- **API change: confirmed.** `openRvtBytesWithDiagnosticsModeAndLimits` is
+  absent; `openRvtBytesWithDiagnosticsModeAndOpenLimits(bytes, mode, limits,
+  progress?)` is present.
+- **"Unknown fields throw": not confirmed.** `LimitsOptions` is declared
+  `deny_unknown_fields`, but `serde-wasm-bindgen` 0.6.5 deserialises a struct
+  by reading only the declared keys from the JS object, so extra keys are never
+  seen. `{ bogusOption: 1 }` opened every model normally. A misspelled option
+  (`maxInflatebytes`) is silently ignored and the default applies. The claim
+  appears only in the report text, not in any executed check. An adapter must
+  validate option names itself.
+- **Source identity via `type_guid`: confirmed** (every drawable node mapped;
+  counts above).
+
+### UNBC wall 1734187: a build-target difference, not native vs WASM
+
+| Build | Extent X / Y / Z (m) | Max error vs reference |
+|---|---|---:|
+| Autodesk reference | 2.022529 / 1.2 / 2.022528 | — |
+| native, `linux-gnu` (this retest) | 1.422528 / 1.2 / 1.422528 | 0.600 m |
+| native, `linux-musl` (this retest) | 1.510396 / 1.2 / 1.934660 | 0.512 m |
+| WASM (this retest = official) | 1.422528 / 1.2 / 1.422528 | 0.600 m |
+
+The musl build reproduces the report's "native" vertices exactly; the glibc
+build reproduces its WASM ones. The glibc output was identical over three runs,
+including at 4 threads. Across all of UNBC this is the **only** element whose
+bounds differ between the musl and glibc builds; glibc and WASM agree on every
+element's bounds (208 position arrays differ, 196 of them only in vertex
+order). So the report's finding is real, but it is a dependency on the
+compilation target (most likely floating-point library behaviour, not
+established), not a WASM defect. Neither result matches the reference.
+Evidence: `rvt-rs/results/unbc-wall-1734187-build-targets.json`.
+
+### rvt-prt
+
+| Claim | Retest | Verdict |
+|---|---|---|
+| Sheets discovered: 6 / 2 / 55 / 0 | 6 / 2 / 55 / 0 | confirmed |
+| RAC A102 PDF, DWFx, two plan DXFs | produced (9.1 s, 0.91 GiB for the PDF) | confirmed |
+| School A1 PDF, DWFx, one plan DXF | produced (9.4 s, 1.04 GiB) | confirmed |
+| PDF vector paths 648 / 1,854 | 648 / 1,854; same text counts and page sizes | confirmed |
+| DXFs reopen with 0 audit errors / fixes; DWFx parses | same entity counts, 0 / 0, same DWFx element counts | confirmed |
+
+The rendered pages (`rvt-prt/results/<model>/sample-sheet-preview.png`) show
+walls, doors, grids, room names and numbers, viewport titles and title blocks;
+there are no dimensions. RAC A102 also shows a stray `?` marker under the
+Level 1 viewport and overlapping Linen/Bath room labels on Level 2. No
+Revit-produced PDF exists for these sheets, so no accuracy is claimed.
+
+**New, minor:** DXF output needs the optional `rvt-prt[dxf]` extra (ezdxf).
+Without it, and with `--memory-limit` set, rvt-prt reports
+`out of memory within --memory-limit 4 GB (loading ezdxf)`: `cli.py` reports
+every `ImportError` as an out-of-memory error. With ezdxf 1.4.5 (the
+benchmark's version) both DXF prints succeeded.
+
+Not retested: rvt-rs parameter JSONL counts, `rvt-schedule` CSVs, the native
+SVG plans and the IfcOpenShell tessellation samples.
 
 ## BIMCraft (`f76d1858`) — paused, not built
 
@@ -140,21 +272,6 @@ The first `cargo build --release` was killed with SIGKILL while compiling
 `bimcraft-core` (memory pressure from parallel builds on a 15 GB machine);
 the second build was interrupted by a container restart. No BIMCraft claim has
 been retested yet. Rebuild with `-j1` or after other jobs finish.
-
-## Resuming
-
-Inputs: download the shared Drive folder again (or reuse a copy) and check
-the hashes against the evidence bundle's `inputs/manifest.json`. The evidence
-bundle is `rvt-benchmark-evidence.zip` on Drive. Remaining work, in order:
-
-1. rvt-rs: native unbc; build `rvt-wasm` for `wasm32-unknown-unknown` and run
-   rac/unbc in Node; run `docs/rvt-benchmark-retest/rvt-rs/compare_ids.py`
-   against the Autodesk references.
-2. rvt-prt: build the wheel with maturin; `list` all four models; print RAC
-   A102 and School A1; render and inspect the PDFs.
-3. BIMCraft: build `bimcraft-cli` at `-j1`; rerun the four models with the
-   benchmark's limits (300 s, 3,072 MiB, 2 threads) and one longer UNBC run.
-4. Replace the two "paused" sections above with claim-by-claim verdicts.
 
 ## Reproduction
 
@@ -164,4 +281,21 @@ Scripts and trimmed results are in `docs/rvt-benchmark-retest/`:
 - `reviter/glb_units.mjs`: per-triangle bounds and the unit test.
 - `reviter/stair_regroup.py`: attribution of the unmatched stairs.
 - `reviter/results/<model>/`: summary metrics, comparison and unit results.
-- `rvtio/`, `rvt-rs/`, `bimcraft/`: the harness and comparison scripts each tool's retest used. These were written in a scratch workspace, so adjust the paths before rerunning them.
+- `rvtio/`: harness (`RVTIO_RETEST_ROOT` names its workspace) and comparisons.
+- `rvt-rs/run_native.sh BIN_DIR IN_DIR OUT_DIR MODEL`: benchmark CLI arguments;
+  `wasm_run.mjs PKG_DIR INPUT OUT_DIR`: WASM run; `glb_elements.py` and
+  `compare_ids.py`: element bounds and ID/bounds comparison;
+  `idmap_from_mapper.py`: native mapping from the benchmark's
+  `map_glb_source_ids.py`; `glb_diff.py`: accessor-level GLB difference.
+  Results: `rvt-rs/results/{native,wasm}/<model>/` and
+  `rvt-rs/results/unbc-wall-1734187-build-targets.json`.
+- `rvt-prt/run.sh PRT_BIN IN_DIR OUT_DIR`: sheet inventory and sample prints;
+  results with drawing validation and previews in `rvt-prt/results/`.
+- `bimcraft/run_benchmark.py` (set `BIMCRAFT_ROOT`, `BIMCRAFT_CLI`),
+  `finish_exports.py`, `check_outputs.py`, `compare_to_benchmark.py`; results
+  in `bimcraft/results/`.
+
+Inputs are the 13 files of the shared Drive folder, checked against the
+evidence bundle's `inputs/manifest.json` (short names such as `rac.rvt` are
+the manifest's). Model outputs (GLB, IFC, BIMC, PDF) are not committed: they
+are reproducible from the scripts and too large for the repository.

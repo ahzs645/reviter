@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: run.sh label mode heapGiB
 set -u
-R=/tmp/claude-0/s/173251368089/scratchpad/rvtio-retest
+R=${RVTIO_RETEST_ROOT:?set RVTIO_RETEST_ROOT to the RvtIO retest workspace}
 L=$1; M=$2; H=${3:-4}
 D=$R/results/$L/$M; mkdir -p $D
 SRC=$R/inputs/$L.rvt

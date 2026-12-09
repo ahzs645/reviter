@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: summ.sh model stage evidenceStage
-R=/tmp/claude-0/s/173251368089/scratchpad/rvtio-retest; m=$1; st=$2; es=$3
+R=${RVTIO_RETEST_ROOT:?set RVTIO_RETEST_ROOT to the RvtIO retest workspace}; m=$1; st=$2; es=$3
 D=$R/results/$m/$st; cd $R
 cat $D/exit.txt; grep -E "Elapsed|Maximum resident" $D/time.txt; cmp -s $D/input-before.sha256 $D/input-after.sha256 && echo input-unchanged
 python3 -I -c "
