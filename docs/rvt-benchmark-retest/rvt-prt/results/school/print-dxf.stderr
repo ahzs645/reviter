@@ -1,0 +1,18 @@
+[   0.0 s  0.0 GB] opening /tmp/claude-0/s/457752245429/scratchpad/in/school.rvt
+[   0.5 s  0.2 GB] reading the sheets and their viewports
+[   0.5 s  0.2 GB] 1 sheet(s) to print; no linked models
+[   0.5 s  0.2 GB] reading levels
+[   0.5 s  0.2 GB] reading title blocks
+[   0.5 s  0.2 GB] reading annotations
+[   0.7 s  0.2 GB] reading MEP footprints
+[   0.7 s  0.2 GB] reading images
+[   0.7 s  0.2 GB] reading schedules
+[   0.7 s  0.2 GB] reading pens
+[   0.7 s  0.2 GB] reading grids
+[   0.7 s  0.2 GB] reading filled regions
+[   0.7 s  0.2 GB] reading room tags
+[   0.7 s  0.2 GB] reading visibility
+[   0.7 s  0.2 GB] reading detail levels
+[   0.7 s  0.2 GB] reading view filters
+[   0.7 s  0.2 GB] reading annotation families
+[   0.7 s  0.2 GB] model 1/1: school.rvt: meshes, patterns, saved graphics, stairs, phases

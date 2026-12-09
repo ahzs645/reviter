@@ -1,0 +1,151 @@
+{
+  "file_size": 70238715,
+  "streams": [
+    "BasicFileInfo",
+    "Contents",
+    "Formats/Latest",
+    "Global/ContentDocuments",
+    "Global/DocumentIncrementTable",
+    "Global/ElemTable",
+    "Global/History",
+    "Global/Latest",
+    "Global/PartitionTable",
+    "Partitions/325",
+    "ProjectInformation",
+    "RevitPreview4.0",
+    "TransmissionData"
+  ],
+  "version": 2027,
+  "build": "20260417_1515(x64)",
+  "original_path": "C:\\Users\\caleb\\OneDrive - Personal\\UNBC Revit Model\\UNBC Model - 2026-06-30 - FINAL (Fixed Library).rvt",
+  "guid": "7e867cd2-c870-46d7-a0d9-01f826e0fc24",
+  "locale": "ENU",
+  "partition_stream": "Partitions/325",
+  "partatom": null,
+  "class_name_count": 9241,
+  "class_name_sample": [
+    "A3PartyAImage",
+    "A3PartyObject",
+    "A3PartySECImage",
+    "A3PartySECJpeg",
+    "A47s",
+    "ACDMultiset",
+    "ACDPtrWrapper",
+    "ADTGridImportVocabulary",
+    "ADTGridTextLocation",
+    "ADoc",
+    "ADocWarnings",
+    "ADocument",
+    "AImage",
+    "APIAppInfo",
+    "APIEventHandlerStatus",
+    "APIVSTAMacroElem",
+    "APIVSTAMacroElemTracking",
+    "AProperties",
+    "AProperty",
+    "APropertyBoolean",
+    "APropertyDistance",
+    "APropertyDouble1",
+    "APropertyDouble2",
+    "APropertyDouble3",
+    "APropertyDouble4",
+    "APropertyDouble44",
+    "APropertyEnum",
+    "APropertyFloat",
+    "APropertyFloat3",
+    "APropertyInteger"
+  ],
+  "document": {
+    "revit_version": 2027,
+    "build": "20260417_1515(x64)",
+    "title": "UNBC Model - 2026-06-30 - FINAL (Fixed Library)",
+    "last_saved": "2026-06-30T08:54:58Z",
+    "worksharing": "Not enabled",
+    "workshared": false,
+    "username": null,
+    "central_model_path": null,
+    "last_save_path": "C:\\Users\\caleb\\OneDrive - Personal\\UNBC Revit Model\\UNBC Model - 2026-06-30 - FINAL (Fixed Library).rvt",
+    "document_guid": "7e867cd2-c870-46d7-a0d9-01f826e0fc24",
+    "document_increments": 326,
+    "locale": "ENU",
+    "single_user_cloud_model": false,
+    "properties": [
+      {
+        "key": "Worksharing",
+        "value": "Not enabled"
+      },
+      {
+        "key": "Username",
+        "value": ""
+      },
+      {
+        "key": "Central Model Path",
+        "value": ""
+      },
+      {
+        "key": "Format",
+        "value": "2027"
+      },
+      {
+        "key": "Build",
+        "value": "20260417_1515(x64)"
+      },
+      {
+        "key": "Last Save Path",
+        "value": "C:\\Users\\caleb\\OneDrive - Personal\\UNBC Revit Model\\UNBC Model - 2026-06-30 - FINAL (Fixed Library).rvt"
+      },
+      {
+        "key": "Open Workset Default",
+        "value": "3"
+      },
+      {
+        "key": "Project Spark File",
+        "value": "0"
+      },
+      {
+        "key": "Central Model Identity",
+        "value": "00000000-0000-0000-0000-000000000000"
+      },
+      {
+        "key": "Locale when saved",
+        "value": "ENU"
+      },
+      {
+        "key": "All Local Changes Saved To Central",
+        "value": "0"
+      },
+      {
+        "key": "Central model's version number corresponding to the last reload latest",
+        "value": "326"
+      },
+      {
+        "key": "Central model's episode GUID corresponding to the last reload latest",
+        "value": "7e867cd2-c870-46d7-a0d9-01f826e0fc24"
+      },
+      {
+        "key": "Unique Document GUID",
+        "value": "7e867cd2-c870-46d7-a0d9-01f826e0fc24"
+      },
+      {
+        "key": "Unique Document Increments",
+        "value": "326"
+      },
+      {
+        "key": "Model Identity",
+        "value": "00000000-0000-0000-0000-000000000000"
+      },
+      {
+        "key": "IsSingleUserCloudModel",
+        "value": "False"
+      },
+      {
+        "key": "Author",
+        "value": "Autodesk Revit"
+      },
+      {
+        "key": "ClientAppName",
+        "value": "RevitApplication"
+      }
+    ]
+  }
+}

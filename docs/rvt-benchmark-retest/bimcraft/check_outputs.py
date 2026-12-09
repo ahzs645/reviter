@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Per-model checks on retest outputs: rooms native vs imported, source-ID survival in GLB/IFC."""
-import json, re, struct, sys, collections
+import collections, json, os, re, struct, sys
 from pathlib import Path
 
-ROOT = Path('/tmp/claude-0/s/173251368089/scratchpad/bimcraft-retest')
+ROOT = Path(os.environ['BIMCRAFT_ROOT'])
 out = {}
 for model in sys.argv[1:]:
     folder = ROOT / 'results' / model

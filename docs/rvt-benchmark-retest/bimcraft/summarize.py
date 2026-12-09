@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 import csv
+import os
 import json
 import re
 from pathlib import Path
 
-ROOT=Path('/tmp/claude-0/s/173251368089/scratchpad/bimcraft-retest')
+ROOT = Path(os.environ['BIMCRAFT_ROOT'])
 rows=[]
 details={}
 for model in ['rac','school','snowdon','unbc','unbc-retry']:

@@ -1,0 +1,11 @@
+rvt-ifc: 28141 of 28181 bounding-box bodies drawn from their saved graphics (842759 triangles); 4 kept their box, their saved graphics not decoding whole
+rvt-ifc: 3 of 444 walls that embed a curtain wall drawn from their saved graphics, Revit having raised their base; 0 kept their body, their saved graphics not decoding whole
+rvt-ifc: Revit property sets on 293 elements and 38 types, and type sets on 0 elements of types with no type object (527 properties, 38 named parameters left out)
+rvt-ifc: wrote 227498276 bytes to /tmp/claude-0/s/457752245429/scratchpad/out/native/unbc/model.ifc
+rvt-ifc: 38091 building element(s), 36174 with geometry and 1917 carried by their parts, on 13 storey(s)
+  19661 IfcMember, 7529 IfcWall, 6240 IfcPlate, 1912 IfcDoor, 1835 IfcCurtainWall, 311 IfcColumn, and 8 more type(s)
+  144 of the bodies are their element record's bounding box: placed and sized, shape not decoded
+  left out as Revit's own export leaves them out: 2 without a 3D body
+rvt-ifc: readiness geometry (score 1.00)
+rvt-ifc: wrote diagnostics 535033 bytes to /tmp/claude-0/s/457752245429/scratchpad/out/native/unbc/diagnostics.json
+rvt-ifc: wrote observation (117696 bytes) to /tmp/claude-0/s/457752245429/scratchpad/out/native/unbc/observation.json

@@ -1,0 +1,222 @@
+[
+  {
+    "number": "A001",
+    "name": "Title Sheet",
+    "size_in": [
+      33.17,
+      23.35
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Kitchen",
+        "scale": "12\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Living Room",
+        "scale": "12\" = 1'-0\""
+      },
+      {
+        "detail": "3",
+        "view": "Section Perspective",
+        "scale": "12\" = 1'-0\""
+      },
+      {
+        "detail": "4",
+        "view": "From Yard",
+        "scale": "12\" = 1'-0\""
+      },
+      {
+        "detail": "5",
+        "view": "Approach",
+        "scale": "12\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A001",
+      "Sheet Name": "Title Sheet",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "11/16/12",
+      "Drawn By": "SM",
+      "Checked By": "JLH",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "A101",
+    "name": "Site Plan",
+    "size_in": [
+      33.17,
+      23.35
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Site",
+        "scale": "1 : 200"
+      },
+      {
+        "detail": "2",
+        "view": "Solar Analysis",
+        "scale": "1 : 500"
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A101",
+      "Sheet Name": "Site Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "11/16/12",
+      "Drawn By": "SM",
+      "Checked By": "JLH",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "A102",
+    "name": "Plans",
+    "size_in": [
+      33.17,
+      23.35
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Level 1",
+        "scale": "1 : 100"
+      },
+      {
+        "detail": "2",
+        "view": "Level 2",
+        "scale": "1 : 100"
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A102",
+      "Sheet Name": "Plans",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "07/24/12",
+      "Drawn By": "SM",
+      "Checked By": "JLH",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "A103",
+    "name": "Elevations/Sections",
+    "size_in": [
+      33.17,
+      23.35
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "South",
+        "scale": "1 : 100"
+      },
+      {
+        "detail": "3",
+        "view": "Longitudinal Section",
+        "scale": "1 : 100"
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A103",
+      "Sheet Name": "Elevations/Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "11/15/12",
+      "Drawn By": "SM",
+      "Checked By": "JLH",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "A104",
+    "name": "Elev./Sec./Det.",
+    "size_in": [
+      33.17,
+      23.35
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Building Section",
+        "scale": "1 : 100"
+      },
+      {
+        "detail": "2",
+        "view": "West",
+        "scale": "1 : 100"
+      },
+      {
+        "detail": "3",
+        "view": "Typ. Wall Section",
+        "scale": "1 : 20"
+      },
+      {
+        "detail": "4",
+        "view": "Typical Wall Roof Connection",
+        "scale": "1 : 10"
+      },
+      {
+        "detail": "5",
+        "view": "Typical Floor Wall Connection",
+        "scale": "1 : 10"
+      },
+      {
+        "detail": "6",
+        "view": "Typical Foundation Detail",
+        "scale": "1 : 10"
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A104",
+      "Sheet Name": "Elev./Sec./Det.",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "07/30/12",
+      "Drawn By": "SM",
+      "Checked By": "JLH",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "A105",
+    "name": "Elev./ Stair Sections",
+    "size_in": [
+      33.17,
+      23.35
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Stair Section",
+        "scale": "1 : 50"
+      },
+      {
+        "detail": "3",
+        "view": "East",
+        "scale": "1 : 100"
+      },
+      {
+        "detail": "4",
+        "view": "Main Stair Detail",
+        "scale": "1 : 20"
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A105",
+      "Sheet Name": "Elev./ Stair Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "11/15/12",
+      "Drawn By": "SM",
+      "Checked By": "JLH",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  }
+]

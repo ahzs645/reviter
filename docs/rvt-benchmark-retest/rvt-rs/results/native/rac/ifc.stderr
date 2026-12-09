@@ -2,11 +2,11 @@ rvt-ifc: the project's last phase holds no room, so the 14 room(s) of "Working D
 rvt-ifc: 349 of 379 bounding-box bodies drawn from their saved graphics (808231 triangles); 9 kept their box, their saved graphics not decoding whole
 rvt-ifc: 0 of 1 walls that embed a curtain wall drawn from their saved graphics, Revit having raised their base; 0 kept their body, their saved graphics not decoding whole
 rvt-ifc: Revit property sets on 34 elements and 39 types, and type sets on 0 elements of types with no type object (605 properties, 35 named parameters left out)
-rvt-ifc: wrote 33208063 bytes to out/native/rac/model.ifc
+rvt-ifc: wrote 33208063 bytes to /tmp/claude-0/s/457752245429/scratchpad/out/native/rac/model.ifc
 rvt-ifc: 467 building element(s), 455 with geometry and 12 carried by their parts, on 6 storey(s)
   144 IfcMember, 65 IfcBuildingElementProxy, 47 IfcWall, 44 IfcPlate, 34 IfcSlab, 32 IfcFurniture, and 13 more type(s)
   14 of the bodies are their element record's bounding box: placed and sized, shape not decoded
   left out as Revit's own export leaves them out: 3 without a 3D body
 rvt-ifc: readiness geometry (score 1.00)
-rvt-ifc: wrote diagnostics 51784 bytes to out/native/rac/diagnostics.json
-rvt-ifc: wrote observation (7104 bytes) to out/native/rac/observation.json
+rvt-ifc: wrote diagnostics 51784 bytes to /tmp/claude-0/s/457752245429/scratchpad/out/native/rac/diagnostics.json
+rvt-ifc: wrote observation (7104 bytes) to /tmp/claude-0/s/457752245429/scratchpad/out/native/rac/observation.json

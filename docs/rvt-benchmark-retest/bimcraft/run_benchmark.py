@@ -12,8 +12,9 @@ import struct
 import subprocess
 import time
 
-ROOT = Path('/tmp/claude-0/s/173251368089/scratchpad/bimcraft-retest')
-CLI = Path('/tmp/claude-0/s/173251368089/scratchpad/bimcraft-retest/src/target/release/bimcraft-cli')
+# Set BIMCRAFT_ROOT (results go to $BIMCRAFT_ROOT/results) and BIMCRAFT_CLI (built bimcraft-cli).
+ROOT = Path(os.environ['BIMCRAFT_ROOT'])
+CLI = Path(os.environ['BIMCRAFT_CLI'])
 
 def sha256(path):
     with Path(path).open('rb') as f:

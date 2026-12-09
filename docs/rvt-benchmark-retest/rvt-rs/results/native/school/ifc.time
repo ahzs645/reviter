@@ -1,21 +1,21 @@
-	Command being timed: "target-native/release/rvt-ifc in/school.rvt -o out/native/school/model.ifc --mode geometry --revit-property-sets --diagnostics out/native/school/diagnostics.json --export-decisions --observation out/native/school/observation.json"
-	User time (seconds): 8.04
-	System time (seconds): 0.32
-	Percent of CPU this job got: 101%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.25
+	Command being timed: "/tmp/claude-0/s/457752245429/scratchpad/src/rvt-rs/target/release/rvt-ifc /tmp/claude-0/s/457752245429/scratchpad/in/school.rvt -o /tmp/claude-0/s/457752245429/scratchpad/out/native/school/model.ifc --mode geometry --revit-property-sets --diagnostics /tmp/claude-0/s/457752245429/scratchpad/out/native/school/diagnostics.json --export-decisions --observation /tmp/claude-0/s/457752245429/scratchpad/out/native/school/observation.json"
+	User time (seconds): 11.16
+	System time (seconds): 0.44
+	Percent of CPU this job got: 105%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.01
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 427944
+	Maximum resident set size (kbytes): 425080
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 156292
-	Voluntary context switches: 90
-	Involuntary context switches: 542
+	Minor (reclaiming a frame) page faults: 155698
+	Voluntary context switches: 407
+	Involuntary context switches: 392
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 162096
+	File system outputs: 162032
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

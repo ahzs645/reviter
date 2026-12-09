@@ -1,0 +1,12 @@
+{
+ "counts": {
+  "drawable_nodes": 6053,
+  "drawable_nodes_with_verified_id": 6053,
+  "unique_verified_drawable_ids": 5597,
+  "all_nodes": 6087
+ },
+ "evidence_counts": {
+  "source_defined_space_name_confirmed_by_ifc_elementid_property": 116,
+  "exact_ifc_type_and_name_to_tag": 5937
+ }
+}

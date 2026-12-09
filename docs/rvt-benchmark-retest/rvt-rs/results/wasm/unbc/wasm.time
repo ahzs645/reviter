@@ -1,0 +1,23 @@
+	Command being timed: "node --max-old-space-size=2560 /home/user/reviter/docs/rvt-benchmark-retest/rvt-rs/wasm_run.mjs /tmp/claude-0/s/457752245429/scratchpad/wasm-pkg /tmp/claude-0/s/457752245429/scratchpad/in/unbc.rvt /tmp/claude-0/s/457752245429/scratchpad/out/wasm/unbc"
+	User time (seconds): 189.40
+	System time (seconds): 2.11
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:05.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2193420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 729581
+	Voluntary context switches: 15170
+	Involuntary context switches: 12077
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 156200
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

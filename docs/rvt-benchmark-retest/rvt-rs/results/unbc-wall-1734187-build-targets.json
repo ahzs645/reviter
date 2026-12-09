@@ -1,0 +1,222 @@
+{
+ "element": "1734187 Basic Wall:Interior Wall - 700mm",
+ "extent_metres": {
+  "autodesk_reference": [
+   2.022529,
+   1.2,
+   2.022528
+  ],
+  "native_x86_64-unknown-linux-gnu": [
+   1.422528,
+   1.2,
+   1.422528
+  ],
+  "native_x86_64-unknown-linux-musl": [
+   1.510396,
+   1.2,
+   1.93466
+  ],
+  "wasm32-unknown-unknown": [
+   1.422528,
+   1.2,
+   1.422528
+  ]
+ },
+ "benchmark_reported": {
+  "native_official_musl_cli": [
+   1.510396,
+   1.2,
+   1.93466
+  ],
+  "wasm_official": [
+   1.422528,
+   1.2,
+   1.422528
+  ]
+ },
+ "glb_sha256": {
+  "gnu": "75953d8593e7cd67e68fef196abcf3777e054dd9472660fc4d0951adf8743db0",
+  "musl": "82af1f14379f1df1fd661b464722e9521695c70fc3d44184cfbcdc5175f4733e",
+  "wasm": "1f77926a2ae12ae04907a878eb98b9295b03c4d1806bd20ba185ece93dc30b56"
+ },
+ "benchmark_official_wasm_glb_sha256": "1f77926a2ae12ae04907a878eb98b9295b03c4d1806bd20ba185ece93dc30b56",
+ "gnu_vs_wasm": {
+  "accessors": 71800,
+  "differing": 208,
+  "differing_position_accessors": 208,
+  "position_diff_gt_1mm_m": 196,
+  "largest_position_change_feet": 85.54889678955078,
+  "largest_at_nodes": [
+   [
+    8586,
+    "Basic Wall:Interior Wall - 120mm:2258978"
+   ]
+  ],
+  "top": [
+   [
+    [
+     [
+      8586,
+      "Basic Wall:Interior Wall - 120mm:2258978"
+     ]
+    ],
+    26.0753
+   ],
+   [
+    [
+     [
+      4647,
+      "Basic Wall:Interior Wall - 120mm:1501349"
+     ]
+    ],
+    23.52
+   ],
+   [
+    [
+     [
+      3909,
+      "Basic Wall:Interior Wall - 200mm:1327845"
+     ]
+    ],
+    22.88
+   ],
+   [
+    [
+     [
+      4438,
+      "Basic Wall:Interior Wall - 400mm:1500975"
+     ]
+    ],
+    16.6897
+   ],
+   [
+    [
+     [
+      3967,
+      "Basic Wall:Interior Wall - 300mm:1351472"
+     ]
+    ],
+    14.6715
+   ],
+   [
+    [
+     [
+      1155,
+      "Basic Wall:Interior Wall - 300mm:505839"
+     ]
+    ],
+    14.125
+   ],
+   [
+    [
+     [
+      3452,
+      "Basic Wall:Interior Wall - 120mm:1120293"
+     ]
+    ],
+    13.7585
+   ],
+   [
+    [
+     [
+      4669,
+      "Basic Wall:Interior Wall - 120mm:1501388"
+     ]
+    ],
+    13.6803
+   ]
+  ]
+ },
+ "gnu_vs_musl": {
+  "accessors": 71800,
+  "differing": 244,
+  "differing_position_accessors": 244,
+  "position_diff_gt_1mm_m": 232,
+  "largest_position_change_feet": 85.54889678955078,
+  "largest_at_nodes": [
+   [
+    8586,
+    "Basic Wall:Interior Wall - 120mm:2258978"
+   ]
+  ],
+  "top": [
+   [
+    [
+     [
+      8586,
+      "Basic Wall:Interior Wall - 120mm:2258978"
+     ]
+    ],
+    26.0753
+   ],
+   [
+    [
+     [
+      4647,
+      "Basic Wall:Interior Wall - 120mm:1501349"
+     ]
+    ],
+    23.52
+   ],
+   [
+    [
+     [
+      3909,
+      "Basic Wall:Interior Wall - 200mm:1327845"
+     ]
+    ],
+    22.88
+   ],
+   [
+    [
+     [
+      6625,
+      "Basic Wall:Interior Wall - 225mm:1779114"
+     ]
+    ],
+    22.7785
+   ],
+   [
+    [
+     [
+      4438,
+      "Basic Wall:Interior Wall - 400mm:1500975"
+     ]
+    ],
+    16.6897
+   ],
+   [
+    [
+     [
+      3967,
+      "Basic Wall:Interior Wall - 300mm:1351472"
+     ]
+    ],
+    14.6715
+   ],
+   [
+    [
+     [
+      1155,
+      "Basic Wall:Interior Wall - 300mm:505839"
+     ]
+    ],
+    14.125
+   ],
+   [
+    [
+     [
+      3887,
+      "Basic Wall:Interior Wall - 415mm:1327252"
+     ]
+    ],
+    13.812
+   ]
+  ]
+ },
+ "element_bounds_changed_gnu_vs_wasm": 0,
+ "element_bounds_changed_gnu_vs_musl": [
+  "1734187"
+ ],
+ "gnu_determinism": "three gnu runs (RAYON 2,2,4 threads) gave identical GLB bytes"
+}

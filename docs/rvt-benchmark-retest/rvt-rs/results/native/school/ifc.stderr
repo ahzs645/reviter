@@ -1,10 +1,10 @@
 rvt-ifc: 5186 of 5219 bounding-box bodies drawn from their saved graphics (1525767 triangles); 0 kept their box, their saved graphics not decoding whole
 rvt-ifc: 0 of 1 walls that embed a curtain wall drawn from their saved graphics, Revit having raised their base; 0 kept their body, their saved graphics not decoding whole
 rvt-ifc: Revit property sets on 47 elements and 28 types, and type sets on 0 elements of types with no type object (391 properties, 5 named parameters left out)
-rvt-ifc: wrote 82885738 bytes to out/native/school/model.ifc
+rvt-ifc: wrote 82885738 bytes to /tmp/claude-0/s/457752245429/scratchpad/out/native/school/model.ifc
 rvt-ifc: 5631 building element(s), 5597 with geometry and 34 carried by their parts, on 5 storey(s)
   3276 IfcMember, 1349 IfcPlate, 176 IfcColumn, 146 IfcWall, 116 IfcSpace, 112 IfcBuildingElementProxy, and 11 more type(s)
   30 of the bodies are their element record's bounding box: placed and sized, shape not decoded
 rvt-ifc: readiness geometry (score 1.00)
-rvt-ifc: wrote diagnostics 52011 bytes to out/native/school/diagnostics.json
-rvt-ifc: wrote observation (11780 bytes) to out/native/school/observation.json
+rvt-ifc: wrote diagnostics 52011 bytes to /tmp/claude-0/s/457752245429/scratchpad/out/native/school/diagnostics.json
+rvt-ifc: wrote observation (11780 bytes) to /tmp/claude-0/s/457752245429/scratchpad/out/native/school/observation.json

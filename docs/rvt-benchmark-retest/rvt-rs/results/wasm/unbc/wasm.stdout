@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "stages": [
+    [
+      "quickSummary",
+      "0.16"
+    ],
+    [
+      "open_geometry",
+      "83.85"
+    ],
+    [
+      "buildSceneGraph",
+      "6.22"
+    ],
+    [
+      "modelToGlb",
+      "5.02"
+    ]
+  ],
+  "glb_bytes": 70915048,
+  "decoded": 38179,
+  "exported": 38091,
+  "geometry": 36174
+}

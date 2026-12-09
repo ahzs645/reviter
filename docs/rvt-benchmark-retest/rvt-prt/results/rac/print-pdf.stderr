@@ -1,0 +1,58 @@
+[   0.0 s  0.0 GB] opening /tmp/claude-0/s/457752245429/scratchpad/in/rac.rvt
+[   0.4 s  0.2 GB] reading the sheets and their viewports
+[   0.4 s  0.2 GB] 1 sheet(s) to print; no linked models
+[   0.4 s  0.2 GB] reading levels
+[   0.4 s  0.2 GB] reading title blocks
+[   0.4 s  0.2 GB] reading annotations
+[   0.4 s  0.2 GB]   building the tags cache of rac.rvt (once per file or decoder change)
+[   0.5 s  0.2 GB]   building the text_notes cache of rac.rvt (once per file or decoder change)
+[   0.5 s  0.2 GB]   building the detail_curves cache of rac.rvt (once per file or decoder change)
+[   0.6 s  0.2 GB] reading MEP footprints
+[   0.6 s  0.2 GB]   building the footprints cache of rac.rvt (once per file or decoder change)
+[   0.6 s  0.2 GB]   building the gelements cache of rac.rvt (once per file or decoder change)
+[   0.6 s  0.2 GB]   building the style_categories cache of rac.rvt (once per file or decoder change)
+[   0.6 s  0.2 GB]   building the element_systems cache of rac.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB] reading images
+[   0.7 s  0.2 GB]   building the placed_images cache of rac.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB] reading schedules
+[   0.7 s  0.2 GB] reading pens
+[   0.7 s  0.2 GB]   building the pen_table cache of rac.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB]   building the category_pens cache of rac.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB]   building the category_colours cache of rac.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB]   building the style_colours cache of rac.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB]   building the style_dashes cache of rac.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB]   building the line_patterns cache of rac.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB]   building the phases_project cache of rac.rvt (once per file or decoder change)
+[   0.8 s  0.2 GB]   building the phases_elements cache of rac.rvt (once per file or decoder change)
+[   0.9 s  0.2 GB]   building the datums cache of rac.rvt (once per file or decoder change)
+[   0.9 s  0.2 GB] reading grids
+[   1.1 s  0.2 GB]   building the grids_read cache of rac.rvt (once per file or decoder change)
+[   1.1 s  0.2 GB]   building the plan_view_ids cache of rac.rvt (once per file or decoder change)
+[   1.1 s  0.2 GB]   building the grid_types cache of rac.rvt (once per file or decoder change)
+[   2.0 s  0.6 GB] reading filled regions
+[   2.0 s  0.6 GB] reading room tags
+[   2.0 s  0.6 GB]   building the room_tags cache of rac.rvt (once per file or decoder change)
+[   2.1 s  0.6 GB]   building the spaces_read cache of rac.rvt (once per file or decoder change)
+[   2.1 s  0.6 GB]   building the tag_style cache of rac.rvt (once per file or decoder change)
+[   2.1 s  0.6 GB] reading visibility
+[   2.1 s  0.6 GB] reading detail levels
+[   2.1 s  0.6 GB]   building the view_int_params cache of rac.rvt (once per file or decoder change)
+[   2.1 s  0.6 GB] reading view filters
+[   2.1 s  0.6 GB]   building the hidden_filters cache of rac.rvt (once per file or decoder change)
+[   2.1 s  0.6 GB] reading annotation families
+[   2.1 s  0.6 GB]   building the sheet_annotations cache of rac.rvt (once per file or decoder change)
+[   2.1 s  0.6 GB]   building the instance_transforms cache of rac.rvt (once per file or decoder change)
+[   2.4 s  0.6 GB] model 1/1: rac.rvt: meshes, patterns, saved graphics, stairs, phases
+[   2.4 s  0.6 GB]   building the saved_graphics cache of rac.rvt (once per file or decoder change)
+[   5.4 s  0.6 GB]   building the nested_visibility cache of rac.rvt (once per file or decoder change)
+[   5.6 s  0.6 GB]   meshing rac.rvt (once per file: cached in out/links)
+[   5.9 s  0.6 GB]   building the categories_by_name cache of rac.rvt (once per file or decoder change)
+[   5.9 s  0.5 GB]   building the family_items cache of rac.rvt (once per file or decoder change)
+[   5.9 s  0.6 GB]   building the rails cache of rac.rvt (once per file or decoder change)
+[   5.9 s  0.6 GB]   building the model_curves cache of rac.rvt (once per file or decoder change)
+[   5.9 s  0.6 GB]   building the cut_patterns cache of rac.rvt (once per file or decoder change)
+[   5.9 s  0.6 GB]   building the stair_runs cache of rac.rvt (once per file or decoder change)
+[   6.0 s  0.6 GB] drawing 1 sheet(s), up to 1 at a time
+[   6.3 s  0.5 GB]   building the image_f4bf4723648155c6 cache of rac.rvt (once per file or decoder change)
+[   8.8 s] sheet A102 drawn (1/1)
+[   8.8 s  0.6 GB] writing /tmp/claude-0/s/457752245429/scratchpad/out/prt/rac/sample-sheet.pdf

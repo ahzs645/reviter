@@ -1,0 +1,15 @@
+{
+ "summary": {
+  "referenceIds": 1310,
+  "candidateIds": 6027,
+  "directMatched": 1310,
+  "missing": 0,
+  "extra": 4717,
+  "within5cm": 974,
+  "within1cm": 687,
+  "within4cm": 952,
+  "within6cm": 986,
+  "medianErr": 2.0803512637002086e-06
+ },
+ "missingIds": []
+}

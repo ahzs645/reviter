@@ -1,0 +1,72 @@
+[
+  {
+    "number": "A1",
+    "name": "Floor Plan",
+    "size_in": [
+      46.79,
+      33.07
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "01 - Entry Level",
+        "scale": "1 : 100"
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A1",
+      "Sheet Name": "Floor Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "09/03/08",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "A2",
+    "name": "Sections",
+    "size_in": [
+      46.79,
+      33.07
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Section Through Main Stair",
+        "scale": "1 : 100"
+      },
+      {
+        "detail": "2",
+        "view": "Typical Wall Section",
+        "scale": "1 : 20"
+      },
+      {
+        "detail": "3",
+        "view": "Detail At Grade",
+        "scale": "1 : 10"
+      },
+      {
+        "detail": "4",
+        "view": "Detail At Parapet",
+        "scale": "1 : 10"
+      },
+      {
+        "detail": "5",
+        "view": "Roofing Termination Detail",
+        "scale": "6\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A2",
+      "Sheet Name": "Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "09/03/08",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  }
+]

@@ -1,0 +1,58 @@
+[   0.0 s  0.0 GB] opening /tmp/claude-0/s/457752245429/scratchpad/in/school.rvt
+[   0.4 s  0.2 GB] reading the sheets and their viewports
+[   0.4 s  0.2 GB] 1 sheet(s) to print; no linked models
+[   0.4 s  0.2 GB] reading levels
+[   0.4 s  0.2 GB] reading title blocks
+[   0.4 s  0.2 GB] reading annotations
+[   0.4 s  0.2 GB]   building the tags cache of school.rvt (once per file or decoder change)
+[   0.5 s  0.2 GB]   building the text_notes cache of school.rvt (once per file or decoder change)
+[   0.5 s  0.2 GB]   building the detail_curves cache of school.rvt (once per file or decoder change)
+[   0.7 s  0.2 GB]   building the phases_project cache of school.rvt (once per file or decoder change)
+[   0.8 s  0.2 GB] reading MEP footprints
+[   0.8 s  0.2 GB]   building the phases_elements cache of school.rvt (once per file or decoder change)
+[   0.9 s  0.2 GB]   building the footprints cache of school.rvt (once per file or decoder change)
+[   0.9 s  0.2 GB]   building the gelements cache of school.rvt (once per file or decoder change)
+[   0.9 s  0.2 GB]   building the style_categories cache of school.rvt (once per file or decoder change)
+[   1.3 s  0.2 GB]   building the element_systems cache of school.rvt (once per file or decoder change)
+[   1.8 s  0.2 GB] reading images
+[   1.8 s  0.2 GB]   building the placed_images cache of school.rvt (once per file or decoder change)
+[   1.8 s  0.2 GB] reading schedules
+[   1.8 s  0.2 GB] reading pens
+[   1.8 s  0.2 GB]   building the pen_table cache of school.rvt (once per file or decoder change)
+[   1.8 s  0.2 GB]   building the category_pens cache of school.rvt (once per file or decoder change)
+[   1.8 s  0.2 GB]   building the category_colours cache of school.rvt (once per file or decoder change)
+[   1.8 s  0.2 GB]   building the style_colours cache of school.rvt (once per file or decoder change)
+[   1.8 s  0.2 GB]   building the style_dashes cache of school.rvt (once per file or decoder change)
+[   1.8 s  0.2 GB]   building the line_patterns cache of school.rvt (once per file or decoder change)
+[   1.8 s  0.2 GB]   building the datums cache of school.rvt (once per file or decoder change)
+[   1.9 s  0.2 GB] reading grids
+[   1.9 s  0.2 GB]   building the grids_read cache of school.rvt (once per file or decoder change)
+[   1.9 s  0.2 GB]   building the plan_view_ids cache of school.rvt (once per file or decoder change)
+[   1.9 s  0.2 GB]   building the grid_types cache of school.rvt (once per file or decoder change)
+[   2.4 s  0.5 GB] reading filled regions
+[   2.5 s  0.5 GB] reading room tags
+[   2.5 s  0.5 GB]   building the room_tags cache of school.rvt (once per file or decoder change)
+[   2.5 s  0.5 GB]   building the spaces_read cache of school.rvt (once per file or decoder change)
+[   2.5 s  0.5 GB]   building the tag_style cache of school.rvt (once per file or decoder change)
+[   2.5 s  0.5 GB] reading visibility
+[   2.5 s  0.5 GB] reading detail levels
+[   2.5 s  0.5 GB]   building the view_int_params cache of school.rvt (once per file or decoder change)
+[   2.5 s  0.5 GB] reading view filters
+[   2.5 s  0.5 GB]   building the hidden_filters cache of school.rvt (once per file or decoder change)
+[   2.5 s  0.5 GB] reading annotation families
+[   2.5 s  0.5 GB]   building the sheet_annotations cache of school.rvt (once per file or decoder change)
+[   2.5 s  0.5 GB]   building the instance_transforms cache of school.rvt (once per file or decoder change)
+[   3.6 s  0.7 GB] model 1/1: school.rvt: meshes, patterns, saved graphics, stairs, phases
+[   3.6 s  0.7 GB]   building the saved_graphics cache of school.rvt (once per file or decoder change)
+[   6.7 s  0.7 GB]   building the nested_visibility cache of school.rvt (once per file or decoder change)
+[   7.0 s  0.7 GB]   meshing school.rvt (once per file: cached in out/links)
+[   7.6 s  0.6 GB]   building the categories_by_name cache of school.rvt (once per file or decoder change)
+[   7.6 s  0.6 GB]   building the family_items cache of school.rvt (once per file or decoder change)
+[   7.7 s  0.6 GB]   building the rails cache of school.rvt (once per file or decoder change)
+[   7.7 s  0.6 GB]   building the model_curves cache of school.rvt (once per file or decoder change)
+[   7.8 s  0.6 GB]   building the cut_patterns cache of school.rvt (once per file or decoder change)
+[   7.8 s  0.6 GB]   building the stair_runs cache of school.rvt (once per file or decoder change)
+[   7.8 s  0.6 GB] drawing 1 sheet(s), up to 1 at a time
+[   8.4 s  0.6 GB]   building the image_f4bf4723648155c6 cache of school.rvt (once per file or decoder change)
+[   9.0 s] sheet A1 drawn (1/1)
+[   9.0 s  0.7 GB] writing /tmp/claude-0/s/457752245429/scratchpad/out/prt/school/sample-sheet.pdf

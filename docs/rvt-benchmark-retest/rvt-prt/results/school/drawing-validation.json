@@ -1,0 +1,59 @@
+{
+  "folder": "school",
+  "pdf": [
+    {
+      "file": "school/sample-sheet.pdf",
+      "pages": 1,
+      "page_info": [
+        {
+          "size_inches": [
+            46.79467434353299,
+            33.07086520724826
+          ],
+          "text_characters": 1021,
+          "vector_paths": 1854,
+          "images": 1,
+          "preview": "school/sample-sheet-page-1.png",
+          "text_sample": "www.autodesk.com/revit\nScale\nChecked by\nDrawn by\nDate\nProject number\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nFloor Plan\nProject Number\nProject Name\nOwner\nIssue Date\nAuthor\nChecker\n1 : 100\n09/12/2026 11:50:12\nA1\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nA\nB\nC\nD\nE\nF\nG\nH\nI\nJ\n1.1\nF.1\nNo.\nDescription\nDate\nExterior overhead\ncanopy.  See structural\nsheets for additional\ninformation/details\n3\nCirrculation\n3\nCirrculation\n1\nService\n1\nService\n1\nService\n2\nAdministration\n2\nAdministration\n2\nAdministration\n2\nAdministration\n2\nAdministration\n5\nService\n3\nCirrculation\n3\nCirrculation\n4\nService\n4\nService\n4\nService\n9\nService\n4\nService\n6\nInstruction\n3\nCirrculation\n7\nService\n7\nService\n7\nService\n7\nService\n3\nCirrculation\n8\nInstruction\n8\nInstruction\n8\nInstruction\n8\nInstruction\n8\nInstruction\n3\nCirrculation\n5\n6\n7\n8\n9\n10\n130A\n114\n132A\n101B\n121\n101C\n120\n1\n01 - Entry Level\n1 : 100\n"
+        }
+      ]
+    }
+  ],
+  "dwfx": [
+    {
+      "file": "school/sample-sheet.dwfx",
+      "zip_test": null,
+      "fixed_pages": [
+        {
+          "name": "Documents/1/Pages/1.fpage",
+          "attributes": {
+            "Width": "4491.97",
+            "Height": "3174.80",
+            "{http://www.w3.org/XML/1998/namespace}lang": "en-US"
+          },
+          "element_types": {
+            "FixedPage": 1,
+            "Canvas": 1731,
+            "Path": 1854,
+            "Glyphs": 153
+          }
+        }
+      ]
+    }
+  ],
+  "dxf": [
+    {
+      "file": "school/dxf/01 - Entry Level.dxf",
+      "version": "AC1027",
+      "units": 2,
+      "modelspace_entity_types": {
+        "LINE": 865,
+        "INSERT": 1473
+      },
+      "blocks": 257,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    }
+  ],
+  "svg": []
+}

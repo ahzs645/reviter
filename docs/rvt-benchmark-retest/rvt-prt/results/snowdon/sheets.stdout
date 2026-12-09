@@ -1,0 +1,1751 @@
+[
+  {
+    "number": "A100",
+    "name": "Parking Deck Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Parking",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A100",
+      "Sheet Name": "Parking Deck Floor Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A101",
+    "name": "First Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L1",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A101",
+      "Sheet Name": "First Floor Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A102",
+    "name": "Second Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L2",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A102",
+      "Sheet Name": "Second Floor Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A103",
+    "name": "Third Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L3",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A103",
+      "Sheet Name": "Third Floor Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A104",
+    "name": "Fourth Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L4",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A104",
+      "Sheet Name": "Fourth Floor Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A105",
+    "name": "Fifth Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L5",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A105",
+      "Sheet Name": "Fifth Floor Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A106",
+    "name": "Green Roof",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "R2",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Green Roof Materials Legend",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A106",
+      "Sheet Name": "Green Roof",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "DT",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A107",
+    "name": "Roof Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "R3",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A107",
+      "Sheet Name": "Roof Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A108",
+    "name": "First Floor Ceiling Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L1",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A108",
+      "Sheet Name": "First Floor Ceiling Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A109",
+    "name": "Second Floor Ceiling Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L2",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A109",
+      "Sheet Name": "Second Floor Ceiling Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A110",
+    "name": "Third Floor Ceiling Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L3",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A110",
+      "Sheet Name": "Third Floor Ceiling Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A111",
+    "name": "Fourth Floor Ceiling Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L4",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A111",
+      "Sheet Name": "Fourth Floor Ceiling Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A112",
+    "name": "Fifth Floor Ceiling Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L5",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A112",
+      "Sheet Name": "Fifth Floor Ceiling Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A200",
+    "name": "Existing Conditions Elevations",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Existing South",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Existing North",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A200",
+      "Sheet Name": "Existing Conditions Elevations",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "10/10/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A201",
+    "name": "Building Elevations",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "South",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "North",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A201",
+      "Sheet Name": "Building Elevations",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "10/10/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A202",
+    "name": "Building Elevations",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "East",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "South - Block 39",
+        "scale": "1/4\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A202",
+      "Sheet Name": "Building Elevations",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "10/10/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A301",
+    "name": "Building Sections",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Longitudinal Section",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A301",
+      "Sheet Name": "Building Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A302",
+    "name": "Building Sections",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Transverse Section - Stair 1",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Transverse Section - Elevator 1",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A302",
+      "Sheet Name": "Building Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A303",
+    "name": "Building Sections",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Transverse Section - Commercial - Grid 3",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Transverse Section - Commercial - Mezzanine Stair",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A303",
+      "Sheet Name": "Building Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A304",
+    "name": "Building Sections",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Transverse Section - Stair 2",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Transverse Section - Retail/Residential - Grid 5",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A304",
+      "Sheet Name": "Building Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A305",
+    "name": "Building Sections",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Transverse Section - Retail Lobby Stair",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Transverse Section - Elevator 2",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A305",
+      "Sheet Name": "Building Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A306",
+    "name": "Building Sections",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Transverse Section - Retail/Residential - Grid 7",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Transverse Section - Retail/Residential - Grid 8",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A306",
+      "Sheet Name": "Building Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A307",
+    "name": "Building Sections",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Transverse Section - Stair 3",
+        "scale": "1/8\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Transverse Section - Retail/Residential - Grid 9",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A307",
+      "Sheet Name": "Building Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A401",
+    "name": "Typical Public Restroom",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Typical Public Toilet Room",
+        "scale": "1 : 16"
+      },
+      {
+        "detail": "2",
+        "view": "Typical Public Toilet Room - North",
+        "scale": "1 : 16"
+      },
+      {
+        "detail": "3",
+        "view": "Typical Public Toilet Room -South",
+        "scale": "1 : 16"
+      },
+      {
+        "detail": "4",
+        "view": "Typical Public Toilet Room - West",
+        "scale": "1 : 16"
+      },
+      {
+        "detail": "5",
+        "view": "Typical Public Toilet Room - East",
+        "scale": "1 : 16"
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A401",
+      "Sheet Name": "Typical Public Restroom",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A402",
+    "name": "Enlarged Live/Work Cores",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Standard Live_Work Core A",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Standard Live_Work Core B",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "3",
+        "view": "Live_Work Core - Standard - North Elevation",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "4",
+        "view": "Live_Work Core - Standard - South Elevation",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "5",
+        "view": "Live_Work Core - Standard - East Elevation",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "6",
+        "view": "Live_Work Core - Standard - West Elevation",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "7",
+        "view": "Live_Work Core - Standard - Kitchen Elevation",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "8",
+        "view": "Live_Work Core - Standard - Workstation Elevation",
+        "scale": "1/2\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A402",
+      "Sheet Name": "Enlarged Live/Work Cores",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A403",
+    "name": "Enlarged Live/Work Cores",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Studio Live_Work Core A",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Studio Live_Work Core B",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "3",
+        "view": "Studio Two Story Live_Work Core",
+        "scale": "1/2\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A403",
+      "Sheet Name": "Enlarged Live/Work Cores",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A404",
+    "name": "Residential Lobby",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Enlarged Residential Lobby Plan",
+        "scale": "1/4\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Residential Lobby - North",
+        "scale": "1/4\" = 1'-0\""
+      },
+      {
+        "detail": "3",
+        "view": "Residential Lobby - East",
+        "scale": "1/4\" = 1'-0\""
+      },
+      {
+        "detail": "4",
+        "view": "Residential Lobby - South",
+        "scale": "1/4\" = 1'-0\""
+      },
+      {
+        "detail": "5",
+        "view": "Residential Lobby - West",
+        "scale": "1/4\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A404",
+      "Sheet Name": "Residential Lobby",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "10/04/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "DT",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A405",
+    "name": "Wall Sections",
+    "size_in": [
+      43.5,
+      30.75
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Block 37 - Existing to New",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Block 39 - Existing to New",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "3",
+        "view": "Block 41 - Existing to New",
+        "scale": "1/2\" = 1'-0\""
+      },
+      {
+        "detail": "4",
+        "view": "Block 43 - Existing to New",
+        "scale": "1/2\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A405",
+      "Sheet Name": "Wall Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "10/04/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A406",
+    "name": "Wall Sections",
+    "size_in": [
+      43.5,
+      30.75
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Block 35 - Solar Wall",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A406",
+      "Sheet Name": "Wall Sections",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "10/04/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A501",
+    "name": "Details",
+    "size_in": [
+      43.5,
+      30.75
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Parapet Detail at Solar Wall",
+        "scale": "1 : 16"
+      },
+      {
+        "detail": "2",
+        "view": "Parapet Detail - Typical",
+        "scale": "1 : 16"
+      },
+      {
+        "detail": "3",
+        "view": "North Wall Window Detail",
+        "scale": "3\" = 1'-0\""
+      },
+      {
+        "detail": "4",
+        "view": "Typical Stair - Landing",
+        "scale": "1 : 8"
+      },
+      {
+        "detail": "5",
+        "view": "Typical Stair - Railing Transition",
+        "scale": "1 : 8"
+      },
+      {
+        "detail": "6",
+        "view": "Rainscreen Detail",
+        "scale": "3\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A501",
+      "Sheet Name": "Details",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "09/06/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A502",
+    "name": "Partition Types",
+    "size_in": [
+      43.5,
+      30.75
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Partition Type - Mtl Studs w One Layer of Gyp. BD. ea. Side",
+        "scale": "3\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Partition Type - Mtl Studs w One Layer Gyp. BD. (Side A) and Two Layers Gyp. BD. (Side B)",
+        "scale": "3\" = 1'-0\""
+      },
+      {
+        "detail": "3",
+        "view": "Partition Type - Mtl Studs w Two Layers Gyp. BD. ea. Side",
+        "scale": "3\" = 1'-0\""
+      },
+      {
+        "detail": "4",
+        "view": "Partition Type - CMU",
+        "scale": "3\" = 1'-0\""
+      },
+      {
+        "detail": "5",
+        "view": "Partition Type - Party Wall",
+        "scale": "3\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A502",
+      "Sheet Name": "Partition Types",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "09/06/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A601",
+    "name": "Door Schedule",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [],
+    "parameters": {
+      "Sheet Number": "A601",
+      "Sheet Name": "Door Schedule",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A602",
+    "name": "Schedules",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [],
+    "parameters": {
+      "Sheet Number": "A602",
+      "Sheet Name": "Schedules",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A901",
+    "name": "Perspective From Above",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Camera fr Above (Realistic) wo Point Cloud",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A901",
+      "Sheet Name": "Perspective From Above",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A902",
+    "name": "Stair Towers - Cutaway Views",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Cutaway - Stair 1",
+        "scale": "1/4\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Cutaway - Stair 2",
+        "scale": "1/4\" = 1'-0\""
+      },
+      {
+        "detail": "3",
+        "view": "Cutaway - Stair 3",
+        "scale": "1/4\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A902",
+      "Sheet Name": "Stair Towers - Cutaway Views",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A903",
+    "name": "3D Views",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Camera - Exterior Street View (Real)",
+        "scale": ""
+      },
+      {
+        "detail": "10",
+        "view": "Unit 302 - Toward Windows",
+        "scale": ""
+      },
+      {
+        "detail": "11",
+        "view": "Camera at Kitchen 01",
+        "scale": ""
+      },
+      {
+        "detail": "12",
+        "view": "Camera at Kitchen 03",
+        "scale": ""
+      },
+      {
+        "detail": "13",
+        "view": "At Ramp",
+        "scale": ""
+      },
+      {
+        "detail": "14",
+        "view": "Loft Unit",
+        "scale": ""
+      },
+      {
+        "detail": "2",
+        "view": "Camera - Exterior River View",
+        "scale": ""
+      },
+      {
+        "detail": "3",
+        "view": "Green Roof - By Stair 1",
+        "scale": ""
+      },
+      {
+        "detail": "4",
+        "view": "Rooftop Seating Looking toward bandstand",
+        "scale": ""
+      },
+      {
+        "detail": "5",
+        "view": "Camera - Fifth Floor Roof Garden",
+        "scale": ""
+      },
+      {
+        "detail": "6",
+        "view": "Camera - Commercial Space L4",
+        "scale": ""
+      },
+      {
+        "detail": "7",
+        "view": "Residential Lobby",
+        "scale": ""
+      },
+      {
+        "detail": "8",
+        "view": "Camera - Unit 304 - Toward Core",
+        "scale": ""
+      },
+      {
+        "detail": "9",
+        "view": "Unit 302 - Toward Interior",
+        "scale": ""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A903",
+      "Sheet Name": "3D Views",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/09/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "A904",
+    "name": "Solar Study",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "3D Solar Study",
+        "scale": "1/40\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "A904",
+      "Sheet Name": "Solar Study",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "070"
+    }
+  },
+  {
+    "number": "C101",
+    "name": "Site Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Site Plan",
+        "scale": "1/20\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "C101",
+      "Sheet Name": "Site Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "03/31/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "Architectural",
+      "Sheet Sort": "040"
+    }
+  },
+  {
+    "number": "G000",
+    "name": "Cover",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Exterior Street View Twinmotion",
+        "scale": "12\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "How to use this project 1",
+        "scale": "12\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G000",
+      "Sheet Name": "Cover",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/09/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "G001",
+    "name": "Learn about this project",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "How to use this project 2",
+        "scale": "12\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G001",
+      "Sheet Name": "Learn about this project",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/09/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "G100",
+    "name": "Parking Deck Life Safety Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Parking Life Safety Plan",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G100",
+      "Sheet Name": "Parking Deck Life Safety Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "G101",
+    "name": "First Floor Life Safety Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L1 Life Safety Plan",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G101",
+      "Sheet Name": "First Floor Life Safety Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "G102",
+    "name": "Second Floor Life Safety Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L2 Life Safety Plan",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G102",
+      "Sheet Name": "Second Floor Life Safety Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "G103",
+    "name": "Third Floor Life Safety Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L3 Life Safety Plan",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G103",
+      "Sheet Name": "Third Floor Life Safety Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "G104",
+    "name": "Fourth Floor Life Safety Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L4 Life Safety Plan",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G104",
+      "Sheet Name": "Fourth Floor Life Safety Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "G105",
+    "name": "Fifth Floor Life Safety Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L5 Life Safety Plan",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G105",
+      "Sheet Name": "Fifth Floor Life Safety Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "G106",
+    "name": "Roof Plan Life Safety Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "R3 Life Safety Plan",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "G106",
+      "Sheet Name": "Roof Plan Life Safety Plan",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "08/28/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "EO",
+      "Approved By": "Approver",
+      "Sheet Group": "General",
+      "Sheet Sort": "000"
+    }
+  },
+  {
+    "number": "K101",
+    "name": "Café Kitchen",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Café Kitchen Plan",
+        "scale": "1/4\" = 1'-0\""
+      },
+      {
+        "detail": "2",
+        "view": "Mezzanine Plan",
+        "scale": "1/4\" = 1'-0\""
+      },
+      {
+        "detail": "3",
+        "view": "Café Kitchen A",
+        "scale": "1 : 32"
+      },
+      {
+        "detail": "4",
+        "view": "Café Kitchen B",
+        "scale": "1 : 32"
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "K101",
+      "Sheet Name": "Café Kitchen",
+      "Appears In Sheet List": "Yes",
+      "Sheet Issue Date": "05/09/22",
+      "Drawn By": "APF",
+      "Checked By": "ADSK",
+      "Designed By": "DTR",
+      "Approved By": "Approver",
+      "Sheet Group": "Kitchen",
+      "Sheet Sort": "090"
+    }
+  },
+  {
+    "number": "SD100",
+    "name": "Parking Deck Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "Parking_SD",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "SD100",
+      "Sheet Name": "Parking Deck Floor Plan",
+      "Appears In Sheet List": "No",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "SD101",
+    "name": "First Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L1_SD",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "SD101",
+      "Sheet Name": "First Floor Plan",
+      "Appears In Sheet List": "No",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "SD102",
+    "name": "Second Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L2_SD",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "SD102",
+      "Sheet Name": "Second Floor Plan",
+      "Appears In Sheet List": "No",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "SD103",
+    "name": "Third Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L3_SD",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "SD103",
+      "Sheet Name": "Third Floor Plan",
+      "Appears In Sheet List": "No",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "SD104",
+    "name": "Fourth Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L4_SD",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "SD104",
+      "Sheet Name": "Fourth Floor Plan",
+      "Appears In Sheet List": "No",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "SD105",
+    "name": "Fifth Floor Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "L5_SD",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "SD105",
+      "Sheet Name": "Fifth Floor Plan",
+      "Appears In Sheet List": "No",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  },
+  {
+    "number": "SD106",
+    "name": "Roof Plan",
+    "size_in": [
+      42.0,
+      30.0
+    ],
+    "viewports": [
+      {
+        "detail": "1",
+        "view": "R3_SD",
+        "scale": "1/8\" = 1'-0\""
+      }
+    ],
+    "parameters": {
+      "Sheet Number": "SD106",
+      "Sheet Name": "Roof Plan",
+      "Appears In Sheet List": "No",
+      "Sheet Issue Date": "05/08/22",
+      "Drawn By": "Author",
+      "Checked By": "Checker",
+      "Designed By": "Designer",
+      "Approved By": "Approver"
+    }
+  }
+]

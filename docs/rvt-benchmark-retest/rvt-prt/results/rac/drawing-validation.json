@@ -1,0 +1,71 @@
+{
+  "folder": "rac",
+  "pdf": [
+    {
+      "file": "rac/sample-sheet.pdf",
+      "pages": 1,
+      "page_info": [
+        {
+          "size_inches": [
+            33.172627766927086,
+            23.346455891927082
+          ],
+          "text_characters": 794,
+          "vector_paths": 648,
+          "images": 1,
+          "preview": "rac/sample-sheet-page-1.png",
+          "text_sample": "www.autodesk.com/revit\nScale\nChecked by\nDrawn by\nDate\nProject number\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nConsultant\nAddress\nAddress\nPhone\nFax\ne-mail\nPlans\n001-00\nSample House\nAutodesk\nIssue Date\nSM\nJLH\n1 : 100\n09/12/2026 11:49:57\nA102\n1\n2\n3\n4\n5\n6\n7\nA\nB\nC\nD\nE\nF\nG\n1\n2\n3\n4\n5\n6\n7\nA\nB\nC\nD\nE\nF\nNo.\nDescription\nDate\n?\nOutdoor Dining\nDeck\nRain water\ncollection tanks\nObservation Deck\nDeck\nWalking bridge\nto carport\nChimney\n104\nLaundry\n103\nBath\n101\nKitchen & Dining\n105\nHall\n106\nLiving\n102\nMech.\n206\nMaster Bedroom\n207\nMaster Bath\n204\nBedroom\n203\nBath\n205\nBath\n202\nBedroom\n201\nEntry Hall\n208\nLinen\n94\n95\n96\n97\n98\n99\n100\n101\n106A\n106B\n21\n20\n19\n93\n18\n24\n28\n206B\n201A\n201B\n1\nLevel 1\n1 : 100\n2\nLevel 2\n1 : 100\n"
+        }
+      ]
+    }
+  ],
+  "dwfx": [
+    {
+      "file": "rac/sample-sheet.dwfx",
+      "zip_test": null,
+      "fixed_pages": [
+        {
+          "name": "Documents/1/Pages/1.fpage",
+          "attributes": {
+            "Width": "3184.25",
+            "Height": "2241.26",
+            "{http://www.w3.org/XML/1998/namespace}lang": "en-US"
+          },
+          "element_types": {
+            "FixedPage": 1,
+            "Canvas": 538,
+            "Path": 651,
+            "Glyphs": 134
+          }
+        }
+      ]
+    }
+  ],
+  "dxf": [
+    {
+      "file": "rac/dxf/Level 2.dxf",
+      "version": "AC1027",
+      "units": 2,
+      "modelspace_entity_types": {
+        "LINE": 1382,
+        "INSERT": 116
+      },
+      "blocks": 73,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    },
+    {
+      "file": "rac/dxf/Level 1.dxf",
+      "version": "AC1027",
+      "units": 2,
+      "modelspace_entity_types": {
+        "LINE": 320,
+        "INSERT": 303
+      },
+      "blocks": 107,
+      "audit_errors": 0,
+      "audit_fixes": 0
+    }
+  ],
+  "svg": []
+}
