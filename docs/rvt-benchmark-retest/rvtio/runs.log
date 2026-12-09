@@ -1,0 +1,11 @@
+rac info exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.40 	Maximum resident set size (kbytes): 56896 
+rac export-geometry exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:03.62 	Maximum resident set size (kbytes): 1504220 
+school info exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.27 	Maximum resident set size (kbytes): 56884 
+school export-geometry exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:09.87 	Maximum resident set size (kbytes): 1843828 
+rac print-sheet exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.92 	Maximum resident set size (kbytes): 531956 
+rac sheets-r22 exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:33.74 	Maximum resident set size (kbytes): 1269924 
+unbc info exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.35 	Maximum resident set size (kbytes): 56740 
+unbc export-geometry exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:45.81 	Maximum resident set size (kbytes): 4294148 
+snowdon info exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.23 	Maximum resident set size (kbytes): 57116 
+snowdon export-geometry exit=4 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:45.96 	Maximum resident set size (kbytes): 4402692 
+snowdon export-geometry-6g exit=0 	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:19.26 	Maximum resident set size (kbytes): 6395488 

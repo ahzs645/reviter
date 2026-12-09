@@ -1,0 +1,609 @@
+{
+  "artifact_id": null,
+  "deterministic": true,
+  "input_file": "school.rvt",
+  "input_hash_sha256": "0d4716f6347205f16b9ff24a6967bf2e879475386d24327365cde0244f867742",
+  "input_role": "source",
+  "observation": {
+    "building_elements_with_geometry": 5597,
+    "entity_counts": {
+      "IFCAPPLICATION": 1,
+      "IFCARBITRARYCLOSEDPROFILEDEF": 268,
+      "IFCARBITRARYPROFILEDEFWITHVOIDS": 48,
+      "IFCAXIS2PLACEMENT2D": 520,
+      "IFCAXIS2PLACEMENT3D": 5773,
+      "IFCBEAM": 38,
+      "IFCBEAMTYPE": 37,
+      "IFCBUILDING": 1,
+      "IFCBUILDINGELEMENTPROXY": 112,
+      "IFCBUILDINGELEMENTPROXYTYPE": 13,
+      "IFCBUILDINGSTOREY": 5,
+      "IFCCARTESIANPOINT": 21281,
+      "IFCCARTESIANPOINTLIST2D": 1,
+      "IFCCARTESIANPOINTLIST3D": 5186,
+      "IFCCLOSEDSHELL": 1,
+      "IFCCOLOURRGB": 186,
+      "IFCCOLUMN": 176,
+      "IFCCOLUMNTYPE": 66,
+      "IFCCOVERING": 65,
+      "IFCCOVERINGTYPE": 3,
+      "IFCCURTAINWALL": 34,
+      "IFCCURTAINWALLTYPE": 3,
+      "IFCDIRECTION": 710,
+      "IFCDISTRIBUTIONPORT": 30,
+      "IFCDOOR": 100,
+      "IFCDOORTYPE": 22,
+      "IFCELEMENTQUANTITY": 5459,
+      "IFCEXTRUDEDAREASOLID": 518,
+      "IFCFACE": 532,
+      "IFCFACEBOUND": 532,
+      "IFCFACETEDBREP": 1,
+      "IFCFURNITURE": 104,
+      "IFCFURNITURETYPE": 12,
+      "IFCGEOMETRICREPRESENTATIONCONTEXT": 1,
+      "IFCINDEXEDPOLYCURVE": 1,
+      "IFCISHAPEPROFILEDEF": 10,
+      "IFCLIGHTFIXTURE": 41,
+      "IFCLIGHTFIXTURETYPE": 3,
+      "IFCLOCALPLACEMENT": 5776,
+      "IFCMATERIAL": 187,
+      "IFCMATERIALCONSTITUENT": 41,
+      "IFCMATERIALCONSTITUENTSET": 26,
+      "IFCMATERIALDEFINITIONREPRESENTATION": 186,
+      "IFCMATERIALLAYER": 24,
+      "IFCMATERIALLAYERSET": 12,
+      "IFCMATERIALLAYERSETUSAGE": 227,
+      "IFCMATERIALPROFILE": 2,
+      "IFCMATERIALPROFILESET": 2,
+      "IFCMATERIALPROFILESETUSAGE": 8,
+      "IFCMEMBER": 3276,
+      "IFCMEMBERTYPE": 345,
+      "IFCOPENINGELEMENT": 108,
+      "IFCORGANIZATION": 1,
+      "IFCOWNERHISTORY": 1,
+      "IFCPERSON": 1,
+      "IFCPERSONANDORGANIZATION": 1,
+      "IFCPLATE": 1349,
+      "IFCPLATETYPE": 159,
+      "IFCPOLYLINE": 466,
+      "IFCPOLYLOOP": 532,
+      "IFCPRESENTATIONSTYLEASSIGNMENT": 186,
+      "IFCPRODUCTDEFINITIONSHAPE": 5705,
+      "IFCPROJECT": 1,
+      "IFCPROPERTYSET": 24350,
+      "IFCPROPERTYSINGLEVALUE": 116183,
+      "IFCQUANTITYAREA": 3566,
+      "IFCQUANTITYLENGTH": 5523,
+      "IFCQUANTITYVOLUME": 5061,
+      "IFCRAILING": 22,
+      "IFCRAILINGTYPE": 3,
+      "IFCRECTANGLEPROFILEDEF": 194,
+      "IFCRELAGGREGATES": 40,
+      "IFCRELASSOCIATESMATERIAL": 261,
+      "IFCRELCONTAINEDINSPATIALSTRUCTURE": 8,
+      "IFCRELDEFINESBYPROPERTIES": 28161,
+      "IFCRELDEFINESBYTYPE": 796,
+      "IFCRELFILLSELEMENT": 107,
+      "IFCRELNESTS": 30,
+      "IFCRELVOIDSELEMENT": 108,
+      "IFCROOF": 6,
+      "IFCROOFTYPE": 3,
+      "IFCSHAPEREPRESENTATION": 5705,
+      "IFCSITE": 1,
+      "IFCSIUNIT": 7,
+      "IFCSLAB": 17,
+      "IFCSLABTYPE": 5,
+      "IFCSPACE": 116,
+      "IFCSPACETYPE": 116,
+      "IFCSTAIR": 5,
+      "IFCSTYLEDITEM": 186,
+      "IFCSTYLEDREPRESENTATION": 186,
+      "IFCSURFACESTYLE": 186,
+      "IFCSURFACESTYLERENDERING": 186,
+      "IFCTRIANGULATEDFACESET": 5186,
+      "IFCUNITASSIGNMENT": 1,
+      "IFCWALL": 146,
+      "IFCWALLTYPE": 5,
+      "IFCWINDOW": 24,
+      "IFCWINDOWTYPE": 1
+    },
+    "exported_building_elements": {
+      "IFCBEAM": 38,
+      "IFCBUILDINGELEMENTPROXY": 112,
+      "IFCCOLUMN": 176,
+      "IFCCOVERING": 65,
+      "IFCCURTAINWALL": 34,
+      "IFCDOOR": 100,
+      "IFCFURNITURE": 104,
+      "IFCLIGHTFIXTURE": 41,
+      "IFCMEMBER": 3276,
+      "IFCPLATE": 1349,
+      "IFCRAILING": 22,
+      "IFCROOF": 6,
+      "IFCSLAB": 17,
+      "IFCSPACE": 116,
+      "IFCSTAIR": 5,
+      "IFCWALL": 146,
+      "IFCWINDOW": 24
+    },
+    "material_count": 187,
+    "relations": {
+      "IFCRELFILLSELEMENT": [
+        [
+          "139854",
+          "155278"
+        ],
+        [
+          "139857",
+          "145607"
+        ],
+        [
+          "139857",
+          "145683"
+        ],
+        [
+          "139857",
+          "145733"
+        ],
+        [
+          "139857",
+          "145801"
+        ],
+        [
+          "139857",
+          "145843"
+        ],
+        [
+          "139857",
+          "145891"
+        ],
+        [
+          "139857",
+          "198996"
+        ],
+        [
+          "139857",
+          "199047"
+        ],
+        [
+          "139857",
+          "199097"
+        ],
+        [
+          "139857",
+          "199141"
+        ],
+        [
+          "139857",
+          "199187"
+        ],
+        [
+          "139857",
+          "199217"
+        ],
+        [
+          "139857",
+          "199255"
+        ],
+        [
+          "139857",
+          "199291"
+        ],
+        [
+          "139857",
+          "199317"
+        ],
+        [
+          "139857",
+          "199360"
+        ],
+        [
+          "139857",
+          "199402"
+        ],
+        [
+          "139857",
+          "199436"
+        ],
+        [
+          "139857",
+          "199468"
+        ],
+        [
+          "139857",
+          "199510"
+        ],
+        [
+          "139857",
+          "199558"
+        ],
+        [
+          "139857",
+          "199584"
+        ],
+        [
+          "139857",
+          "199614"
+        ],
+        [
+          "139857",
+          "199640"
+        ],
+        [
+          "143858",
+          "146152"
+        ],
+        [
+          "143858",
+          "146282"
+        ],
+        [
+          "143858",
+          "146343"
+        ],
+        [
+          "143858",
+          "146483"
+        ],
+        [
+          "144051",
+          "152378"
+        ],
+        [
+          "144051",
+          "152476"
+        ],
+        [
+          "144180",
+          "145999"
+        ],
+        [
+          "144837",
+          "149921"
+        ],
+        [
+          "145023",
+          "146094"
+        ],
+        [
+          "145109",
+          "146641"
+        ],
+        [
+          "145174",
+          "146563"
+        ],
+        [
+          "149505",
+          "150034"
+        ],
+        [
+          "149551",
+          "150153"
+        ],
+        [
+          "150342",
+          "150403"
+        ],
+        [
+          "150342",
+          "150461"
+        ],
+        [
+          "150342",
+          "150584"
+        ],
+        [
+          "152347",
+          "152622"
+        ],
+        [
+          "152347",
+          "152688"
+        ],
+        [
+          "153506",
+          "154488"
+        ],
+        [
+          "153506",
+          "154538"
+        ],
+        [
+          "153506",
+          "154585"
+        ],
+        [
+          "153506",
+          "154731"
+        ],
+        [
+          "153506",
+          "154776"
+        ],
+        [
+          "153506",
+          "154820"
+        ],
+        [
+          "153506",
+          "154862"
+        ],
+        [
+          "153506",
+          "154914"
+        ],
+        [
+          "153506",
+          "154946"
+        ],
+        [
+          "157640",
+          "157648"
+        ],
+        [
+          "157641",
+          "157696"
+        ],
+        [
+          "157641",
+          "157697"
+        ],
+        [
+          "157643",
+          "161079"
+        ],
+        [
+          "157643",
+          "161264"
+        ],
+        [
+          "157695",
+          "157699"
+        ],
+        [
+          "157695",
+          "157700"
+        ],
+        [
+          "157706",
+          "158537"
+        ],
+        [
+          "157706",
+          "158597"
+        ],
+        [
+          "157706",
+          "158647"
+        ],
+        [
+          "157706",
+          "158695"
+        ],
+        [
+          "157706",
+          "158741"
+        ],
+        [
+          "157706",
+          "158819"
+        ],
+        [
+          "157706",
+          "158869"
+        ],
+        [
+          "157706",
+          "158933"
+        ],
+        [
+          "157778",
+          "157786"
+        ],
+        [
+          "157778",
+          "165368"
+        ],
+        [
+          "157778",
+          "165462"
+        ],
+        [
+          "157778",
+          "165525"
+        ],
+        [
+          "157778",
+          "165571"
+        ],
+        [
+          "157778",
+          "165645"
+        ],
+        [
+          "157779",
+          "157834"
+        ],
+        [
+          "157779",
+          "157835"
+        ],
+        [
+          "157807",
+          "164566"
+        ],
+        [
+          "157807",
+          "164626"
+        ],
+        [
+          "157807",
+          "164674"
+        ],
+        [
+          "157807",
+          "164768"
+        ],
+        [
+          "157807",
+          "164869"
+        ],
+        [
+          "157807",
+          "164921"
+        ],
+        [
+          "157833",
+          "157837"
+        ],
+        [
+          "157833",
+          "157838"
+        ],
+        [
+          "157844",
+          "163587"
+        ],
+        [
+          "157844",
+          "163637"
+        ],
+        [
+          "157844",
+          "163705"
+        ],
+        [
+          "157844",
+          "163751"
+        ],
+        [
+          "157844",
+          "163791"
+        ],
+        [
+          "157844",
+          "163825"
+        ],
+        [
+          "157844",
+          "163867"
+        ],
+        [
+          "157844",
+          "163995"
+        ],
+        [
+          "158088",
+          "163933"
+        ],
+        [
+          "159427",
+          "159804"
+        ],
+        [
+          "160284",
+          "161540"
+        ],
+        [
+          "160703",
+          "161440"
+        ],
+        [
+          "160703",
+          "161618"
+        ],
+        [
+          "161062",
+          "161334"
+        ],
+        [
+          "161915",
+          "161727"
+        ],
+        [
+          "162381",
+          "159438"
+        ],
+        [
+          "162381",
+          "159504"
+        ],
+        [
+          "162381",
+          "159600"
+        ],
+        [
+          "162381",
+          "159676"
+        ],
+        [
+          "162381",
+          "159736"
+        ],
+        [
+          "164144",
+          "164962"
+        ],
+        [
+          "164345",
+          "165090"
+        ],
+        [
+          "164417",
+          "164426"
+        ],
+        [
+          "182328",
+          "146741"
+        ]
+      ]
+    },
+    "storey_count": 5,
+    "storeys": {
+      "IFCBUILDINGSTOREY": [
+        [
+          "01 - Entry Level",
+          "0.000000"
+        ],
+        [
+          "02 - Floor",
+          "12.467192"
+        ],
+        [
+          "03 - Floor",
+          "24.934383"
+        ],
+        [
+          "Parapet",
+          "39.370079"
+        ],
+        [
+          "Roof",
+          "37.401575"
+        ]
+      ]
+    }
+  },
+  "observation_hash_sha256": "c7d6b65f13f22e6c8c91398bc29fc7f54944b3118f9208f7bf39e3b58401859e",
+  "schema_version": "1.1.0",
+  "semantic_surface_covered": [
+    "entity_counts",
+    "relations",
+    "storeys"
+  ],
+  "unsupported_entities": [
+    "partial_element_geometry",
+    "revit_compound_assemblies_and_walltype_widths",
+    "door_window_host_wall_binding",
+    "schema_field_wall_instances",
+    "partial_revit_element_parameters"
+  ],
+  "warnings": [
+    "walker-max-record-decode-bytes: walker candidate decode stopped at max_per_record_decode_bytes",
+    "Unsupported or incomplete geometry was reported: unsupported_geometry_unresolved_host=17, unsupported_geometry_missing_level=3.",
+    "5 building storey name(s) came from partition Level records; 1148 of the 1151 element(s) reached their storey through the Level ElementId their own element record names (#219, RE-27; the base constraint where it names two, RE-59) and 3 reached no storey and are contained in the building."
+  ],
+  "witness_id": "rvt-rs",
+  "witness_version": "0.29.0"
+}

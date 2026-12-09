@@ -1,0 +1,77 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling syn v3.0.10
+   Compiling hybrid-array v0.4.15
+   Compiling serde_core v1.0.230
+   Compiling cfg-if v1.0.4
+   Compiling autocfg v1.5.0
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling num-traits v0.2.19
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling crc32fast v1.5.0
+   Compiling colorchoice v1.0.5
+   Compiling const-oid v0.10.2
+   Compiling zmij v1.0.21
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle v1.0.14
+   Compiling serde v1.0.230
+   Compiling anstyle-query v1.1.5
+   Compiling digest v0.11.3
+   Compiling anstream v1.0.0
+   Compiling serde_derive v1.0.230
+   Compiling anyhow v1.0.105
+   Compiling serde_json v1.0.157
+   Compiling adler2 v2.0.1
+   Compiling simd-adler32 v0.3.10
+   Compiling heck v0.5.0
+   Compiling clap_lex v1.1.0
+   Compiling memchr v2.8.3
+   Compiling strsim v0.11.1
+   Compiling thiserror v2.0.21
+   Compiling clap_builder v4.6.10
+   Compiling clap_derive v4.6.9
+   Compiling miniz_oxide v0.9.1
+   Compiling thiserror-impl v2.0.21
+   Compiling web-time v1.1.0
+   Compiling fnv v1.0.7
+   Compiling cpufeatures v0.3.1
+   Compiling uuid v1.23.1
+   Compiling itoa v1.0.18
+   Compiling cfb v0.16.0
+   Compiling sha2 v0.11.0
+   Compiling flate2 v1.1.11
+   Compiling earcut v0.4.12
+   Compiling clap v4.6.10
+   Compiling quick-xml v0.42.0
+   Compiling md-5 v0.11.0
+   Compiling encoding_rs v0.8.35
+   Compiling rvt v0.29.0 (/tmp/claude-0/s/173251368089/scratchpad/rvtrs-retest/src/rvt-rs)
+    Finished `release` profile [optimized] target(s) in 16m 57s
+	Command being timed: "cargo build --release -j2 --locked --bin rvt-info --bin rvt-ifc --bin rvt-gltf --bin rvt-sheet --bin rvt-schedule --bin rvt-elements"
+	User time (seconds): 905.32
+	System time (seconds): 59.49
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:57.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3016192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 93762
+	Minor (reclaiming a frame) page faults: 6780778
+	Voluntary context switches: 103410
+	Involuntary context switches: 633571
+	Swaps: 0
+	File system inputs: 19930800
+	File system outputs: 1146880
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT 0

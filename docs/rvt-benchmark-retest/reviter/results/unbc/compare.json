@@ -1,0 +1,145 @@
+{
+ "model": "unbc",
+ "referenceVisibleIds": 36422,
+ "reviterDisplayedIds": 36434,
+ "directShared": 36400,
+ "missing": 22,
+ "missingByCategory": {
+  "Revit Stairs": 22
+ },
+ "bboxCompared": 36400,
+ "bboxAllDimsWithin5cm": 34056,
+ "bboxWorst": [
+  [
+   29.24114000603418,
+   "502039",
+   "Revit Floors"
+  ],
+  [
+   5.049999996948243,
+   "1523162",
+   "Revit Supports"
+  ],
+  [
+   5.049999996948243,
+   "1523161",
+   "Revit Supports"
+  ],
+  [
+   5.049999996948243,
+   "1523160",
+   "Revit Supports"
+  ],
+  [
+   4.999999996948243,
+   "1973628",
+   "Revit Supports"
+  ],
+  [
+   4.999999996948243,
+   "1973625",
+   "Revit Supports"
+  ],
+  [
+   4.999999996948243,
+   "1523114",
+   "Revit Supports"
+  ],
+  [
+   4.999999996948243,
+   "1523113",
+   "Revit Supports"
+  ],
+  [
+   4.999999996948243,
+   "1523112",
+   "Revit Supports"
+  ],
+  [
+   4.999999996948243,
+   "1523111",
+   "Revit Supports"
+  ],
+  [
+   4.999999996948243,
+   "1523110",
+   "Revit Supports"
+  ],
+  [
+   4.5186219887569425,
+   "1954499",
+   "Revit Curtain Panels"
+  ],
+  [
+   4.424296155950545,
+   "1954500",
+   "Revit Curtain Panels"
+  ],
+  [
+   4.3299703533913885,
+   "1954495",
+   "Revit Curtain Panels"
+  ],
+  [
+   4.299999996948243,
+   "1779335",
+   "Revit Supports"
+  ]
+ ],
+ "referenceSceneExtentMetres": [
+  217.8989322509766,
+  19.399999566650393,
+  374.7663213689876
+ ],
+ "reviterGlb": {
+  "meshNodes": 30,
+  "rootTransforms": [
+   {
+    "name": "Revit Z-up to glTF Y-up",
+    "rotation": [
+     -0.7071067811865476,
+     0,
+     0,
+     0.7071067811865476
+    ]
+   }
+  ],
+  "nodeExtrasKeys": {},
+  "primitiveExtrasKeys": {
+   "revitMaterialElementId": 20,
+   "evidence": 20
+  },
+  "primitiveAttributes": {
+   "POSITION": 30,
+   "NORMAL": 30
+  },
+  "docExtrasKeys": [
+   "decoderCoverage",
+   "gltfUpAxis",
+   "method",
+   "originFeet",
+   "sourceFile",
+   "sourceUpAxis",
+   "warnings"
+  ],
+  "localExtentRaw": [
+   714.8914794921875,
+   1230.7101440429688,
+   63.64829444885254
+  ]
+ },
+ "unitCheck": {
+  "reviterRawExtentSorted": [
+   63.64829444885254,
+   714.8914794921875,
+   1230.7101440429688
+  ],
+  "referenceExtentSorted": [
+   19.399999566650393,
+   217.8989322509766,
+   374.7663213689876
+  ],
+  "ratioOfLargestExtents": 3.283940081774946,
+  "note": "ratio ~3.28 means the Reviter GLB is in feet while the Autodesk GLB is in metres"
+ }
+}

@@ -1,0 +1,151 @@
+{
+  "file_size": 16985331,
+  "streams": [
+    "BasicFileInfo",
+    "Contents",
+    "Formats/Latest",
+    "Global/ContentDocuments",
+    "Global/DocumentIncrementTable",
+    "Global/ElemTable",
+    "Global/History",
+    "Global/Latest",
+    "Global/PartitionTable",
+    "Partitions/15",
+    "ProjectInformation",
+    "RevitPreview4.0",
+    "TransmissionData"
+  ],
+  "version": 2025,
+  "build": "Development Build",
+  "original_path": "C:\\Users\\hansonje\\Desktop\\Downloadable Files\\Technicalschoolcurrentm.rvt",
+  "guid": "5dc96de9-b465-4107-ab3a-d21e5c2fbf81",
+  "locale": "ENU",
+  "partition_stream": "Partitions/15",
+  "partatom": null,
+  "class_name_count": 8786,
+  "class_name_sample": [
+    "A3PartyAImage",
+    "A3PartyObject",
+    "A3PartySECImage",
+    "A3PartySECJpeg",
+    "A47s",
+    "ACDPtrWrapper",
+    "ADTGridImportVocabulary",
+    "ADTGridTextLocation",
+    "ADoc",
+    "ADocWarnings",
+    "ADocument",
+    "AImage",
+    "APIAppInfo",
+    "APIEventHandlerStatus",
+    "APIVSTAMacroElem",
+    "APIVSTAMacroElemTracking",
+    "AProperties",
+    "AProperty",
+    "APropertyBoolean",
+    "APropertyDistance",
+    "APropertyDouble1",
+    "APropertyDouble2",
+    "APropertyDouble3",
+    "APropertyDouble4",
+    "APropertyDouble44",
+    "APropertyEnum",
+    "APropertyFloat",
+    "APropertyFloat3",
+    "APropertyInteger",
+    "APropertyList"
+  ],
+  "document": {
+    "revit_version": 2025,
+    "build": "Development Build",
+    "title": "Technicalschoolcurrentm",
+    "last_saved": "2024-03-19T10:24:25Z",
+    "worksharing": "Not enabled",
+    "workshared": false,
+    "username": null,
+    "central_model_path": null,
+    "last_save_path": "C:\\Users\\hansonje\\Desktop\\Downloadable Files\\Technicalschoolcurrentm.rvt",
+    "document_guid": "5dc96de9-b465-4107-ab3a-d21e5c2fbf81",
+    "document_increments": 16,
+    "locale": "ENU",
+    "single_user_cloud_model": false,
+    "properties": [
+      {
+        "key": "Worksharing",
+        "value": "Not enabled"
+      },
+      {
+        "key": "Username",
+        "value": ""
+      },
+      {
+        "key": "Central Model Path",
+        "value": ""
+      },
+      {
+        "key": "Format",
+        "value": "2025"
+      },
+      {
+        "key": "Build",
+        "value": "Development Build"
+      },
+      {
+        "key": "Last Save Path",
+        "value": "C:\\Users\\hansonje\\Desktop\\Downloadable Files\\Technicalschoolcurrentm.rvt"
+      },
+      {
+        "key": "Open Workset Default",
+        "value": "3"
+      },
+      {
+        "key": "Project Spark File",
+        "value": "0"
+      },
+      {
+        "key": "Central Model Identity",
+        "value": "00000000-0000-0000-0000-000000000000"
+      },
+      {
+        "key": "Locale when saved",
+        "value": "ENU"
+      },
+      {
+        "key": "All Local Changes Saved To Central",
+        "value": "0"
+      },
+      {
+        "key": "Central model's version number corresponding to the last reload latest",
+        "value": "16"
+      },
+      {
+        "key": "Central model's episode GUID corresponding to the last reload latest",
+        "value": "5dc96de9-b465-4107-ab3a-d21e5c2fbf81"
+      },
+      {
+        "key": "Unique Document GUID",
+        "value": "5dc96de9-b465-4107-ab3a-d21e5c2fbf81"
+      },
+      {
+        "key": "Unique Document Increments",
+        "value": "16"
+      },
+      {
+        "key": "Model Identity",
+        "value": "00000000-0000-0000-0000-000000000000"
+      },
+      {
+        "key": "IsSingleUserCloudModel",
+        "value": "False"
+      },
+      {
+        "key": "Author",
+        "value": "Autodesk Revit"
+      },
+      {
+        "key": "ClientAppName",
+        "value": "RevitApplication"
+      }
+    ]
+  }
+}

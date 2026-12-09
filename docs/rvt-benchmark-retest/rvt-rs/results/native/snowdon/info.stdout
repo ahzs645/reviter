@@ -1,0 +1,153 @@
+{
+  "file_size": 94560373,
+  "streams": [
+    "BasicFileInfo",
+    "Contents",
+    "Formats/Latest",
+    "Global/ContentDocuments",
+    "Global/DocumentIncrementTable",
+    "Global/ElemTable",
+    "Global/History",
+    "Global/Latest",
+    "Global/PartitionTable",
+    "Partitions/68",
+    "Partitions/69",
+    "Partitions/70",
+    "ProjectInformation",
+    "RevitPreview4.0",
+    "TransmissionData"
+  ],
+  "version": 2024,
+  "build": "20230405_1134_fb02163c5b4b",
+  "original_path": "C:\\RemoveSchema\\Samples\\Snowdon Towers Sample Architectural.rvt",
+  "guid": "5e1cf238-2f47-48b8-9252-0c80d41ed91c",
+  "locale": "ENU",
+  "partition_stream": "Partitions/68",
+  "partatom": null,
+  "class_name_count": 8575,
+  "class_name_sample": [
+    "A3PartyAImage",
+    "A3PartyObject",
+    "A3PartySECImage",
+    "A3PartySECJpeg",
+    "ACDPtrWrapper",
+    "ADTGridImportVocabulary",
+    "ADTGridTextLocation",
+    "ADoc",
+    "ADocWarnings",
+    "ADocument",
+    "AImage",
+    "APIAppInfo",
+    "APIEventHandlerStatus",
+    "APIVSTAMacroElem",
+    "APIVSTAMacroElemTracking",
+    "AProperties",
+    "AProperty",
+    "APropertyBoolean",
+    "APropertyDistance",
+    "APropertyDouble1",
+    "APropertyDouble2",
+    "APropertyDouble3",
+    "APropertyDouble4",
+    "APropertyDouble44",
+    "APropertyEnum",
+    "APropertyFloat",
+    "APropertyFloat3",
+    "APropertyInteger",
+    "APropertyList",
+    "APropertyLonglong"
+  ],
+  "document": {
+    "revit_version": 2024,
+    "build": "20230405_1134_fb02163c5b4b",
+    "title": "Snowdon Towers Sample Architectural",
+    "last_saved": "2023-04-07T01:06:54Z",
+    "worksharing": "Not enabled",
+    "workshared": false,
+    "username": null,
+    "central_model_path": null,
+    "last_save_path": "C:\\RemoveSchema\\Samples\\Snowdon Towers Sample Architectural.rvt",
+    "document_guid": "5e1cf238-2f47-48b8-9252-0c80d41ed91c",
+    "document_increments": 71,
+    "locale": "ENU",
+    "single_user_cloud_model": false,
+    "properties": [
+      {
+        "key": "Worksharing",
+        "value": "Not enabled"
+      },
+      {
+        "key": "Username",
+        "value": ""
+      },
+      {
+        "key": "Central Model Path",
+        "value": ""
+      },
+      {
+        "key": "Format",
+        "value": "2024"
+      },
+      {
+        "key": "Build",
+        "value": "20230405_1134_fb02163c5b4b"
+      },
+      {
+        "key": "Last Save Path",
+        "value": "C:\\RemoveSchema\\Samples\\Snowdon Towers Sample Architectural.rvt"
+      },
+      {
+        "key": "Open Workset Default",
+        "value": "3"
+      },
+      {
+        "key": "Project Spark File",
+        "value": "0"
+      },
+      {
+        "key": "Central Model Identity",
+        "value": "00000000-0000-0000-0000-000000000000"
+      },
+      {
+        "key": "Locale when saved",
+        "value": "ENU"
+      },
+      {
+        "key": "All Local Changes Saved To Central",
+        "value": "0"
+      },
+      {
+        "key": "Central model's version number corresponding to the last reload latest",
+        "value": "71"
+      },
+      {
+        "key": "Central model's episode GUID corresponding to the last reload latest",
+        "value": "5e1cf238-2f47-48b8-9252-0c80d41ed91c"
+      },
+      {
+        "key": "Unique Document GUID",
+        "value": "5e1cf238-2f47-48b8-9252-0c80d41ed91c"
+      },
+      {
+        "key": "Unique Document Increments",
+        "value": "71"
+      },
+      {
+        "key": "Model Identity",
+        "value": "00000000-0000-0000-0000-000000000000"
+      },
+      {
+        "key": "IsSingleUserCloudModel",
+        "value": "False"
+      },
+      {
+        "key": "Author",
+        "value": "Autodesk Revit"
+      },
+      {
+        "key": "ClientAppName",
+        "value": "RevitApplication"
+      }
+    ]
+  }
+}

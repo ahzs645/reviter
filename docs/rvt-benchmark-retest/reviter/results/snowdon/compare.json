@@ -1,0 +1,83 @@
+{
+ "model": "snowdon",
+ "referenceVisibleIds": 1310,
+ "reviterDisplayedIds": 8959,
+ "directShared": 1310,
+ "missing": 0,
+ "missingByCategory": {},
+ "bboxCompared": 1310,
+ "bboxAllDimsWithin5cm": 1307,
+ "bboxWorst": [
+  [
+   0.18126533180523374,
+   "698364",
+   "Revit Walls"
+  ],
+  [
+   0.15239922485350554,
+   "736143",
+   "Revit Walls"
+  ],
+  [
+   0.14583483537074748,
+   "1996083",
+   "Revit Walls"
+  ]
+ ],
+ "referenceSceneExtentMetres": [
+  55.93049071655274,
+  28.70199980621338,
+  31.152458953857426
+ ],
+ "reviterGlb": {
+  "meshNodes": 148,
+  "rootTransforms": [
+   {
+    "name": "Revit Z-up to glTF Y-up",
+    "rotation": [
+     -0.7071067811865476,
+     0,
+     0,
+     0.7071067811865476
+    ]
+   }
+  ],
+  "nodeExtrasKeys": {},
+  "primitiveExtrasKeys": {
+   "revitMaterialElementId": 129,
+   "evidence": 129
+  },
+  "primitiveAttributes": {
+   "POSITION": 148,
+   "NORMAL": 148
+  },
+  "docExtrasKeys": [
+   "decoderCoverage",
+   "gltfUpAxis",
+   "method",
+   "originFeet",
+   "sourceFile",
+   "sourceUpAxis",
+   "warnings"
+  ],
+  "localExtentRaw": [
+   210.62191772460938,
+   211.2780990600586,
+   97.25
+  ]
+ },
+ "unitCheck": {
+  "reviterRawExtentSorted": [
+   97.25,
+   210.62191772460938,
+   211.2780990600586
+  ],
+  "referenceExtentSorted": [
+   28.70199980621338,
+   31.152458953857426,
+   55.93049071655274
+  ],
+  "ratioOfLargestExtents": 3.777511985918093,
+  "note": "ratio ~3.28 means the Reviter GLB is in feet while the Autodesk GLB is in metres"
+ }
+}

@@ -1,0 +1,293 @@
+{
+  "artifact_id": null,
+  "deterministic": true,
+  "input_file": "rac.rvt",
+  "input_hash_sha256": "41f1893a62d974edbe19f6077f7b75d0b662fff8c6ed167576e7ff568d3d4293",
+  "input_role": "source",
+  "observation": {
+    "building_elements_with_geometry": 455,
+    "entity_counts": {
+      "IFCAPPLICATION": 1,
+      "IFCARBITRARYCLOSEDPROFILEDEF": 39,
+      "IFCARBITRARYPROFILEDEFWITHVOIDS": 1,
+      "IFCAXIS2PLACEMENT2D": 121,
+      "IFCAXIS2PLACEMENT3D": 559,
+      "IFCBUILDING": 1,
+      "IFCBUILDINGELEMENTPROXY": 65,
+      "IFCBUILDINGELEMENTPROXYTYPE": 28,
+      "IFCBUILDINGSTOREY": 6,
+      "IFCCARTESIANPOINT": 2955,
+      "IFCCARTESIANPOINTLIST3D": 349,
+      "IFCCLOSEDSHELL": 77,
+      "IFCCOLOURRGB": 174,
+      "IFCCOLUMN": 3,
+      "IFCCOLUMNTYPE": 3,
+      "IFCCOVERING": 2,
+      "IFCCOVERINGTYPE": 1,
+      "IFCCURTAINWALL": 9,
+      "IFCCURTAINWALLTYPE": 1,
+      "IFCDIRECTION": 305,
+      "IFCDISTRIBUTIONPORT": 60,
+      "IFCDOOR": 16,
+      "IFCDOORTYPE": 10,
+      "IFCELEMENTQUANTITY": 312,
+      "IFCEXTRUDEDAREASOLID": 121,
+      "IFCFACE": 916,
+      "IFCFACEBOUND": 916,
+      "IFCFACETEDBREP": 77,
+      "IFCFURNITURE": 32,
+      "IFCFURNITURETYPE": 13,
+      "IFCGEOMETRICREPRESENTATIONCONTEXT": 1,
+      "IFCLIGHTFIXTURE": 10,
+      "IFCLIGHTFIXTURETYPE": 7,
+      "IFCLOCALPLACEMENT": 564,
+      "IFCMATERIAL": 175,
+      "IFCMATERIALCONSTITUENT": 103,
+      "IFCMATERIALCONSTITUENTSET": 44,
+      "IFCMATERIALDEFINITIONREPRESENTATION": 174,
+      "IFCMATERIALLAYER": 43,
+      "IFCMATERIALLAYERSET": 15,
+      "IFCMATERIALLAYERSETUSAGE": 58,
+      "IFCMEMBER": 144,
+      "IFCMEMBERTYPE": 63,
+      "IFCOPENINGELEMENT": 29,
+      "IFCORGANIZATION": 1,
+      "IFCOWNERHISTORY": 1,
+      "IFCPERSON": 1,
+      "IFCPERSONANDORGANIZATION": 1,
+      "IFCPLATE": 44,
+      "IFCPLATETYPE": 22,
+      "IFCPOLYLINE": 41,
+      "IFCPOLYLOOP": 916,
+      "IFCPRESENTATIONSTYLEASSIGNMENT": 174,
+      "IFCPRODUCTDEFINITIONSHAPE": 484,
+      "IFCPROJECT": 1,
+      "IFCPROPERTYSET": 2524,
+      "IFCPROPERTYSINGLEVALUE": 11231,
+      "IFCQUANTITYAREA": 204,
+      "IFCQUANTITYLENGTH": 349,
+      "IFCQUANTITYVOLUME": 271,
+      "IFCRAILING": 10,
+      "IFCRAILINGTYPE": 1,
+      "IFCRECTANGLEPROFILEDEF": 81,
+      "IFCRELAGGREGATES": 17,
+      "IFCRELASSIGNSTOGROUP": 1,
+      "IFCRELASSOCIATESMATERIAL": 102,
+      "IFCRELCONTAINEDINSPATIALSTRUCTURE": 15,
+      "IFCRELDEFINESBYPROPERTIES": 2318,
+      "IFCRELDEFINESBYTYPE": 199,
+      "IFCRELFILLSELEMENT": 26,
+      "IFCRELNESTS": 39,
+      "IFCRELSERVICESBUILDINGS": 1,
+      "IFCRELVOIDSELEMENT": 29,
+      "IFCROOF": 2,
+      "IFCROOFTYPE": 2,
+      "IFCSANITARYTERMINAL": 9,
+      "IFCSANITARYTERMINALTYPE": 6,
+      "IFCSHAPEREPRESENTATION": 484,
+      "IFCSITE": 1,
+      "IFCSIUNIT": 10,
+      "IFCSLAB": 34,
+      "IFCSLABTYPE": 10,
+      "IFCSPACE": 14,
+      "IFCSPACETYPE": 14,
+      "IFCSTAIR": 3,
+      "IFCSTAIRFLIGHT": 3,
+      "IFCSTAIRFLIGHTTYPE": 2,
+      "IFCSTAIRTYPE": 2,
+      "IFCSTYLEDITEM": 174,
+      "IFCSTYLEDREPRESENTATION": 174,
+      "IFCSURFACESTYLE": 174,
+      "IFCSURFACESTYLERENDERING": 174,
+      "IFCSYSTEM": 1,
+      "IFCSYSTEMFURNITUREELEMENT": 3,
+      "IFCTRIANGULATEDFACESET": 349,
+      "IFCUNITASSIGNMENT": 1,
+      "IFCWALL": 47,
+      "IFCWALLTYPE": 8,
+      "IFCWINDOW": 17,
+      "IFCWINDOWTYPE": 6
+    },
+    "exported_building_elements": {
+      "IFCBUILDINGELEMENTPROXY": 65,
+      "IFCCOLUMN": 3,
+      "IFCCOVERING": 2,
+      "IFCCURTAINWALL": 9,
+      "IFCDOOR": 16,
+      "IFCFURNITURE": 32,
+      "IFCLIGHTFIXTURE": 10,
+      "IFCMEMBER": 144,
+      "IFCPLATE": 44,
+      "IFCRAILING": 10,
+      "IFCROOF": 2,
+      "IFCSANITARYTERMINAL": 9,
+      "IFCSLAB": 34,
+      "IFCSPACE": 14,
+      "IFCSTAIR": 3,
+      "IFCSTAIRFLIGHT": 3,
+      "IFCSYSTEMFURNITUREELEMENT": 3,
+      "IFCWALL": 47,
+      "IFCWINDOW": 17
+    },
+    "material_count": 175,
+    "relations": {
+      "IFCRELFILLSELEMENT": [
+        [
+          "198749",
+          "906937"
+        ],
+        [
+          "422243",
+          "422466"
+        ],
+        [
+          "424922",
+          "425292"
+        ],
+        [
+          "427092",
+          "744522"
+        ],
+        [
+          "427092",
+          "744523"
+        ],
+        [
+          "427092",
+          "744524"
+        ],
+        [
+          "427092",
+          "744525"
+        ],
+        [
+          "428588",
+          "485432"
+        ],
+        [
+          "428588",
+          "498006"
+        ],
+        [
+          "428588",
+          "554383"
+        ],
+        [
+          "428745",
+          "457479"
+        ],
+        [
+          "428745",
+          "457534"
+        ],
+        [
+          "428745",
+          "457542"
+        ],
+        [
+          "428745",
+          "706288"
+        ],
+        [
+          "429964",
+          "485679"
+        ],
+        [
+          "430064",
+          "430997"
+        ],
+        [
+          "430064",
+          "431064"
+        ],
+        [
+          "430064",
+          "939962"
+        ],
+        [
+          "430064",
+          "940221"
+        ],
+        [
+          "430318",
+          "431198"
+        ],
+        [
+          "430412",
+          "431144"
+        ],
+        [
+          "430859",
+          "505974"
+        ],
+        [
+          "849032",
+          "735853"
+        ],
+        [
+          "849032",
+          "736152"
+        ],
+        [
+          "849032",
+          "736223"
+        ],
+        [
+          "849032",
+          "736330"
+        ]
+      ]
+    },
+    "storey_count": 6,
+    "storeys": {
+      "IFCBUILDINGSTOREY": [
+        [
+          "Ceiling",
+          "8.858268"
+        ],
+        [
+          "Foundation",
+          "-2.624672"
+        ],
+        [
+          "Level 1",
+          "0.000000"
+        ],
+        [
+          "Level 1 Living Rm.",
+          "-1.804462"
+        ],
+        [
+          "Level 2",
+          "9.842520"
+        ],
+        [
+          "Roof Line",
+          "19.685039"
+        ]
+      ]
+    }
+  },
+  "observation_hash_sha256": "63803b0557efbe54a99d809732a38d79028d5d908bce086a749c2855de2ebdc4",
+  "schema_version": "1.1.0",
+  "semantic_surface_covered": [
+    "entity_counts",
+    "relations",
+    "storeys"
+  ],
+  "unsupported_entities": [
+    "partial_element_geometry",
+    "revit_compound_assemblies_and_walltype_widths",
+    "floor_slab_extrusion_thickness",
+    "door_window_host_wall_binding",
+    "schema_field_wall_instances",
+    "partial_revit_element_parameters"
+  ],
+  "warnings": [
+    "Unsupported or incomplete geometry was reported: unsupported_geometry_unresolved_host=7, unsupported_geometry_missing_level=11.",
+    "6 building storey name(s) came from partition Level records; 252 of the 267 element(s) reached their storey through the Level ElementId their own element record names (#219, RE-27; the base constraint where it names two, RE-59), 4 through a measured elevation match (#213), and 11 reached no storey and are contained in the building.",
+    "Suppressed 31 low-confidence schema scan candidates from default export."
+  ],
+  "witness_id": "rvt-rs",
+  "witness_version": "0.29.0"
+}

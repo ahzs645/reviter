@@ -82,7 +82,7 @@ carries no element ownership. Measured from Reviter's own per-triangle
 Reviter's in-memory geometry is broadly on par with RvtIO and matches more IDs.
 Largest outliers worth a look: School roof 140056, RAC topography and
 structural foundations, UNBC floor 502039 and stair supports (from manifest
-bounds; see `docs/rvt-benchmark-retest/`).
+bounds; see `docs/rvt-benchmark-retest/reviter/`).
 
 ### GLB export defects (both confirmed)
 
@@ -117,16 +117,51 @@ byte-identical to the benchmark's outputs on all four models.
 RvtIO's IFC is IFC2X3. Not re-tested: the regrouping follow-up for Top Rails /
 stairs and the write-check stages.
 
-## rvt-rs 0.29.0 and rvt-prt 0.2.0
+## rvt-rs 0.29.0 and rvt-prt 0.2.0 — paused, partial
 
-Retest in progress.
+Cloned `DrunkOnJava/rvt-rs` at `4980cbef` and `puzzbobb/rvt-prt` at
+`8f031c18`; github.com release downloads are refused by this environment's
+proxy, so everything is built from source (git clone and crates.io work).
 
-## BIMCraft (`f76d1858`)
+- Native CLIs (`rvt-info`, `rvt-ifc`, `rvt-gltf`, `rvt-elements`,
+  `rvt-sheet`, `rvt-schedule`) built successfully.
+- Native IFC + GLB done for rac, school and snowdon (observations in
+  `docs/rvt-benchmark-retest/rvt-rs/results/native/`; IFC building elements
+  with geometry: 455, 5,597 and 6,102). **unbc not yet run.**
+- WASM build and rvt-prt (maturin) build were mid-compile when the container
+  restarted. Not yet tested: WASM open/GLB on rac and unbc (report: UNBC
+  ≈137 s, 2.10 GiB), the WASM API change, the 425 / 5,470 / 1,310 / 36,124 ID
+  matches, UNBC 35,237 within 5 cm, wall 1734187, and rvt-prt sheet listing
+  and RAC A102 / School A1 prints.
 
-Retest in progress.
+## BIMCraft (`f76d1858`) — paused, not built
+
+The first `cargo build --release` was killed with SIGKILL while compiling
+`bimcraft-core` (memory pressure from parallel builds on a 15 GB machine);
+the second build was interrupted by a container restart. No BIMCraft claim has
+been retested yet. Rebuild with `-j1` or after other jobs finish.
+
+## Resuming
+
+Inputs: download the shared Drive folder again (or reuse a copy) and check
+the hashes against the evidence bundle's `inputs/manifest.json`. The evidence
+bundle is `rvt-benchmark-evidence.zip` on Drive. Remaining work, in order:
+
+1. rvt-rs: native unbc; build `rvt-wasm` for `wasm32-unknown-unknown` and run
+   rac/unbc in Node; run `docs/rvt-benchmark-retest/rvt-rs/compare_ids.py`
+   against the Autodesk references.
+2. rvt-prt: build the wheel with maturin; `list` all four models; print RAC
+   A102 and School A1; render and inspect the PDFs.
+3. BIMCraft: build `bimcraft-cli` at `-j1`; rerun the four models with the
+   benchmark's limits (300 s, 3,072 MiB, 2 threads) and one longer UNBC run.
+4. Replace the two "paused" sections above with claim-by-claim verdicts.
 
 ## Reproduction
 
-Scripts in `docs/rvt-benchmark-retest/`: `reference_ids.py` (reference IDs and
-manifest-bounds comparison), `glb_units.mjs` (per-triangle bounds and unit
-test), `stair_regroup.py` (unmatched stair attribution).
+Scripts and trimmed results are in `docs/rvt-benchmark-retest/`:
+
+- `reviter/reference_ids.py`: reference IDs and manifest-bounds comparison.
+- `reviter/glb_units.mjs`: per-triangle bounds and the unit test.
+- `reviter/stair_regroup.py`: attribution of the unmatched stairs.
+- `reviter/results/<model>/`: summary metrics, comparison and unit results.
+- `rvtio/`, `rvt-rs/`, `bimcraft/`: the harness and comparison scripts each tool's retest used. These were written in a scratch workspace, so adjust the paths before rerunning them.

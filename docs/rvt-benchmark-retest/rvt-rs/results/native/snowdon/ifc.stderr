@@ -1,0 +1,14 @@
+rvt-ifc: 4308 of 4549 bounding-box bodies drawn from their saved graphics (6879053 triangles); 48 kept their box, their saved graphics not decoding whole
+rvt-ifc: 0 of 15 walls that embed a curtain wall drawn from their saved graphics, Revit having raised their base; 0 kept their body, their saved graphics not decoding whole
+rvt-ifc: Revit property sets on 1132 elements and 169 types, and type sets on 0 elements of types with no type object (6001 properties, 76 named parameters left out)
+rvt-ifc: 2 ramp flights written, each carrying its container ramp's body (0 container ramps given none)
+rvt-ifc: 3 multistory stair copies written in 3 groups (286 entities; their GlobalIds are derived from their originals', not Revit's; 0 spans or stairs left uncopied)
+rvt-ifc: wrote 310528218 bytes to out/native/snowdon/model.ifc
+rvt-ifc: 6180 building element(s), 6102 with geometry and 73 carried by their parts, on 18 storey(s)
+  1625 IfcMember, 1078 IfcWall, 994 IfcBuildingElementProxy, 462 IfcPlate, 447 IfcLightFixture, 345 IfcFurniture, and 17 more type(s)
+  141 of the bodies are their element record's bounding box: placed and sized, shape not decoded
+  1 rooms take the outline of their stored solid's floor, read from its edges where neither the walk nor the span closed it (SpaceOutlineSource stored_solid_edges)
+  left out as Revit's own export leaves them out: 61 without a 3D body, 27 in non-primary design options, 24 empty curtain panels, 23 curtain panels that are the host panel of another curtain wall
+rvt-ifc: readiness geometry (score 1.00)
+rvt-ifc: wrote diagnostics 221893 bytes to out/native/snowdon/diagnostics.json
+rvt-ifc: wrote observation (18830 bytes) to out/native/snowdon/observation.json
