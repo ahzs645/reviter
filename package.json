@@ -35,6 +35,7 @@
     "cad:analyze": "node --experimental-strip-types scripts/analyze-dwg-floors.ts",
     "cad:paths": "node --experimental-strip-types scripts/analyze-dwg-paths.ts",
     "rvt:project-info": "node --experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/rvt-project-info.ts",
+    "rvt:element-text": "node --experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/rvt-element-text.ts",
     "inspect:rvt-evidence": "node --experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/inspect-native-evidence.ts",
     "inspect:rvt-schedules": "node --experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/inspect-native-schedules.ts",
     "inspect:rvt-organization": "node --experimental-strip-types --import ./scripts/register-test-typescript.mjs scripts/inspect-native-spatial-organization.ts",

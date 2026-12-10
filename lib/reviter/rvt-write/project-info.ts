@@ -21,14 +21,22 @@
  * Anything else is refused, never guessed.
  */
 
-import { deflateSync, gunzipSync, inflateSync } from "fflate";
+import { deflateSync, inflateSync } from "fflate";
 
-import { parseBasicFileInfoProperties } from "../basic-file-info.ts";
-import { elementIdBytesFromSchema } from "../element-id-width.ts";
-import { stripRevitPageChecksums } from "../revit-container.ts";
-import { readSchema, schemaClassesByName, schemaClassIndex } from "../schema-reader.ts";
-import { patchCompoundFile, readCfbLayout, readCfbStream, verifyPatchedCompoundFile } from "./cfb-patch.ts";
-import { crc32, editPartition, partitionTagsFromSchema, readPartition, type PartitionTags } from "./partition-stream.ts";
+import { patchCompoundFile, readCfbStream, verifyPatchedCompoundFile } from "./cfb-patch.ts";
+import { crc32, editPartition } from "./partition-stream.ts";
+import {
+  encodeText,
+  openRvtForWrite,
+  recordClass,
+  RvtWriteRefused,
+  scanProjectRecords,
+  splice,
+  validateText,
+  type RvtWriteSource,
+} from "./source.ts";
+
+export { RvtWriteRefused, type RvtWriteRefusalCode } from "./source.ts";
 
 export const PROJECT_INFO_FIELDS = {
   PROJECT_NAME: { id: -1006317, xml: "Project_Name" },
@@ -41,28 +49,6 @@ export const PROJECT_INFO_FIELDS = {
 
 export type ProjectInfoField = keyof typeof PROJECT_INFO_FIELDS;
 
-export type RvtWriteRefusalCode =
-  | "workshared-model"
-  | "cloud-model"
-  | "missing-metadata"
-  | "unsupported-release"
-  | "missing-schema"
-  | "partition-framing-failed"
-  | "missing-element"
-  | "unsupported-parameter"
-  | "invalid-parameter-value"
-  | "unverified-parameter-storage";
-
-/** A write refused before anything was produced; `code` follows RvtIO's refusal codes. */
-export class RvtWriteRefused extends Error {
-  readonly code: RvtWriteRefusalCode;
-  constructor(code: RvtWriteRefusalCode, message: string) {
-    super(message);
-    this.name = "RvtWriteRefused";
-    this.code = code;
-  }
-}
-
 export type ProjectInfoWriteResult = {
   bytes: Uint8Array;
   release: number;
@@ -73,55 +59,6 @@ export type ProjectInfoWriteResult = {
   value: string;
   changedStreams: string[];
 };
-
-type SourceContext = {
-  file: Uint8Array;
-  layout: ReturnType<typeof readCfbLayout>;
-  release: number;
-  tags: PartitionTags;
-  idWidth: 4 | 8;
-  projectInfoClass: number;
-};
-
-function openSource(file: Uint8Array): SourceContext {
-  const layout = readCfbLayout(file);
-  const has = (path: string) => layout.entries.some((entry) => entry.kind === "stream" && entry.path === path);
-  if (!has("BasicFileInfo") || !has("ProjectInformation")) {
-    throw new RvtWriteRefused("missing-metadata", "BasicFileInfo or ProjectInformation is missing.");
-  }
-  const info = parseBasicFileInfoProperties(readCfbStream(file, "BasicFileInfo", layout));
-  if (info.isSingleUserCloudModel === undefined || info.worksharing === undefined || info.format === undefined) {
-    throw new RvtWriteRefused("missing-metadata", "BasicFileInfo lacks its sharing, hosting or release fields.");
-  }
-  if (info.isSingleUserCloudModel) throw new RvtWriteRefused("cloud-model", "Cloud models are not written.");
-  if (info.worksharing !== "Not enabled") throw new RvtWriteRefused("workshared-model", "Workshared models are not written.");
-  if (info.format < 2020 || info.format > 2027) {
-    throw new RvtWriteRefused("unsupported-release", `Revit ${info.format} is outside 2020 to 2027.`);
-  }
-  if (!has("Formats/Latest")) throw new RvtWriteRefused("missing-schema", "Formats/Latest is missing.");
-  let schemaBytes: Uint8Array;
-  try {
-    schemaBytes = gunzipSync(stripRevitPageChecksums(readCfbStream(file, "Formats/Latest", layout)));
-  } catch {
-    throw new RvtWriteRefused("missing-schema", "Formats/Latest could not be inflated.");
-  }
-  const schema = readSchema(schemaBytes);
-  if (!schema.ok) throw new RvtWriteRefused("missing-schema", `Formats/Latest could not be read: ${schema.error}.`);
-  const idWidth = elementIdBytesFromSchema(schema.schema.classes);
-  const expectedWidth = info.format >= 2024 ? 8 : 4;
-  if (idWidth !== expectedWidth) {
-    throw new RvtWriteRefused("unsupported-release", `The schema's element id width ${idWidth} does not fit Revit ${info.format}.`);
-  }
-  const projectInfoClass = schemaClassIndex(schemaClassesByName(schema.schema), "ProjectInfo");
-  if (projectInfoClass < 0) throw new RvtWriteRefused("missing-schema", "Formats/Latest has no ProjectInfo class.");
-  let tags: PartitionTags;
-  try {
-    tags = partitionTagsFromSchema(schemaBytes);
-  } catch (error) {
-    throw new RvtWriteRefused("missing-schema", (error as Error).message);
-  }
-  return { file, layout, release: info.format, tags, idWidth, projectInfoClass };
-}
 
 type TableEntry = { id: number; valueOffset: number; units: number; text: string };
 
@@ -169,31 +106,6 @@ function findTableEntry(body: Uint8Array, parameterId: number): TableEntry {
     );
   }
   return found[0]!;
-}
-
-function utf16(value: string): Uint8Array {
-  const out = new Uint8Array(4 + 2 * value.length);
-  new DataView(out.buffer).setUint32(0, value.length, true);
-  for (let i = 0; i < value.length; i += 1) {
-    const unit = value.charCodeAt(i);
-    out[4 + 2 * i] = unit & 0xff;
-    out[5 + 2 * i] = unit >>> 8;
-  }
-  return out;
-}
-
-function validateText(value: string): void {
-  if (!value.isWellFormed()) {
-    throw new RvtWriteRefused("invalid-parameter-value", "The text holds an unpaired surrogate.");
-  }
-  // Line breaks are CRLF, written raw into the XML as Revit writes them (Snowdon's multi-line address). Otherwise
-  // the XML 1.0 character range without control characters.
-  if (/[\u0000-\u0008\u000a-\u001f\ufffe\uffff]/.test(value.replace(/\r\n/g, ""))) {
-    throw new RvtWriteRefused(
-      "invalid-parameter-value",
-      "The text contains a control character, or a line break that is not CRLF, which the stored XML cannot carry.",
-    );
-  }
 }
 
 const XML_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
@@ -331,33 +243,32 @@ function projectXmlField(xml: string, field: string): { start: number; end: numb
   return { start, end: start + match[2]!.length, text: xmlUnescape(match[2]!) };
 }
 
-function locateProjectInfo(context: SourceContext): { partition: string; owner: bigint; body: Uint8Array } {
+function locateProjectInfo(context: RvtWriteSource): { partition: string; owner: bigint; body: Uint8Array } {
+  const projectInfoClass = context.classIndex("ProjectInfo");
+  if (projectInfoClass < 0) throw new RvtWriteRefused("missing-schema", "Formats/Latest has no ProjectInfo class.");
   const found: Array<{ partition: string; owner: bigint; body: Uint8Array }> = [];
-  for (const entry of context.layout.entries) {
-    if (entry.kind !== "stream" || !/^Partitions\/\d+$/.test(entry.path)) continue;
-    let records;
-    try {
-      records = readPartition(readCfbStream(context.file, entry.path, context.layout), context.tags, context.idWidth);
-    } catch (error) {
-      throw new RvtWriteRefused("partition-framing-failed", `${entry.path}: ${(error as Error).message}`);
+  scanProjectRecords(context, (partition, record) => {
+    if (record.channel === 102 && recordClass(record.body) === projectInfoClass) {
+      found.push({ partition, owner: record.owner, body: record.body });
     }
-    for (const record of records) {
-      if (record.block !== 0 || record.channel !== 102 || record.body.length < 2) continue;
-      if ((record.body[0]! | (record.body[1]! << 8)) === context.projectInfoClass) {
-        found.push({ partition: entry.path, owner: record.owner, body: record.body });
-      }
-    }
-  }
+  });
   if (found.length !== 1) {
     throw new RvtWriteRefused("missing-element", `The project holds ${found.length} ProjectInfo records; exactly one is written.`);
   }
   return found[0]!;
 }
 
+function requireProjectInformation(context: RvtWriteSource): void {
+  if (!context.layout.entries.some((entry) => entry.kind === "stream" && entry.path === "ProjectInformation")) {
+    throw new RvtWriteRefused("missing-metadata", "ProjectInformation is missing.");
+  }
+}
+
 /** The current value of a Project Information text field, checked against the ProjectInformation XML. */
 export function readProjectInfoField(file: Uint8Array, field: ProjectInfoField): string {
-  const context = openSource(file);
+  const context = openRvtForWrite(file);
   const { body } = locateProjectInfo(context);
+  requireProjectInformation(context);
   const definition = PROJECT_INFO_FIELDS[field];
   const stored = findTableEntry(body, definition.id);
   const xml = new TextDecoder().decode(readSingleEntryZip(readCfbStream(file, "ProjectInformation", context.layout)).data);
@@ -376,9 +287,10 @@ export function setProjectInfoField(file: Uint8Array, field: ProjectInfoField, v
   const definition = PROJECT_INFO_FIELDS[field];
   if (!definition) throw new RvtWriteRefused("unsupported-parameter", `Writing ${String(field)} has not been verified.`);
   validateText(value);
-  const context = openSource(file);
+  const context = openRvtForWrite(file);
   const located = locateProjectInfo(context);
   const stored = findTableEntry(located.body, definition.id);
+  requireProjectInformation(context);
 
   const zipEntry = readSingleEntryZip(readCfbStream(file, "ProjectInformation", context.layout));
   const xml = new TextDecoder("utf-8", { fatal: true }).decode(zipEntry.data);
@@ -396,11 +308,7 @@ export function setProjectInfoField(file: Uint8Array, field: ProjectInfoField, v
   };
   if (stored.text === value) return { ...base, bytes: file.slice(), changedStreams: [] };
 
-  const oldLength = 4 + 2 * stored.units;
-  const body = new Uint8Array(located.body.length - oldLength + 4 + 2 * value.length);
-  body.set(located.body.subarray(0, stored.valueOffset));
-  body.set(utf16(value), stored.valueOffset);
-  body.set(located.body.subarray(stored.valueOffset + oldLength), stored.valueOffset + 4 + 2 * value.length);
+  const body = splice(located.body, stored.valueOffset, 4 + 2 * stored.units, encodeText(value));
   if (findTableEntry(body, definition.id).text !== value) {
     throw new RvtWriteRefused("unverified-parameter-storage", "The updated record could not be read back.");
   }

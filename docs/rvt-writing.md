@@ -13,11 +13,13 @@ yet.** Until it has, treat edited files as candidates, and keep the source.
 | Change | Command |
 | --- | --- |
 | Project Information text: `PROJECT_NAME`, `PROJECT_NUMBER`, `PROJECT_ADDRESS`, `CLIENT_NAME`, `PROJECT_STATUS`, `PROJECT_ISSUE_DATE` | `npm run rvt:project-info -- <source.rvt> <output.rvt> <FIELD> "<value>"` |
+| Mark (`ALL_MODEL_MARK`) and Comments (`ALL_MODEL_INSTANCE_COMMENTS`) on a straight wall | `npm run rvt:element-text -- <source.rvt> <output.rvt> <elementId> <PARAMETER> "<value>"` |
 
-To read the six fields, give only the source:
-`npm run rvt:project-info -- <source.rvt>`.
+To read the values, leave out the output and the new value:
+`npm run rvt:project-info -- <source.rvt>` or
+`npm run rvt:element-text -- <source.rvt> <elementId>`.
 
-The command:
+Both commands:
 - Never changes the source.
 - Never replaces an existing file: it writes a temporary file and links it into
   place.
@@ -61,6 +63,32 @@ The command:
    - **The XML.** Exactly one `type="system"` XML element must hold the field,
      and its text must equal the stored value. Only that text changes; the rest
      of the XML and the ZIP entry's name, time, date and flags are kept.
+5. **Record walk** (`record-walker.ts`, ported from RvtIO's `WideBlockWalker`).
+   An element record is read field by field from the class schema in
+   `Formats/Latest`: the class chain's stored fields, base class first, then
+   every object an owned pointer queued, in queue order. A walk counts only when
+   it ends exactly at the end of the body. RvtIO's extensible-storage entity
+   schemas are not ported: a record holding an entity is read through its root
+   fields only, and the writers refuse it.
+6. **Mark and Comments** (`element-text.ts`, following RvtIO's
+   `ParameterWriter`). Text values live in the element's
+   `m_pParamValueSetAString` store: a sorted array of
+   `(m_paramId, m_value)` rows. An existing value is replaced in place; a new
+   one is inserted at its sorted position and the count raised; a wall without
+   a store gets one. The body is walked again and must read the new value. The
+   write is refused unless:
+   - the element has exactly one header and one body record in the project's
+     own block;
+   - the header is in the Walls category and in no design option;
+   - the body is an `SWall` that walks exactly, with `Element.m_id` equal to
+     the element id;
+   - it is no group member and has no global-parameter association;
+   - the store and its rows have the expected classes, and the parameter has
+     at most one row.
+
+   Loaded family instances (doors, furniture, curtain-wall panels…) are
+   refused with `unsupported-parameter-owner`: RvtIO checks the family's own
+   parameter declarations first, and that check is not ported.
 
 The write is refused for workshared or cloud models, releases outside
 2020–2027, an element id width that doesn't match the release, a schema
@@ -79,6 +107,10 @@ with the XML. Refusal codes follow RvtIO's
 | RvtIO's `save-as --check` accepts the written file (parity, framing, checksums) | yes | yes | yes | yes |
 | RvtIO's full reader shows the new value | yes (`-1006317: "Sample House - edited"`) | — | — | — |
 | Reviter converts the written file to the same geometry as the source | yes (94 meshes, 207,430 triangles, 959 elements) | — | — | — |
+| Record walk ends exactly at the end of every element body (block 0) | 8,327 / 8,327 | 17,524 / 17,524 | 46,301; 1,333 entity records read through the root only | 74,438 / 74,438 |
+| Mark created, Comments added, Mark replaced; record bodies byte-identical to RvtIO's `set-parameter` | yes (wall 423099, all three steps) | test passes | — | yes (wall 978605, Mark created) |
+| RvtIO's `save-as --check` accepts the Mark/Comments file | yes | — | — | yes |
+| RvtIO's full reader shows the new Mark and Comments | yes | — | — | — |
 | Opened in Revit | **not done** | | | |
 
 Other findings:
@@ -91,23 +123,34 @@ Other findings:
   CRLF raw into the XML. New values may contain CRLF line breaks, written the
   same way; a lone CR or LF and other control characters are refused.
 
-Timing with Node 22: an edit takes about 6 s on RAC and School, 31 s on
-Snowdon and 25 s on UNBC (a 69 MB partition). Each partition is inflated and checked more than once.
+- None of UNBC's 9,274 walls has a Mark yet, so on UNBC only the "create a
+  store" path was compared with RvtIO; the insert and replace paths were
+  compared on RAC.
+
+Timing with Node 22: a Project Information edit takes about 6 s on RAC and
+School, 31 s on Snowdon and 25 s on UNBC (a 69 MB partition). A Mark edit on
+UNBC takes 28 s (RvtIO: 15 s). Each partition is inflated and checked more than
+once, and finding an element scans every partition.
 
 Tests:
-- `tests/rvt-write-container.test.ts` and `tests/rvt-write-partition.test.ts`
-  run on synthetic data.
-- Set `RVT_WRITE_SOURCE_RVT=<a Revit-saved .rvt>` to add the real-file checks.
+- `tests/rvt-write-container.test.ts`, `tests/rvt-write-partition.test.ts` and
+  `tests/rvt-write-element-text.test.ts` run on synthetic data (the last uses
+  a hand-built six-class schema for the record walk).
+- Set `RVT_WRITE_SOURCE_RVT=<a Revit-saved .rvt>` to add the real-file checks:
+  the walk over every record, Project Information, and Mark/Comments on the
+  first wall that can be written.
 
 ## Not yet written
 
-These RvtIO operations are not ported:
-- Comments, Mark and type identity fields on elements.
+These RvtIO operations are not ported yet:
+- Mark and Comments on anything but straight walls (family instances need the
+  family parameter check), and type identity fields.
 - Project and shared parameters.
 - Global parameters.
 - Level elevation, datum names and wall heights.
 - Family (`.rfa`) edits.
 - `Global/*` stream rewrites.
+- Extensible-storage entity schemas in the record walk.
 
-Most of them need RvtIO's schema-driven record walker (`WideBlockWalker`),
-which is the next piece to port.
+The record walker they need is now in place; each still needs its own
+storage checks ported from RvtIO and compared against RvtIO's output.

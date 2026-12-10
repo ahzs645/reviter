@@ -5,7 +5,7 @@ dependencies keep their own licences in `node_modules` and are not listed here.
 
 | Component | Files | Licence |
 | --- | --- | --- |
-| [RvtIO](https://github.com/IOExtend/RvtIO) at `01b3a9e75c876092b8537f24ea6df3272a714e30` | `lib/reviter/rvt-write/page-codec.ts` (port of `src/RvtIO/Writing/PageCodec.cs`); `lib/reviter/rvt-write/partition-stream.ts` (framing from `src/RvtIO/Parsing/PartitionFraming.cs`, editing from `src/RvtIO/Writing/PartitionStreamEditor.cs`); `lib/reviter/rvt-write/project-info.ts` (field list and the paired XML update from `src/RvtIO/Writing/ParameterWriter.cs`) | MIT, copyright (c) 2026 mahach666 |
+| [RvtIO](https://github.com/IOExtend/RvtIO) at `01b3a9e75c876092b8537f24ea6df3272a714e30` | `lib/reviter/rvt-write/page-codec.ts` (port of `src/RvtIO/Writing/PageCodec.cs`); `lib/reviter/rvt-write/partition-stream.ts` (framing from `src/RvtIO/Parsing/PartitionFraming.cs`, editing from `src/RvtIO/Writing/PartitionStreamEditor.cs`); `lib/reviter/rvt-write/project-info.ts` (field list and the paired XML update from `src/RvtIO/Writing/ParameterWriter.cs`); `lib/reviter/rvt-write/record-walker.ts` (port of `src/RvtIO/Parsing/WideBlockWalker.cs`); `lib/reviter/rvt-write/element-text.ts` (text-parameter store edits and checks from `src/RvtIO/Writing/ParameterWriter.cs`); `lib/reviter/rvt-write/source.ts` (release and worksharing checks from `ParameterWriter.cs`) | MIT, copyright (c) 2026 mahach666 |
 
 ## RvtIO
 
