@@ -98,6 +98,19 @@ attributed to child elements. 12 of the 22 are in Reviter's manifest as
 helpers; **10 are absent from the element manifest entirely** — an identity
 gap, not a geometry gap.
 
+**Fixed after the retest (2026-12-10).** The report's element manifest now
+also lists every element that has no bounds of its own but owns drawn
+elements in `Global/ElemTable`, when its own `ElementHeader` states a model
+category (`reportElementManifest` in `lib/reviter/export-report.ts`). Such an
+entry is `displayed: false`, with `geometry.source: "owned-elements"`, the
+union of its parts' bounds, its UniqueId and `ownedElementIds`. Helpers that
+are in the manifest but not drawn also list `ownedElementIds`. On UNBC the 10
+absent stairs are now listed as `Stairs` with their runs, landings and
+stringers (4–14 parts each). 121 owners qualify by ownership alone; the 111
+whose header states no category, or says `Views`, are left out rather than
+listed uncategorised. IFC and schedule exports are unchanged: they keep to
+elements with bounds of their own.
+
 ### Bounds accuracy (new; the report could not measure this for Reviter)
 
 The report compared bounds only for RvtIO and rvt-rs because Reviter's GLB
@@ -330,6 +343,33 @@ BIMCraft objects, not a fidelity measure; no geometry comparison was run.
 
 Not retested: the IfcOpenShell audit of Snowdon's IFC (7,447 physical
 elements, no duplicate GlobalIds) and the GLB numeric validation.
+
+## Regression test
+
+`tests/rvt-benchmark-regression.test.ts` repeats the Reviter measurement
+above from the inputs, with the reference extraction ported to TypeScript
+(`scripts/lib/rvt-benchmark.ts`). It holds each model to
+`tests/fixtures/rvt-benchmark-baseline.json`, which reproduces every figure
+above (441 / 407, 5,473 / 5,446, 1,310 / 1,293, 36,400 / 36,159). It checks:
+- no fewer elements drawn or within 5 cm;
+- no newly undrawn or newly out-of-tolerance element;
+- no known outlier more than 5 cm worse;
+- every undrawn reference element listed in the report manifest.
+
+The 5 cm checks run twice: on the drawn triangles, and on the bounds the
+report's manifest records. The named outliers are pinned where they occur.
+RAC topography 490318 and 411452 and structural foundation 766598 are off in
+the drawn geometry. School roof 140056, UNBC floor 502039 and stairs supports
+1523160–1523162 are off only in the manifest bounds: their drawn triangles are
+within 5 cm. Improvements are reported as test diagnostics. Run it with the
+shared input folder:
+
+```bash
+RVT_BENCHMARK_INPUTS="/path/to/UNBC BIM" NODE_OPTIONS=--max-old-space-size=6144 node --experimental-strip-types --import ./scripts/register-test-typescript.mjs --test tests/rvt-benchmark-regression.test.ts
+```
+
+After reviewing a change, `npm run rvt:benchmark-baseline -- "/path/to/UNBC BIM"`
+rewrites the baseline.
 
 ## Reproduction
 
