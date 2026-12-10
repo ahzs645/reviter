@@ -19,7 +19,8 @@ const restored = sourceInspectionScene(deserialize(rawCache));
 if (recipe.expectedVertices !== undefined && recipe.expectedVertices !== restored.vertices ||
     recipe.expectedTriangles !== undefined && recipe.expectedTriangles !== restored.triangles)
   throw Error("Recovered scene counts differ from the bound recipe");
-const glb = new Uint8Array(makeGlb(restored.model));
+// The Blender inspection renderer places cameras in model feet.
+const glb = new Uint8Array(makeGlb(restored.model, { layout: "legacy-revit-feet" }));
 const config = recipe.render;
 if (!config || config.version !== 1 || !Array.isArray(config.views) || !config.views.length)
   throw Error("A versioned inspection camera recipe is required");

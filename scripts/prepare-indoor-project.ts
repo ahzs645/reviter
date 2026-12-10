@@ -135,7 +135,7 @@ if (!["native", "simplified"].includes(windowDetail)) throw new Error("--windows
 if (dataset.windowDisplay) dataset.windowDisplay.mode = windowDetail as "native" | "simplified";
 const scene = args.includes("--no-scene")
   ? undefined
-  : original.scene ?? new Uint8Array(makeGlb(result));
+  : original.scene ?? new Uint8Array(makeGlb(result, { layout: "legacy-revit-feet" }));
 const bytes = await createProjectPackage(original.model, rooms, {
   indoor: dataset,
   scene,

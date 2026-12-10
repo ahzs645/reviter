@@ -29,7 +29,8 @@ scope.onmessage = async (event) => {
       type: "progress",
       message: "Preparing the georeferenced 3D scene…",
     });
-    const scene = new Uint8Array(makeGlb(model));
+    // The package scene stays in the legacy Revit-feet layout its readers expect.
+    const scene = new Uint8Array(makeGlb(model, { layout: "legacy-revit-feet" }));
     scope.postMessage({ type: "complete", indoor, scene }, [scene.buffer]);
   } catch (error) {
     scope.postMessage({

@@ -131,6 +131,21 @@ bounds; see `docs/rvt-benchmark-retest/reviter/`).
 `tests/export-glb-native-material.test.ts` and `tests/export-ifc.test.ts`
 pass (11 tests) but neither asserts units or per-element ownership.
 
+**Fixed after the retest (2026-12-10).** `makeGlb` now writes a conforming glTF
+by default: the root node scales feet to metres (positions stay the exact
+Float32 local feet), each triangle keeps its Revit element through
+`EXT_mesh_features` (`_FEATURE_ID_0` indexes the primitive's
+`extras.revitElementIds`; vertices shared across elements are duplicated), and
+a third defect found by the Khronos glTF validator is fixed: vertices with no
+area-weighted normal had zero-length normals (25,127 errors on RAC before and
+after the first two fixes; 0 now). The indoor project package scene, the
+indoor worker and the source-inspection renderer read the feet layout, so they
+request `layout: "legacy-revit-feet"`, which is byte-identical to the old
+output (`tests/export-glb-units-ownership.test.ts` pins its SHA-256). From the
+GLB file alone, with no manual scaling, RAC gives 441 matches / 407 within
+5 cm and UNBC 36,400 / 36,159: the in-memory figures above. Both files pass the
+glTF validator with 0 errors and 0 warnings.
+
 ## RvtIO v0.8.0 (`01b3a9e7`, built from source, .NET 10 SDK)
 
 Every claim reproduced; `model.glb`, `model.ifc` and `elements.csv` are

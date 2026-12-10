@@ -4,6 +4,7 @@ usage: glb_elements.py MODE GLB OUT.json [extra]
 MODE autodesk : extra = SVF zip; node extras.autodeskDbId -> SVF property ElementId
 MODE idmap    : extra = JSON {node_index: element_id} (e.g. from WASM entity mapping)
 MODE wasm     : extra = wasm-entity-source-ids.json; node extras.entityIndex -> source id
+MODE features : Reviter GLB; per-vertex _FEATURE_ID_0 -> primitive extras.revitElementIds (EXT_mesh_features)
 Output: {element_id: {min,max,triangles,nodes}} in composed world frame (metres for both).
 """
 import gzip, json, struct, sys, zipfile
@@ -62,17 +63,31 @@ def walk(i, parent):
     nd = nodes[i]; w = parent @ local(nd)
     if 'mesh' in nd:
         stats['meshNodes'] += 1; ex = nd.get('extras', {}) or {}
-        if mode == 'autodesk': eid = dbid_eid(ex['autodeskDbId']) if 'autodeskDbId' in ex else None
+        if mode == 'features': eid = None
+        elif mode == 'autodesk': eid = dbid_eid(ex['autodeskDbId']) if 'autodeskDbId' in ex else None
         elif mode == 'idmap': eid = idof.get(i)
         else:
             sid = ents.get(ex.get('entityIndex')); eid = str(sid) if sid is not None else None
-        if eid is None or eid in ('', 'None'): stats['unmapped'] += 1
+        if mode != 'features' and (eid is None or eid in ('', 'None')): stats['unmapped'] += 1
         for p in doc['meshes'][nd['mesh']]['primitives']:
             if p.get('mode', 4) != 4: continue
             v = acc(p['attributes']['POSITION']).astype(float)
             idx = acc(p['indices']).reshape(-1) if 'indices' in p else np.arange(len(v))
             stats['triangles'] += len(idx) // 3
             if not len(idx): continue
+            if mode == 'features':
+                if '_FEATURE_ID_0' not in p['attributes']:
+                    stats['unmapped'] += 1; continue
+                fid = acc(p['attributes']['_FEATURE_ID_0']).reshape(-1).astype(np.int64)
+                table = p['extras']['revitElementIds']
+                used = np.unique(idx); wv = v[used] @ w[:3, :3].T + w[:3, 3]
+                for f in np.unique(fid[used]):
+                    if f >= len(table): continue
+                    pts = wv[fid[used] == f]; key = str(table[f])
+                    e = el.setdefault(key, {'min': [np.inf]*3, 'max': [-np.inf]*3, 'triangles': 0, 'nodes': []})
+                    e['min'] = np.minimum(e['min'], pts.min(0)).tolist(); e['max'] = np.maximum(e['max'], pts.max(0)).tolist()
+                    e['triangles'] += int((fid[idx[0::3]] == f).sum())
+                continue
             vv = v[np.unique(idx)]; vv = vv[np.isfinite(vv).all(1)]
             if not len(vv): continue
             vv = vv @ w[:3, :3].T + w[:3, 3]
