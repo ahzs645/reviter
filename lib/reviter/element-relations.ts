@@ -24,6 +24,7 @@
  * it shares with the 2025 copy of the project have the same owner.
  */
 import { narrowElementIds } from "./element-id-width.ts";
+import type { ElementHeader } from "./element-headers.ts";
 
 const RECORD_START = 34;
 const RECORD_STRIDE = 40;
@@ -289,4 +290,34 @@ export function buildElementOwnershipGraph(
   }
 
   return { recordsById, parentByElement, childrenByOwner, roots, selfOwned };
+}
+
+/** `OST_Views`: a view, not a model element, even where it owns one. */
+const VIEWS_CATEGORY = -2_000_279;
+
+/**
+ * The header-stated category of every model element that owns another one.
+ *
+ * A container that Revit draws only through its parts, such as a stair, has no
+ * element bounds of its own and so no category anywhere else in the result.
+ * Views, view-specific elements and the elements of a family's own definition
+ * are left out, as are owners whose header states no category.
+ */
+export function ownerHeaderCategories(
+  ownership: ElementOwnershipDecode | undefined,
+  headers: ReadonlyMap<number, ElementHeader>,
+): Array<{ elementId: number; categoryId: number }> {
+  const owners = new Set<number>();
+  for (const record of ownership?.records ?? []) {
+    if (record.owningElementId != null && record.owningElementId !== record.elementId) owners.add(record.owningElementId);
+  }
+  return [...owners]
+    .sort((a, b) => a - b)
+    .flatMap((elementId) => {
+      const header = headers.get(elementId);
+      const categoryId = header?.categoryId;
+      if (categoryId == null || categoryId === VIEWS_CATEGORY) return [];
+      if (header!.ownerViewId != null || header!.familyId != null) return [];
+      return [{ elementId, categoryId }];
+    });
 }

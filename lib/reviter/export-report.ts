@@ -1,5 +1,6 @@
 /** JSON audit report: what was decoded, from what evidence, and what was not. */
 import type { ConvertResult, ElementBoundsRecord } from "./types.ts";
+import { builtInCategoryName } from "./built-in-categories.ts";
 import {
   bimSemanticFidelity,
   modelTreeFidelity,
@@ -217,6 +218,92 @@ export function elementManifest(result: ConvertResult) {
     });
 }
 
+type ManifestEntry = ReturnType<typeof elementManifest>[number];
+type ReportManifestEntry = Omit<ManifestEntry, "geometry"> & {
+  geometry: Omit<ManifestEntry["geometry"], "source" | "finalProvenance"> & {
+    source: ManifestEntry["geometry"]["source"] | "owned-elements";
+    finalProvenance: ManifestEntry["geometry"]["finalProvenance"] | "drawn-by-owned-elements";
+  };
+  /** Manifest elements this one owns directly, for an entry not drawn itself. */
+  ownedElementIds?: number[];
+};
+
+/**
+ * The report's element list: the manifest, plus every element that has no
+ * element bounds of its own but owns drawn elements in `Global/ElemTable`.
+ *
+ * Revit draws a stair only through its parts (runs, landings, stringers), so
+ * the stair has no geometry record and the plain manifest leaves it out,
+ * although a viewer lists it with the parts' geometry. Such an owner is added
+ * when its own header states a model category (`nativeOwnerCategories`), as
+ * `displayed: false`, with `geometry.source` `"owned-elements"` and the union
+ * of its parts' bounds. Owners whose category is unknown are not added.
+ * Every entry that is not displayed itself but owns drawn elements lists them
+ * in `ownedElementIds` (manifest elements it owns directly).
+ *
+ * Only the report gets these entries: IFC and schedule exports keep to
+ * elements with bounds of their own.
+ */
+export function reportElementManifest(result: ConvertResult) {
+  const manifest: ReportManifestEntry[] = elementManifest(result);
+  const ownership = result.elementOwnership?.records;
+  if (!ownership?.length) return { elements: manifest, ownerContainers: 0 };
+  const byId = new Map(manifest.map((entry) => [entry.elementId, entry]));
+  const owned = new Map<number, number[]>();
+  for (const record of ownership) {
+    const owner = record.owningElementId;
+    if (owner == null || owner === record.elementId || !byId.has(record.elementId)) continue;
+    const list = owned.get(owner);
+    if (list) list.push(record.elementId);
+    else owned.set(owner, [record.elementId]);
+  }
+  const identity = new Map(result.nativeIdentity?.identities.map((entry) => [entry.elementId, entry.uniqueId]) ?? []);
+  const ownerCategory = new Map(result.nativeOwnerCategories?.map((entry) => [entry.elementId, entry.categoryId]) ?? []);
+  const containers: ReportManifestEntry[] = [];
+  for (const [owner, children] of owned) {
+    children.sort((a, b) => a - b);
+    if (!children.some((child) => byId.get(child)!.displayed)) continue;
+    const existing = byId.get(owner);
+    if (existing) {
+      if (!existing.displayed) existing.ownedElementIds = children;
+      continue;
+    }
+    const min = { x: Infinity, y: Infinity, z: Infinity };
+    const max = { x: -Infinity, y: -Infinity, z: -Infinity };
+    for (const child of children) {
+      const bounds = byId.get(child)!.geometry.boundsFeet;
+      for (const axis of ["x", "y", "z"] as const) {
+        min[axis] = Math.min(min[axis], bounds.min[axis]);
+        max[axis] = Math.max(max[axis], bounds.max[axis]);
+      }
+    }
+    const categoryId = ownerCategory.get(owner);
+    if (categoryId == null) continue;
+    const uniqueId = identity.get(owner);
+    containers.push({
+      elementId: owner,
+      ...(uniqueId ? { uniqueId } : {}),
+      displayed: false,
+      category: { id: categoryId, name: builtInCategoryName(categoryId) ?? null, evidence: "element-header" },
+      type: null,
+      geometry: {
+        source: "owned-elements",
+        finalProvenance: "drawn-by-owned-elements",
+        boundsFeet: { min, max },
+        bodies: 0,
+        nativeFaces: 0,
+      },
+      parameters: [],
+      ownedElementIds: children,
+    });
+  }
+  if (!containers.length) return { elements: manifest, ownerContainers: 0 };
+  return {
+    elements: [...manifest, ...containers].sort((a, b) => a.elementId - b.elementId),
+    ownerContainers: containers.length,
+  };
+}
+
 export function makeReport(
   result: ConvertResult,
   metadata: Record<string, unknown> | null,
@@ -242,6 +329,7 @@ export function makeReport(
   const safeMetadata = metadata
     ? safeMetadataValue(metadata) as Record<string, unknown>
     : null;
+  const elements = reportElementManifest(result);
   return JSON.stringify(
     {
       schemaVersion: 2,
@@ -311,7 +399,8 @@ export function makeReport(
             : []),
           "per-face material assignment",
         ],
-        elements: elementManifest(result),
+        ownerContainerCount: elements.ownerContainers,
+        elements: elements.elements,
       },
       materials: result.materials,
       standardsAwareReader: result.readerDiagnostics ?? null,

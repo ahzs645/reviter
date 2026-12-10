@@ -27,6 +27,7 @@
  * warnings.
  */
 import { dominantMarker } from "./element-objects.ts";
+import { ownerHeaderCategories } from "./element-relations.ts";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { prepareNativeMaterialSource, type NativeInstanceOnlyContainer } from "./native-material-source.ts";
@@ -420,6 +421,7 @@ export function convertRvtBytes(
       nativeDesignOptions: scan.nativeDesignOptions,
       nativeDesignOptionMembership: [...elementHeaders.values()].flatMap(header =>
         header.designOptionId == null ? [] : [{ elementId: header.elementId, designOptionId: header.designOptionId }]),
+      nativeOwnerCategories: ownerHeaderCategories(elementOwnership, elementHeaders),
       elementBounds,
       nativeProfiles,
       nativeCategories,

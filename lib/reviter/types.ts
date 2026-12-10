@@ -842,6 +842,13 @@ export type ConvertResult = {
   nativeIfcSemanticEvidence?: NativeIfcSemanticEvidence;
   /** Exact alternative membership, including owners without a bounds record. */
   nativeDesignOptionMembership?: Array<{ elementId: number; designOptionId: number }>;
+  /**
+   * The category its own `ElementHeader` states for every element that owns
+   * another element in `Global/ElemTable` (a stair over its runs, a railing
+   * over its rails). An owner without element bounds of its own has no other
+   * category source in the result.
+   */
+  nativeOwnerCategories?: Array<{ elementId: number; categoryId: number }>;
   /** Persisted material identities/names and optional packed render colour. */
   nativeMaterialDefinitions?: LocatedNativeMaterialDefinition[];
   /** Loadable-family symbol to family relationships persisted in partition objects. */
