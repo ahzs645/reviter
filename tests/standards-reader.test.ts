@@ -20,7 +20,8 @@ function loader(version = 2025, model: Record<string, unknown> = {}) {
 }
 
 test("optional reader retains its release gate and structured failure", async () => {
-  const unknown = loader(2027);
+  // 2027 goes to the current rvt-rs (tests/rvt-rs-adapter.test.ts); a release neither reader covers is refused.
+  const unknown = loader(2015);
   const evidence = await readStandardsEvidence(new Uint8Array(), unknown.load);
   assert.equal(evidence.diagnostics.exportLevel, "unsupported-version");
   assert.equal(unknown.fullCalls(), 0);

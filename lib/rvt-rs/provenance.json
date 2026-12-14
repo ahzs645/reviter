@@ -1,0 +1,19 @@
+{
+  "upstream": "https://github.com/DrunkOnJava/rvt-rs",
+  "commit": "4980cbefe7a3bc7ed8bae4dd03c7e6aef3cf3a99",
+  "packageVersion": "0.29.0",
+  "licence": "Apache-2.0",
+  "localPatches": [],
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "wasmBindgen": "0.2.118",
+  "target": "wasm32-unknown-unknown",
+  "bindgenTarget": "web",
+  "wasmOpt": false,
+  "build": "cargo build --locked --release --target wasm32-unknown-unknown -p rvt-wasm",
+  "hashes": {
+    "rvt.js": "15436f3977239cdb61ad0cf09f82b78f01f7e99792fa32cd575c58bd934cda3e",
+    "rvt.d.ts": "68020eac0c8e27c79263b68c535969f8056e3b29cf2d983572749ff8437c2107",
+    "rvt_bg.wasm": "46f811c915330972d60d1df74478837eea5d225835e01c68aad01e2a774d8401",
+    "rvt_bg.wasm.d.ts": "14bed1a7cd3e884b7d1afa5853d7995db9d8771ace7e04ddf9f340ec84f09b31"
+  }
+}

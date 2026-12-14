@@ -100,6 +100,8 @@ await Promise.all([
 
 await Promise.all([
   cp(resolve(projectRoot, "lib/rvt-wasm/rvt_bg.wasm"), resolve(assetsDirectory, "rvt_bg.wasm")),
+  // The current rvt-rs (2027 enrichment) loads its own module from ../rvt-rs/ relative to the bundle.
+  cp(resolve(projectRoot, "lib/rvt-rs/rvt_bg.wasm"), resolve(assetsDirectory, "../rvt-rs/rvt_bg.wasm")),
   cp(resolve(projectRoot, "node_modules/web-ifc/web-ifc.wasm"), resolve(assetsDirectory, "web-ifc.wasm")),
   cp(resolve(projectRoot, "lib/reviter/vendor/native-exact-geos/native-exact-geos.wasm"), resolve(assetsDirectory, "native-exact-geos.wasm")),
 ]);

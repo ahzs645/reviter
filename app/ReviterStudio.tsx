@@ -42,6 +42,7 @@ import {
   reconcileRoomReview,
   parseBasicFileInfoProperties,
   revitVersionFromBasicFileInfo,
+  currentRvtRsEnriches,
   STANDARDS_READER_RANGE_LABEL,
   standardsReaderSupports,
   type CameraPreset,
@@ -1593,7 +1594,9 @@ export default function ReviterStudio() {
   // Not "future": a release the optional standards-aware reader declines. The
   // check reads both ends of its range so a legacy file is described the same
   // way rather than silently falling through as if it were supported.
-  const isBeyondStandardsReader = versionNumber > 0 && !standardsReaderSupports(versionNumber);
+  // Revit 2027 is read by the current rvt-rs instead, and its own summary is shown.
+  const isBeyondStandardsReader =
+    versionNumber > 0 && !standardsReaderSupports(versionNumber) && !currentRvtRsEnriches(versionNumber);
   // A project whose element records Reviter could not read, so that what the
   // scene shows is the diagnostic coordinate scan. The file should say so
   // rather than present that scan as a model. Revit 2019 to 2027 projects are

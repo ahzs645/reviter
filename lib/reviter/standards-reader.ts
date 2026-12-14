@@ -4,6 +4,13 @@ import { STANDARDS_READER_RANGE_LABEL, standardsReaderSupports } from "./reader-
 import type { ConvertResult, MaterialData, ReaderDiagnostics } from "./types.ts";
 import { decodeNativeMepModel, mergeNativeMepEvidence, MEP_MODEL_READER_COMMIT } from "./native-mep-model.ts";
 import { decodeNativeIfcSemanticModel, IFC_SEMANTIC_READER_COMMIT } from "./native-ifc-semantic-model.ts";
+import {
+  CURRENT_RVT_RS,
+  currentRvtRsEnriches,
+  loadCurrentRvtRs,
+  openWithCurrentRvtRs,
+  type CurrentRvtRsLoader,
+} from "./rvt-rs-adapter.ts";
 
 export type RvtWasmModule = {
   default: (input?: unknown) => Promise<unknown>;
@@ -29,13 +36,20 @@ export type StandardsEvidence = { diagnostics: ReaderDiagnostics; materials: Mat
 export type StandardsReaderLoader = () => Promise<RvtWasmModule>;
 const defaultLoader: StandardsReaderLoader = async () => import("../rvt-wasm/rvt.js") as unknown as RvtWasmModule;
 
-export async function readStandardsEvidence(bytes: Uint8Array, loader: StandardsReaderLoader = defaultLoader): Promise<StandardsEvidence> {
+export async function readStandardsEvidence(
+  bytes: Uint8Array,
+  loader: StandardsReaderLoader = defaultLoader,
+  currentLoader: CurrentRvtRsLoader = loadCurrentRvtRs,
+): Promise<StandardsEvidence> {
   try {
     const wasm = await loader();
     await wasm.default();
     const summary = wasm.quickSummary(bytes);
     const partAtom = partAtomMetadataFromSummary(summary);
     const summaryVersion = summary.version ?? 0;
+    if (!standardsReaderSupports(summaryVersion) && currentRvtRsEnriches(summaryVersion)) {
+      return await readCurrentReaderEvidence(bytes, summaryVersion, partAtom, currentLoader);
+    }
     if (!standardsReaderSupports(summaryVersion)) {
       return { diagnostics: {
           available: true,
@@ -93,6 +107,97 @@ export async function readStandardsEvidence(bytes: Uint8Array, loader: Standards
   }
 }
 
+/**
+ * Revit 2027, which the patched 0.4.0 reader refuses, read with the current
+ * rvt-rs through its adapter. Only its diagnostics and material definitions
+ * are used: the model is not returned, so the element decoders pinned to the
+ * 0.4.0 model layout do not run on it.
+ */
+async function readCurrentReaderEvidence(
+  bytes: Uint8Array,
+  summaryVersion: number,
+  partAtom: ReaderDiagnostics["partAtom"],
+  currentLoader: CurrentRvtRsLoader,
+): Promise<StandardsEvidence> {
+  const reader = `rvt-rs ${CURRENT_RVT_RS.packageVersion}`;
+  const current = await currentLoader();
+  await current.default();
+  // Semantic enrichment only: Revit's saved meshes are not drawn.
+  const result = openWithCurrentRvtRs(current, bytes, "scaffold", { savedMeshes: false });
+  const diagnostics = (result.diagnostics ?? {}) as {
+    input?: { revit_version?: number };
+    decoded?: { production_walker_elements?: number; diagnostic_proxy_candidates?: number };
+    confidence?: { level?: string };
+    warnings?: string[];
+  };
+  const version = diagnostics.input?.revit_version ?? summaryVersion;
+  const productionElements = diagnostics.decoded?.production_walker_elements ?? 0;
+  const materials = decodeRvtMaterialDefinitions(result.model?.materials ?? []);
+  return {
+    diagnostics: {
+      available: true,
+      supportedVersion: currentRvtRsEnriches(version),
+      productionElements,
+      diagnosticCandidates: diagnostics.decoded?.diagnostic_proxy_candidates ?? 0,
+      exportLevel: diagnostics.confidence?.level ?? (productionElements ? "partial" : "scaffold"),
+      summary: `Revit ${version} is outside the ${STANDARDS_READER_RANGE_LABEL} range of the bundled standards reader, so the current ${reader} read it for semantic enrichment: ${materials.length} native material definitions${productionElements ? ` and ${productionElements} classified elements` : ""}. Geometry comes from Reviter's own decoders.`,
+      warnings: (diagnostics.warnings ?? []).slice(0, 4),
+      partAtom,
+    },
+    materials,
+    readerVersion: version,
+  };
+}
+
+/**
+ * Semantic fields of element records that enrichment may fill (type
+ * identities, for one): they are labels, not geometry.
+ */
+const SEMANTIC_FIELDS = new Set([
+  "categoryId", "categoryName", "categorySource", "designOptionId", "parameters", "typeParameters",
+  "typeId", "typeName", "familySymbolId", "familyId", "familyName",
+]);
+
+/**
+ * A fingerprint of the scene geometry and scene materials: meshes, segments,
+ * element bounds without their semantic labels, profiles, levels, origin and
+ * extent. Enrichment must leave it unchanged.
+ */
+export function geometryFingerprint(result: ConvertResult): string {
+  let hash = 0x811c9dc5;
+  const mix = (byte: number) => {
+    hash = Math.imul(hash ^ byte, 0x01000193) >>> 0;
+  };
+  const text = (value: string) => {
+    for (let i = 0; i < value.length; i += 1) {
+      const unit = value.charCodeAt(i);
+      mix(unit & 0xff);
+      mix(unit >>> 8);
+    }
+  };
+  const visit = (value: unknown): void => {
+    if (ArrayBuffer.isView(value)) {
+      const view = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+      text(`#${view.length}:`);
+      for (const byte of view) mix(byte);
+    } else if (Array.isArray(value)) {
+      text(`[${value.length}`);
+      for (const item of value) visit(item);
+      text("]");
+    } else if (value && typeof value === "object") {
+      for (const key of Object.keys(value).sort()) {
+        if (SEMANTIC_FIELDS.has(key)) continue;
+        text(`${key}=`);
+        visit((value as Record<string, unknown>)[key]);
+      }
+    } else {
+      text(`${typeof value}:${String(value)};`);
+    }
+  };
+  visit([result.meshes, result.materials, result.segments, result.elementBounds, result.nativeProfiles, result.levels, result.origin, result.bbox]);
+  return hash.toString(16).padStart(8, "0");
+}
+
 /** Fill missing type fields through exact declared identities. Existing type or
  * symbol disagreements remain visible as limitations and never rewrite a record. */
 export function supplementNativeIfcTypes(result: ConvertResult): { typeIds: number; typeNames: number; conflicts: number } {
@@ -119,12 +224,14 @@ export async function enrichConvertResultWithStandardsReader(
   result: ConvertResult,
   bytes: Uint8Array,
   loader?: StandardsReaderLoader,
+  currentLoader?: CurrentRvtRsLoader,
 ): Promise<StandardsEvidence> {
+  const before = geometryFingerprint(result);
   if (globalThis.crypto?.subtle) {
     const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes.slice().buffer);
     result.sourceSha256 = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
   }
-  const evidence = await readStandardsEvidence(bytes, loader);
+  const evidence = await readStandardsEvidence(bytes, loader, currentLoader);
   result.readerDiagnostics = evidence.diagnostics;
   if (!result.partAtom && evidence.diagnostics.partAtom) result.partAtom = evidence.diagnostics.partAtom;
   // Unjoined definitions retain their own evidence list. Name equality does
@@ -148,5 +255,6 @@ export async function enrichConvertResultWithStandardsReader(
     });
     supplementNativeIfcTypes(result);
   }
+  if (geometryFingerprint(result) !== before) throw new Error("Standards-reader enrichment changed the scene geometry.");
   return evidence;
 }

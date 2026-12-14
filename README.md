@@ -387,7 +387,7 @@ A 2027 envelope is not an element's native shape. Reviter therefore records geom
 
 The category decoder is not gated on the release, because it is self-validating: a file that carries no category tokens simply reports none, and the previous record-code classification stays in place. Its building-scale rules are verified against the supplied Revit 2027 project, **and against no second building**. The Revitless toolkit contributes one real Revit 2014 `.rfa` fixture, which now verifies legacy release detection, PartAtom metadata, and the component-scale diagnostic path; it does not validate project geometry rules. Every building threshold and classification rule in Reviter is therefore still fitted on one building, and every figure quoted anywhere in this file or in [`docs/`](docs/README.md) is an observation from a dated run on that building rather than a standing fact. [`docs/validating-on-a-second-building.md`](docs/validating-on-a-second-building.md) records what that has cost so far, rule by rule, the harness that now makes the problem testable on any model rather than on this one, and what to look at first on a second file.
 
-Two independent things are gated by release, and it is worth not confusing them. Reviter's **own** decoders are chosen per release by `decoderPlanForVersion`, and the element-bounds, identity, category-ownership, and material decoders that carry the supplied model read the 2027 record layouts, which 2024–2026 files share once their class indices are translated by name (`revit-class-tags.ts`). The **optional** standards-aware reader is a separate, vendored Rust/WASM library (`lib/rvt-wasm`, from `rvt-rs`) that declares 2016–2026, and that range is load-bearing rather than stale: on the supplied 2027 file its `quickSummary` succeeds and reports the release and 10,481 schema classes, but `openRvtBytesWithDiagnostics` traps inside the WebAssembly module, and it traps on the 2024 Snowdon sample too, inside its declared range. The two are independent, which is why a message about the optional reader must never be written as a verdict on the file — `reader-support.ts` holds the range once so the four places that used to repeat it cannot drift apart.
+Two independent things are gated by release, and it is worth not confusing them. Reviter's **own** decoders are chosen per release by `decoderPlanForVersion`, and the element-bounds, identity, category-ownership, and material decoders that carry the supplied model read the 2027 record layouts, which 2024–2026 files share once their class indices are translated by name (`revit-class-tags.ts`). The **optional** standards-aware reader is a separate, vendored Rust/WASM library (`lib/rvt-wasm`, from `rvt-rs`) that declares 2016–2026, and that range is load-bearing rather than stale: on the supplied 2027 file its `quickSummary` succeeds and reports the release and 10,481 schema classes, but `openRvtBytesWithDiagnostics` traps inside the WebAssembly module, and it traps on the 2024 Snowdon sample too, inside its declared range. The two are independent, which is why a message about the optional reader must never be written as a verdict on the file — `reader-support.ts` holds the range once so the four places that used to repeat it cannot drift apart. A newer build of the same library, rvt-rs 0.29.0 (`lib/rvt-rs`, built for `wasm32-unknown-unknown` by `npm run rvt:rebuild-rvt-rs` at a pinned commit), opens 2027 files. It is used only to enrich them with semantic evidence (diagnostics and materials, without saved meshes): `lib/reviter/rvt-rs-adapter.ts` checks every open option itself, because the library ignores misspelled ones, and enrichment is refused if it changes the scene's geometry fingerprint.
 
 ### What one building's thresholds actually decide
 
@@ -555,6 +555,21 @@ Reviter's own decoders are clean-room: they are derived from measurements of
 Revit files, not from Autodesk source or runtime assemblies. The one exception is
 the optional compatibility vocabulary described above, which is explicitly marked
 and isolated from the geometry decoder.
+
+## Writing to .rvt files
+
+`npm run rvt:set-parameter -- <source.rvt> <output.rvt> <elementId> <PARAMETER> "<value>"`
+writes Project Information, Mark, Comments, type identity, level and grid
+names, and text, integer and Yes/No project or shared parameters into a copy of
+a Revit file, without Revit. The checks are ported from RvtIO, and every edit
+outside what RvtIO has verified is refused. See
+[docs/rvt-writing.md](docs/rvt-writing.md).
+
+## Printing sheets
+
+`npm run rvt:sheets -- list|print|compare` lists, prints and compares a model's
+sheets through the separately installed `rvt-prt` tool. See
+[docs/rvt-sheets.md](docs/rvt-sheets.md), including its licence terms.
 
 ## Publication note
 

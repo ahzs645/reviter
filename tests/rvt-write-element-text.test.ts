@@ -184,9 +184,18 @@ test("Mark and Comments are written on a wall of a Revit-saved file and read bac
   assert.throws(() => setElementText(file, wall, "ALL_MODEL_MARK", "bad\u0001"), RvtWriteRefused);
   assert.throws(() => setElementText(file, 999_999_999n, "ALL_MODEL_MARK", "x"), (e) => e instanceof RvtWriteRefused && e.code === "missing-element");
   if (familyInstance !== undefined) {
-    assert.throws(
-      () => setElementText(file, familyInstance!, "ALL_MODEL_MARK", "x"),
-      (e) => e instanceof RvtWriteRefused && ["unsupported-parameter-owner", "unverified-parameter-storage"].includes(e.code),
-    );
+    // A family instance is written when RvtIO's family checks hold and refused otherwise (see
+    // tests/rvt-write-reference.test.ts for both against RvtIO's output); it never fails another way.
+    try {
+      const instanceMark = setElementText(file, familyInstance, "ALL_MODEL_MARK", "F-1");
+      assert.equal(readElementText(instanceMark.bytes, familyInstance, "ALL_MODEL_MARK"), "F-1");
+    } catch (error) {
+      assert.ok(error instanceof RvtWriteRefused && error.code === "unverified-parameter-storage", String(error));
+    }
   }
+  // Type identity fields belong to types, not walls.
+  assert.throws(
+    () => setElementText(file, wall, "ALL_MODEL_TYPE_MARK", "x"),
+    (e) => e instanceof RvtWriteRefused && e.code === "unsupported-parameter-owner",
+  );
 });

@@ -1,0 +1,303 @@
+{
+ "rvtio": "IOExtend/RvtIO 01b3a9e75c876092b8537f24ea6df3272a714e30",
+ "edits": [
+  {
+   "model": "rac",
+   "elementId": "422466",
+   "parameter": "ALL_MODEL_MARK",
+   "value": "DT-1",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/14"
+   ],
+   "records": {
+    "Partitions/14#0/102/422466": "dc9768b41e0faa75683ca0779466ab35ac08d770f0c71c29d281816df340acb1"
+   }
+  },
+  {
+   "model": "rac",
+   "elementId": "422466",
+   "parameter": "ALL_MODEL_INSTANCE_COMMENTS",
+   "value": "Diff test",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/14"
+   ],
+   "records": {
+    "Partitions/14#0/102/422466": "ac6e04c84519733a47c75587ddf5e5375a893408142125fdf53c77a7cfab2aee"
+   }
+  },
+  {
+   "model": "rac",
+   "elementId": "950367",
+   "parameter": "ALL_MODEL_MARK",
+   "value": "DT-1",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/14"
+   ],
+   "records": {
+    "Partitions/14#0/102/950367": "a34c445735b5d3d0a67b2d9a3d94dc06a45c37dce128646796125ee2db43c9cb"
+   }
+  },
+  {
+   "model": "rac",
+   "elementId": "950367",
+   "parameter": "ALL_MODEL_INSTANCE_COMMENTS",
+   "value": "Diff test",
+   "rvtio": "refused:unverified-parameter-storage",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "rac",
+   "elementId": "800350",
+   "parameter": "ALL_MODEL_MARK",
+   "value": "DT-1",
+   "rvtio": "refused:unverified-parameter-storage",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "rac",
+   "elementId": "397",
+   "parameter": "ALL_MODEL_TYPE_MARK",
+   "value": "TM-1",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/14"
+   ],
+   "records": {
+    "Partitions/14#0/102/397": "06eb79b8f2fa10a60c6bf9839407b216dab940425f4ec76e84543d06e90b9bcc"
+   }
+  },
+  {
+   "model": "rac",
+   "elementId": "232780",
+   "parameter": "ALL_MODEL_DESCRIPTION",
+   "value": "Diff description",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/14"
+   ],
+   "records": {
+    "Partitions/14#0/102/232780": "e860102d2b2332beede6312d54b0282c3eeebbe4cf27fd0d1558d0e27dbbcb6e"
+   }
+  },
+  {
+   "model": "rac",
+   "elementId": "232780",
+   "parameter": "FIRE_RATING",
+   "value": "1 HR",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/14"
+   ],
+   "records": {
+    "Partitions/14#0/102/232780": "ee51eeb14be9376cd5890eb256efee857f59f1f4bfe13b5e312d90ca2fd2a7a0"
+   }
+  },
+  {
+   "model": "rac",
+   "elementId": "735724",
+   "parameter": "FIRE_RATING",
+   "value": "1 HR",
+   "rvtio": "refused:unsupported-parameter-owner",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "rac",
+   "elementId": "287141",
+   "parameter": "ALL_MODEL_TYPE_COMMENTS",
+   "value": "Type note",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/14"
+   ],
+   "records": {
+    "Partitions/14#0/102/287141": "9c3e7476cbc872db7a7cd55a84c26d385666af7deca072bac33ab4082c09ce16"
+   }
+  },
+  {
+   "model": "rac",
+   "elementId": "818873",
+   "parameter": "ALL_MODEL_DESCRIPTION",
+   "value": "Diff description",
+   "rvtio": "refused:unverified-parameter-storage",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "rac",
+   "elementId": "211807",
+   "parameter": "ALL_MODEL_TYPE_MARK",
+   "value": "TM-1",
+   "rvtio": "refused:unverified-parameter-storage",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "rac",
+   "elementId": "857191",
+   "parameter": "26010",
+   "value": "Room note é",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/14"
+   ],
+   "records": {
+    "Partitions/14#0/102/857191": "582fad65b359713f8433bbba08a377b658cef0f2d8339a7e3a3d3127bc217db7"
+   }
+  },
+  {
+   "model": "school",
+   "elementId": "311",
+   "parameter": "DATUM_TEXT",
+   "value": "Renamed 01 - Entry Level",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/15"
+   ],
+   "records": {
+    "Partitions/15#0/102/311": "78b3def72f27a5da5d852d35655cc568113f71f145e03f3de8eda09c8f4bf184"
+   }
+  },
+  {
+   "model": "school",
+   "elementId": "311",
+   "parameter": "DATUM_TEXT",
+   "value": "Ground floor",
+   "rvtio": "refused:invalid-parameter-value",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "school",
+   "elementId": "137319",
+   "parameter": "DATUM_TEXT",
+   "value": "Renamed 1",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/15"
+   ],
+   "records": {
+    "Partitions/15#0/102/137319": "4173fdb9c8177432e01df033ecae463a25e99c42edf2cd50e7ecf5f0a89afb22"
+   }
+  },
+  {
+   "model": "school",
+   "elementId": "3388",
+   "parameter": "DATUM_TEXT",
+   "value": "Bad:name",
+   "rvtio": "refused:invalid-parameter-value",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "school",
+   "elementId": "3388",
+   "parameter": "DATUM_TEXT",
+   "value": "  Ground floor  ",
+   "rvtio": "unchanged",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "school",
+   "elementId": "177056",
+   "parameter": "26010",
+   "value": "Room note é",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/15"
+   ],
+   "records": {
+    "Partitions/15#0/102/177056": "5a6c500023f6ca32fa7c71ec7c338f8b9865920657ed8d5e887746b3b4bee180"
+   }
+  },
+  {
+   "model": "school",
+   "elementId": "145999",
+   "parameter": "217757",
+   "value": "Door data",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/15"
+   ],
+   "records": {
+    "Partitions/15#0/102/145999": "992e809eb8aeff0f54023d20fcdfee54221c84555fc438a3a088cd40f2ed1623"
+   }
+  },
+  {
+   "model": "school",
+   "elementId": "145999",
+   "parameter": "217761",
+   "value": "1",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/15"
+   ],
+   "records": {
+    "Partitions/15#0/102/145999": "7d3aa5120341f7c526d3167f1f8eaf76883b437bd9291b9d703a419a8f11bcad"
+   }
+  },
+  {
+   "model": "school",
+   "elementId": "145999",
+   "parameter": "217761",
+   "value": "2",
+   "rvtio": "refused:invalid-parameter-value",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "school",
+   "elementId": "139854",
+   "parameter": "26010",
+   "value": "x",
+   "rvtio": "refused:unverified-parameter-storage",
+   "streams": [],
+   "records": {}
+  },
+  {
+   "model": "school",
+   "elementId": "413",
+   "parameter": "ALL_MODEL_DESCRIPTION",
+   "value": "Diff description",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/15"
+   ],
+   "records": {
+    "Partitions/15#0/102/413": "0fefa2e73965f9777c3962638679a7b488c64728edae56a389a6df68c3230a09"
+   }
+  },
+  {
+   "model": "snowdon",
+   "elementId": "593182",
+   "parameter": "DATUM_TEXT",
+   "value": "Renamed Block 35 Left",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/68"
+   ],
+   "records": {
+    "Partitions/68#0/102/593182": "c82fdbb2931311184d63b4e4007b4a90078fe4dbb6c5bc4d17e190e6ff7ff229"
+   }
+  },
+  {
+   "model": "snowdon",
+   "elementId": "826376",
+   "parameter": "46811",
+   "value": "Room note é",
+   "rvtio": "written",
+   "streams": [
+    "Partitions/68"
+   ],
+   "records": {
+    "Partitions/68#0/102/826376": "71b7960c12a4b0954e52f64a5efd578e6fe8bdbaccd7cf5d2331d998274b1943"
+   }
+  }
+ ]
+}

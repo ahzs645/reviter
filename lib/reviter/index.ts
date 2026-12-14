@@ -75,7 +75,7 @@ export {
 export type { DecodedRevitText, RevitTextEncoding } from "./revit-text-encoding.ts";
 export type { RevitExternalFileReference, RevitTransmissionData } from "./transmission-data.ts";
 export type { PersistedCadFileName } from "./cad-files.ts";
-export { STANDARDS_READER_RANGE_LABEL, standardsReaderSupports } from "./reader-support.ts";
+export { currentRvtRsEnriches, STANDARDS_READER_RANGE_LABEL, standardsReaderSupports } from "./reader-support.ts";
 export { classCoverage, type ClassCoverage } from "./coverage.ts";
 
 // ─── Revit content libraries ─────────────────────────────────────────────────

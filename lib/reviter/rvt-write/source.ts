@@ -7,12 +7,13 @@
 import { gunzipSync } from "fflate";
 
 import { parseBasicFileInfoProperties } from "../basic-file-info.ts";
+import { decodeElementOwnership } from "../element-relations.ts";
 import { elementIdBytesFromSchema } from "../element-id-width.ts";
 import { stripRevitPageChecksums } from "../revit-container.ts";
 import { readSchema, type SchemaStream } from "../schema-reader.ts";
 import { readCfbLayout, readCfbStream, type CfbLayout } from "./cfb-patch.ts";
 import { partitionTagsFromSchema, readPartition, type PartitionRecord, type PartitionTags } from "./partition-stream.ts";
-import { RecordWalker } from "./record-walker.ts";
+import { RecordWalker, type RecordWalk } from "./record-walker.ts";
 
 export type RvtWriteRefusalCode =
   | "workshared-model"
@@ -22,6 +23,7 @@ export type RvtWriteRefusalCode =
   | "missing-schema"
   | "partition-framing-failed"
   | "missing-element"
+  | "missing-parameter-definition"
   | "unsupported-parameter"
   | "unsupported-parameter-owner"
   | "read-only-parameter"
@@ -115,6 +117,44 @@ export function scanProjectRecords(
     }
     for (const record of records) if (record.block === 0) visit(entry.path, record);
   }
+}
+
+/**
+ * Every element id of `Global/ElemTable`, RvtIO's test of whether an element
+ * exists. The table must decode completely.
+ */
+export function elementTableIds(source: RvtWriteSource): Set<bigint> {
+  const path = source.layout.entries.find((entry) => entry.kind === "stream" && entry.path === "Global/ElemTable")?.path;
+  if (!path) throw new RvtWriteRefused("unverified-parameter-storage", "Global/ElemTable is missing.");
+  let table;
+  try {
+    // RvtIO's PagedGzipStream: once the page segments are removed the gzip
+    // member starts at 0, or after an 8-byte prefix.
+    const body = stripRevitPageChecksums(readCfbStream(source.file, path, source.layout));
+    const gzip = (at: number) => body[at] === 0x1f && body[at + 1] === 0x8b && body[at + 2] === 0x08;
+    const start = gzip(0) ? 0 : gzip(8) ? 8 : -1;
+    if (start < 0) throw new Error("no gzip member");
+    table = decodeElementOwnership(gunzipSync(body.subarray(start)));
+  } catch {
+    throw new RvtWriteRefused("unverified-parameter-storage", "Global/ElemTable could not be inflated.");
+  }
+  if (table.format === "unsupported" || table.decodedRecordCount + table.skippedLeadingRecordCount !== table.declaredRecordCount) {
+    throw new RvtWriteRefused("unverified-parameter-storage", "Global/ElemTable could not be read exactly.");
+  }
+  return new Set(table.records.map((record) => BigInt(record.elementId)));
+}
+
+/**
+ * The integer (or pointer class) of a field read exactly once in the root
+ * fields (`queueIndex` -1) or in one queued object: RvtIO's `Integer`.
+ */
+export function walkInteger(walk: RecordWalk, declaring: string, field: string, queueIndex = -1): bigint | undefined {
+  const matches = walk.captures.filter(
+    (c) => c.queueIndex === queueIndex && c.declaringClass === declaring && c.field === field && !c.count,
+  );
+  return matches.length === 1 && (matches[0]!.kind === "integer" || matches[0]!.kind === "pointer")
+    ? matches[0]!.integer
+    : undefined;
 }
 
 /** The class tag a record body starts with, or -1. */

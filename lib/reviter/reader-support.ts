@@ -39,3 +39,12 @@ export function standardsReaderSupports(version: number): boolean {
     version <= STANDARDS_READER_MAX_VERSION
   );
 }
+
+/**
+ * True for the releases the current rvt-rs (`lib/rvt-rs`, see
+ * `rvt-rs-adapter.ts`) enriches because the bundled 0.4.0 reader refuses them:
+ * Revit 2027. Its use is semantic only; geometry stays Reviter's own.
+ */
+export function currentRvtRsEnriches(version: number): boolean {
+  return version === 2027;
+}

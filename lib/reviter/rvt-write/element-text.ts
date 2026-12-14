@@ -1,33 +1,65 @@
 /**
- * Writing Mark and Comments on walls without Revit.
+ * Writing built-in text parameters without Revit: Mark and Comments on walls
+ * and loaded family instances, and type identity (Type Mark, Type Comments,
+ * Description, Manufacturer, Model, URL, Fire Rating) on wall types and loaded
+ * family types.
  *
- * Follows RvtIO's `ParameterWriter` (MIT, copyright (c) 2026 mahach666; see
- * THIRD-PARTY-NOTICES.md) for the two built-in text parameters on a straight
- * wall (`SWall`) of the main model. A loaded family instance is refused here:
- * RvtIO checks family-declared parameters for those, and that check is not
- * ported yet.
- *
- * Before writing, all of these must hold:
- * - The element has exactly one header (channel 101) and one body (channel 102)
- *   in the project's own block.
- * - The header is an `ElementHeader` in the Walls category with no design option.
- * - The body is an `SWall` that the schema-driven walk reads exactly, with
- *   `Element.m_id` equal to the element id.
- * - It is no group member.
- * - It carries no global-parameter association. Walls with any association
- *   rows are refused, while RvtIO checks each row.
- * - The text store `Element.m_pParamValueSetAString` is a `ParamValueSetAString`
- *   of `ParamValueAString` rows `(m_paramId, m_value)`, sorted by id.
+ * Follows RvtIO's `ParameterWriter` and `LoadedFamilyParameterWriter` (MIT,
+ * copyright (c) 2026 mahach666; see THIRD-PARTY-NOTICES.md). Before writing,
+ * all of these must hold, as in RvtIO:
+ * - The element is in `Global/ElemTable` and has exactly one body record
+ *   (channel 102) in the project's own block; its header (channel 101) is an
+ *   `ElementHeader` with no design option, which states its category.
+ * - The owner class suits the parameter: Mark and Comments on a straight wall
+ *   (`SWall`) or a family instance (`FamilyInstance`); type identity on a
+ *   `BasicWallType` or a `FamilySymbol`; Fire Rating only on a wall type or a
+ *   door type. Walls and wall types must be in the Walls category. On a loaded
+ *   family, any parameter but Mark needs a door, window, furniture or
+ *   generic-model category (the ones RvtIO verified).
+ * - The body walks exactly from the schema, with `Element.m_id` equal to the
+ *   element id, and it is no group member.
+ * - Each global-parameter association of the element is an ordinary one to a
+ *   global parameter of the project, and none controls this parameter (that
+ *   one is read-only).
+ * - For a family instance or type, the checks of `family-checks.ts`: a
+ *   top-level instance; unique master and effective types and loaded family;
+ *   not in place; the element's category; no value declared by the family
+ *   itself; the parameter stored nowhere but the value sets of the instance,
+ *   or of the type and each type derived from its master.
+ * - The text store `Element.m_pParamValueSetAString` is a
+ *   `ParamValueSetAString` of `ParamValueAString` rows `(m_paramId, m_value)`,
+ *   sorted by id, and the parameter has at most one value anywhere.
  *
  * An existing value is replaced in place; a first value is inserted at its
- * sorted position, or a store is created when the wall has none. The body is
- * walked again and must read the new value at the same place.
+ * sorted position, or a store is created when the element has none. A first
+ * value needs a record without extensible-storage entities. The body is walked
+ * again and must read the new value at the same place.
+ *
+ * Some families keep a type identity field in each type's own `FamilyParams`
+ * row rather than in a value set. On a door, window, furniture or
+ * generic-model type, that row is rewritten instead, together with the stored
+ * copy in each derived type, which must hold the same value; the field must
+ * not feed a family formula.
  */
 
 import { patchCompoundFile, readCfbStream, verifyPatchedCompoundFile } from "./cfb-patch.ts";
 import { editPartition } from "./partition-stream.ts";
-import type { RecordWalk, RecordWalker, WalkCapture } from "./record-walker.ts";
+import { mainModelHeader, unverified, verifyElementParameter } from "./element-checks.ts";
 import {
+  checkFormulaDependencies,
+  familyStore,
+  hasIdentityStorage,
+  localReferences,
+  namedRow,
+  namedText,
+  readOwnership,
+  verifyLocalSymbolStores,
+  verifyLocalValueEdit,
+  type SymbolRecord,
+} from "./family-checks.ts";
+import type { RecordWalk, WalkCapture } from "./record-walker.ts";
+import {
+  elementTableIds,
   encodeText,
   openRvtForWrite,
   recordClass,
@@ -35,17 +67,40 @@ import {
   scanProjectRecords,
   splice,
   validateText,
+  walkInteger,
   type RvtWriteSource,
 } from "./source.ts";
 
 export const ELEMENT_TEXT_PARAMETERS = {
   ALL_MODEL_MARK: -1001203n,
   ALL_MODEL_INSTANCE_COMMENTS: -1010106n,
+  ALL_MODEL_TYPE_MARK: -1001405n,
+  ALL_MODEL_TYPE_COMMENTS: -1010105n,
+  ALL_MODEL_DESCRIPTION: -1010103n,
+  ALL_MODEL_MANUFACTURER: -1010108n,
+  ALL_MODEL_MODEL: -1010109n,
+  ALL_MODEL_URL: -1010104n,
+  FIRE_RATING: -1001206n,
 } as const;
+
+/** The type identity fields RvtIO writes as text on wall and family types. */
+const TYPE_IDENTITY = new Set<bigint>([
+  ELEMENT_TEXT_PARAMETERS.ALL_MODEL_TYPE_MARK,
+  ELEMENT_TEXT_PARAMETERS.ALL_MODEL_TYPE_COMMENTS,
+  ELEMENT_TEXT_PARAMETERS.ALL_MODEL_DESCRIPTION,
+  ELEMENT_TEXT_PARAMETERS.ALL_MODEL_MANUFACTURER,
+  ELEMENT_TEXT_PARAMETERS.ALL_MODEL_MODEL,
+  ELEMENT_TEXT_PARAMETERS.ALL_MODEL_URL,
+  ELEMENT_TEXT_PARAMETERS.FIRE_RATING,
+]);
 
 export type ElementTextParameter = keyof typeof ELEMENT_TEXT_PARAMETERS;
 
 const OST_WALLS = -2000011n;
+const OST_DOORS = -2000023n;
+const OST_WINDOWS = -2000014n;
+const OST_FURNITURE = -2000080n;
+const OST_GENERIC_MODEL = -2000151n;
 const STORE_CLASS = "ParamValueSetAString";
 const ROW_CLASS = "ParamValueAString";
 
@@ -53,50 +108,151 @@ export type ElementTextWriteResult = {
   bytes: Uint8Array;
   release: number;
   elementId: bigint;
+  /** The partition holding the element's record. */
   partition: string;
   parameter: ElementTextParameter;
+  /** Every record rewritten: the element, or for a family type its stored copies on its derived types too. */
+  records: bigint[];
   /** The stored value before the write, or null when there was none. */
   previous: string | null;
   value: string;
   changedStreams: string[];
 };
 
-function unverified(message: string): RvtWriteRefused {
-  return new RvtWriteRefused("unverified-parameter-storage", message);
-}
-
-type Located = { partition: string; header: Uint8Array; body: Uint8Array };
+type Located = {
+  partition: string;
+  body: Uint8Array;
+  /** The category the element's main-model header states, when it has exactly one. */
+  category: bigint | undefined;
+  elementIds: Set<bigint>;
+  /** Global parameters of the project (`ParamElemGlobal` records). */
+  globals: Set<bigint>;
+};
 
 function locateElement(source: RvtWriteSource, elementId: bigint): Located {
-  const headers: Uint8Array[] = [];
-  const bodies: Array<{ partition: string; body: Uint8Array }> = [];
+  const elementIds = elementTableIds(source);
+  if (!elementIds.has(elementId)) {
+    throw new RvtWriteRefused("missing-element", `Element ${elementId} was not found in the element table.`);
+  }
+  const { walker } = source;
+  const terminator = source.idWidth === 8 ? 0xffffffffffffffffn : 0xffffffffn;
+  const globalTag = source.classIndex("ParamElemGlobal");
+  const globals = new Set<bigint>();
+  let sawHeader = false;
+  let category: bigint | undefined;
+  let found: { partition: string; body: Uint8Array } | undefined;
   scanProjectRecords(source, (partition, record) => {
+    if (record.owner === terminator) return;
+    if (record.channel === 101) {
+      if (record.owner !== elementId) return;
+      if (sawHeader) {
+        category = undefined;
+        return;
+      }
+      sawHeader = true;
+      const header = mainModelHeader(walker, record.body);
+      const stated = header ? walkInteger(header, "ElementHeader", "m_categroryId") : undefined;
+      category = stated !== undefined && stated >= -0x80000000n && stated <= 0x7fffffffn ? stated : undefined;
+      return;
+    }
+    if (record.channel !== 102) return;
+    if (globalTag >= 0 && recordClass(record.body) === globalTag) {
+      if (!elementIds.has(record.owner) || globals.has(record.owner)) {
+        throw unverified("A global parameter does not have a unique project record.");
+      }
+      globals.add(record.owner);
+    }
     if (record.owner !== elementId) return;
-    if (record.channel === 101) headers.push(record.body);
-    if (record.channel === 102) bodies.push({ partition, body: record.body });
+    if (found) throw unverified(`Element ${elementId} has more than one project record.`);
+    found = { partition, body: record.body };
   });
-  if (!bodies.length) throw new RvtWriteRefused("missing-element", `Element ${elementId} has no project record.`);
-  if (bodies.length !== 1 || headers.length !== 1) {
-    throw unverified(`Element ${elementId} has ${bodies.length} records and ${headers.length} headers; exactly one of each is written.`);
-  }
-  return { partition: bodies[0]!.partition, header: headers[0]!, body: bodies[0]!.body };
+  if (!found) throw unverified(`No project record was found for element ${elementId}.`);
+  return { ...found, category, elementIds, globals };
 }
 
-function rootInteger(walk: RecordWalk, declaring: string, field: string): bigint | undefined {
-  const matches = walk.captures.filter((c) => c.atRoot && c.declaringClass === declaring && c.field === field && c.kind === "integer");
-  return matches.length === 1 ? matches[0]!.integer : undefined;
-}
+type RecordEdit = { partition: string; owner: bigint; body: Uint8Array };
 
-function checkHeader(walker: RecordWalker, header: Uint8Array): void {
-  if (walker.className(recordClass(header)) !== "ElementHeader") throw unverified("The element header is not an ElementHeader.");
-  const walk = walker.walk(header, { rootOnly: true });
-  if (!walk.rootRead) throw unverified("The element header could not be read.");
-  if (rootInteger(walk, "ElementHeader", "m_designOptionId") !== -1n) {
-    throw unverified("The element belongs to a design option, or its design option could not be read.");
+/**
+ * RvtIO's `TryPlanTypeIdentity`. A loaded family can declare an identity
+ * field in its own store and keep the value in each type's `FamilyParams`
+ * rather than in the value sets. When the addressed primary type does, the
+ * row is rewritten there and in each derived type's stored copy, which must
+ * hold the same value. Returns null when the type keeps no such row, so the
+ * value set is written instead.
+ */
+function typeIdentityEdits(
+  source: RvtWriteSource,
+  located: Located,
+  elementId: bigint,
+  walk: RecordWalk,
+  parameterId: bigint,
+  value: string,
+): { previous: string; edits: RecordEdit[] } | null {
+  const { walker } = source;
+  const ownership = readOwnership(source, located, elementId, walk, false);
+  const { family, familyId, display: target, symbols, masterIds } = ownership;
+  const linked = walkInteger(target.root, "FamilySymbol", "m_masterId");
+  const derivedTarget = linked !== undefined && linked > 0n;
+  if ((derivedTarget && masterIds.has(target.id)) || family.emptyEntityAt >= 0 || walk.emptyEntityAt >= 0) {
+    throw unverified("The loaded identity field requires a verified primary symbol and supported derived copies.");
   }
-  if (rootInteger(walk, "ElementHeader", "m_categroryId") !== OST_WALLS) {
-    throw unverified("The wall's category could not be verified as Walls.");
+  checkFormulaDependencies(family, parameterId);
+  checkFormulaDependencies(walk, parameterId);
+  const declaration = namedRow(familyStore(source, family, "FamilyBase", "m_familyParams"), parameterId, false);
+  const row = namedRow(familyStore(source, walk, "FamilySymbol", "m_pParams"), parameterId, false);
+  if ((declaration === null) !== (row === null) || localReferences(walk, parameterId) !== (row === null ? 0 : 1)) {
+    throw unverified("The loaded identity field has an ambiguous parameter store.");
   }
+  if (!row) {
+    if (symbols.size !== 1) verifyLocalSymbolStores(source, elementId, walk, ownership, parameterId, probe(source, parameterId));
+    return null;
+  }
+  if (derivedTarget) throw unverified("An imported identity value must be edited on the primary symbol.");
+  if (!hasIdentityStorage(declaration!) || !hasIdentityStorage(row) || findRow(walk, readStore(source, walk), parameterId)) {
+    throw unverified("The loaded identity field has an unverified value or competing typed store.");
+  }
+  const original = namedText(row);
+  const replacement = encodeText(value);
+  const edits: RecordEdit[] = [];
+  const replaceNamed = (owner: SymbolRecord, at: { offset: number; length: number; text: string }) => {
+    if (at.text === value) return;
+    const body = splice(owner.body, at.offset, at.length, replacement);
+    const check = walker.walk(body);
+    const back = check.exact ? namedText(namedRow(familyStore(source, check, "FamilySymbol", "m_pParams"), parameterId, true)!) : null;
+    if (!back || back.text !== value || back.offset !== at.offset || localReferences(check, parameterId) !== 1) {
+      throw unverified("The loaded identity value could not be read back.");
+    }
+    edits.push({ partition: owner.partition, owner: owner.id, body });
+  };
+  replaceNamed(target, original);
+  for (const [id, symbol] of symbols) {
+    if (id === target.id) continue;
+    if (
+      !symbol ||
+      masterIds.has(id) ||
+      walkInteger(symbol.root, "FamilySymbol", "m_familyId") !== familyId ||
+      walkInteger(symbol.root, "FamilySymbol", "m_ownerInstanceId") !== -1n
+    ) {
+      throw unverified("A derived family symbol could not be verified for the identity edit.");
+    }
+    const full = walker.walk(symbol.body);
+    verifyElementParameter(source, located.elementIds, located.globals, full, parameterId);
+    checkFormulaDependencies(full, parameterId);
+    const copy = namedRow(familyStore(source, full, "FamilySymbol", "m_pParams"), parameterId, true)!;
+    const at = namedText(copy);
+    if (
+      full.emptyEntityAt >= 0 ||
+      localReferences(full, parameterId) !== 1 ||
+      !hasIdentityStorage(copy) ||
+      findRow(full, readStore(source, full), parameterId) ||
+      full.queue.some((tag) => walker.isA(tag, "GroupMembership"))
+    ) {
+      throw unverified("A stored identity copy has an unverified layout.");
+    }
+    if (at.text !== original.text) throw unverified("A stored identity copy cannot be verified against its primary symbol.");
+    replaceNamed(symbol, at);
+  }
+  return { previous: original.text, edits };
 }
 
 type Store = { pointer: WalkCapture; slot: number | null; rowTag: number };
@@ -163,39 +319,78 @@ function storeRows(walk: RecordWalk, slot: number): Row[] {
 
 function findRow(walk: RecordWalk, store: Store, parameterId: bigint): Row | null {
   const all = walk.captures.filter(
-    (c) => c.declaringClass === ROW_CLASS && c.field === "m_paramId" && c.integer === parameterId,
+    (c) => c.declaringClass.startsWith("ParamValue") && c.field === "m_paramId" && c.integer === parameterId,
   );
   if (!all.length) return null;
-  if (store.slot === null || all.length !== 1 || all[0]!.queueIndex !== store.slot) {
+  if (store.slot === null || all.length !== 1 || all[0]!.declaringClass !== ROW_CLASS || all[0]!.queueIndex !== store.slot) {
     throw unverified(`No unique stored value was found for parameter ${parameterId}.`);
   }
   return storeRows(walk, store.slot).find((row) => row.id === all[0]) ?? null;
 }
 
-function checkElement(source: RvtWriteSource, located: Located, elementId: bigint): RecordWalk {
+/** RvtIO's `FindValue` for text, as a probe for the family checks. */
+function probe(source: RvtWriteSource, parameterId: bigint) {
+  return (walk: RecordWalk) => void findRow(walk, readStore(source, walk), parameterId);
+}
+
+type Checked = { walk: RecordWalk; ownerClass: string; firstValueAllowed: boolean; namedIdentity: boolean };
+
+/**
+ * RvtIO's `ParameterWriter.Plan` checks for a built-in text parameter on an
+ * element: which classes and categories carry it, an exact walk, no group
+ * membership, the global-parameter associations and, for loaded families,
+ * the family ownership checks.
+ */
+function checkElement(source: RvtWriteSource, located: Located, elementId: bigint, parameterId: bigint): Checked {
   const { walker } = source;
-  checkHeader(walker, located.header);
-  const ownerClass = walker.className(recordClass(located.body));
-  if (ownerClass !== "SWall") {
+  const comments = parameterId === ELEMENT_TEXT_PARAMETERS.ALL_MODEL_INSTANCE_COMMENTS;
+  const mark = parameterId === ELEMENT_TEXT_PARAMETERS.ALL_MODEL_MARK || parameterId === ELEMENT_TEXT_PARAMETERS.ALL_MODEL_TYPE_MARK;
+  const typeIdentity = TYPE_IDENTITY.has(parameterId);
+  const ownerClass = walker.className(recordClass(located.body)) ?? "record of unknown class";
+  const category = located.category;
+  const allowed =
+    parameterId === ELEMENT_TEXT_PARAMETERS.FIRE_RATING
+      ? ownerClass === "BasicWallType" || (ownerClass === "FamilySymbol" && category === OST_DOORS)
+      : typeIdentity
+        ? ownerClass === "BasicWallType" || ownerClass === "FamilySymbol"
+        : ownerClass === "SWall" || ownerClass === "FamilyInstance";
+  if (!allowed) {
     throw new RvtWriteRefused(
       "unsupported-parameter-owner",
-      `Element ${elementId} is a ${ownerClass ?? "record of unknown class"}; Mark and Comments are written on walls (SWall) only.`,
+      `Element ${elementId} is a ${ownerClass}; this parameter is written on ${typeIdentity ? "wall types (BasicWallType) and family types (FamilySymbol)" : "walls (SWall) and family instances (FamilyInstance)"}.`,
     );
   }
-  const walk = walker.walk(located.body);
-  if (!walk.exact || walk.emptyEntityAt >= 0) throw unverified("The element record could not be read exactly.");
-  if (rootInteger(walk, "Element", "m_id") !== elementId) throw unverified("The element record does not restate its id.");
-  if (walk.queue.some((tag) => walker.isA(tag, "GroupMembership"))) {
-    throw unverified("The element is a group member, which has not been verified for writing.");
+  if ((mark || typeIdentity) && (ownerClass === "SWall" || ownerClass === "BasicWallType") && category !== OST_WALLS) {
+    throw unverified("The wall's category or design option could not be verified for writing.");
   }
-  walk.queue.forEach((tag, slot) => {
-    if (!walker.isA(tag, "ParametrizedElemParamsCellBase")) return;
-    const counts = walk.captures.filter((c) => c.queueIndex === slot && c.count);
-    if (walker.className(tag) !== "ProjectParametrizedElemParamsCell" || counts.some((c) => c.integer !== 0n)) {
-      throw unverified("The element has global parameter associations, which are not written yet.");
-    }
-  });
-  return walk;
+  const loadedFamily = ownerClass === "FamilyInstance" || ownerClass === "FamilySymbol";
+  const doorWindowFurniture = category === OST_DOORS || category === OST_WINDOWS || category === OST_FURNITURE;
+  const loadedCategoryIdentity = typeIdentity && !mark && ownerClass === "FamilySymbol" && doorWindowFurniture;
+  const loadedCategoryInstance = comments && ownerClass === "FamilyInstance" && doorWindowFurniture;
+  if (!mark && loadedFamily && !loadedCategoryIdentity && !loadedCategoryInstance && category !== OST_GENERIC_MODEL) {
+    throw unverified("The built-in parameter's availability and writability have not been verified for this family category.");
+  }
+  const walk = walker.walk(located.body);
+  if (!walk.exact || !walk.captures.some((c) => c.atRoot && c.declaringClass === "Element" && c.field === "m_id" && c.integer === elementId)) {
+    throw unverified("The element record could not be read exactly.");
+  }
+  if (walk.queue.some((tag) => walker.isA(tag, "GroupMembership"))) {
+    throw unverified("The element has a group membership that has not been verified for writing.");
+  }
+  verifyElementParameter(source, located.elementIds, located.globals, walk, parameterId);
+  const genericNamedIdentity =
+    typeIdentity && !mark && ownerClass === "FamilySymbol" && category === OST_GENERIC_MODEL &&
+    walk.captures.some((c) => c.declaringClass === "NamedParam" && c.field === "m_paramId" && c.integer === parameterId);
+  const namedIdentity = loadedCategoryIdentity || genericNamedIdentity;
+  if (loadedFamily && !namedIdentity) {
+    verifyLocalValueEdit(source, located, elementId, walk, parameterId, ownerClass === "FamilyInstance", probe(source, parameterId));
+  }
+  return {
+    walk,
+    ownerClass,
+    namedIdentity,
+    firstValueAllowed: walk.emptyEntityAt < 0 && !(comments && ownerClass === "SWall" && category !== OST_WALLS),
+  };
 }
 
 function updatedBody(source: RvtWriteSource, located: Located, walk: RecordWalk, parameterId: bigint, value: string): Uint8Array {
@@ -250,19 +445,34 @@ function updatedBody(source: RvtWriteSource, located: Located, walk: RecordWalk,
   return updated;
 }
 
-/** The stored value of Mark or Comments on a wall, or null when it has none. */
+
+/**
+ * The stored value of a built-in text parameter on an element, or null when
+ * it has none: the value-set row, or for a family type that keeps the field
+ * in its own `FamilyParams` store, that row. Reading needs only an exact walk
+ * and a verified store, not the checks a write makes.
+ */
 export function readElementText(file: Uint8Array, elementId: bigint, parameter: ElementTextParameter): string | null {
   const source = openRvtForWrite(file);
+  const parameterId = ELEMENT_TEXT_PARAMETERS[parameter];
   const located = locateElement(source, elementId);
-  const walk = checkElement(source, located, elementId);
-  const row = findRow(walk, readStore(source, walk), ELEMENT_TEXT_PARAMETERS[parameter]);
-  return row ? row.value.text! : null;
+  const walk = source.walker.walk(located.body);
+  if (!walk.exact || walkInteger(walk, "Element", "m_id") !== elementId) {
+    throw unverified("The element record could not be read exactly.");
+  }
+  const row = findRow(walk, readStore(source, walk), parameterId);
+  if (row) return row.value.text!;
+  if (TYPE_IDENTITY.has(parameterId) && source.walker.className(recordClass(located.body)) === "FamilySymbol") {
+    const named = namedRow(familyStore(source, walk, "FamilySymbol", "m_pParams"), parameterId, false);
+    if (named) return namedText(named).text;
+  }
+  return null;
 }
 
 /**
- * A copy of the RVT file with Mark or Comments set on one wall. Every stream
- * but the wall's partition keeps its bytes; the result is read back before it
- * is returned.
+ * A copy of the RVT file with a built-in text parameter set on one wall,
+ * family instance, wall type or family type. Only the partitions of the
+ * rewritten records change; the result is read back before it is returned.
  */
 export function setElementText(
   file: Uint8Array,
@@ -275,30 +485,50 @@ export function setElementText(
   validateText(value);
   const source = openRvtForWrite(file);
   const located = locateElement(source, elementId);
-  const walk = checkElement(source, located, elementId);
-  const before = findRow(walk, readStore(source, walk), parameterId);
-  const base = {
-    release: source.release,
-    elementId,
-    partition: located.partition,
-    parameter,
-    previous: before ? before.value.text! : null,
-    value,
-  };
-  if (before && before.value.text === value) return { ...base, bytes: file.slice(), changedStreams: [] };
+  const { walk, firstValueAllowed, namedIdentity } = checkElement(source, located, elementId, parameterId);
+  const base = { release: source.release, elementId, partition: located.partition, parameter, value };
 
-  const body = updatedBody(source, located, walk, parameterId, value);
-  const check = source.walker.walk(body);
-  const after = check.exact ? findRow(check, readStore(source, check), parameterId) : null;
-  if (!after || after.value.text !== value || (before && after.value.offset !== before.value.offset)) {
-    throw unverified("The updated element record could not be read back.");
+  let previous: string | null;
+  let edits: RecordEdit[];
+  const identity = namedIdentity ? typeIdentityEdits(source, located, elementId, walk, parameterId, value) : null;
+  if (identity) {
+    previous = identity.previous;
+    edits = identity.edits;
+  } else {
+    const before = findRow(walk, readStore(source, walk), parameterId);
+    if (!before && !firstValueAllowed) {
+      throw unverified("The first value requires a verified main-model element and parameter store.");
+    }
+    previous = before ? before.value.text! : null;
+    edits = [];
+    if (!before || before.value.text !== value) {
+      const body = updatedBody(source, located, walk, parameterId, value);
+      const check = source.walker.walk(body);
+      const after = check.exact ? findRow(check, readStore(source, check), parameterId) : null;
+      if (!after || after.value.text !== value || (before && after.value.offset !== before.value.offset)) {
+        throw unverified("The updated element record could not be read back.");
+      }
+      edits.push({ partition: located.partition, owner: elementId, body });
+    }
   }
-  const partition = editPartition(readCfbStream(file, located.partition, source.layout), source.tags, source.idWidth, [
-    { block: 0, channel: 102, owner: elementId, body },
-  ]);
-  const replacements = new Map([[located.partition, partition]]);
+  if (!edits.length) return { ...base, previous, records: [], bytes: file.slice(), changedStreams: [] };
+
+  const byPartition = new Map<string, RecordEdit[]>();
+  for (const edit of edits) byPartition.set(edit.partition, [...(byPartition.get(edit.partition) ?? []), edit]);
+  const replacements = new Map<string, Uint8Array>();
+  for (const [partition, records] of byPartition) {
+    replacements.set(
+      partition,
+      editPartition(
+        readCfbStream(file, partition, source.layout),
+        source.tags,
+        source.idWidth,
+        records.map((edit) => ({ block: 0, channel: 102, owner: edit.owner, body: edit.body })),
+      ),
+    );
+  }
   const bytes = patchCompoundFile(file, replacements);
   verifyPatchedCompoundFile(file, bytes, replacements);
   if (readElementText(bytes, elementId, parameter) !== value) throw unverified("The written file does not read back the new value.");
-  return { ...base, bytes, changedStreams: [located.partition] };
+  return { ...base, previous, records: edits.map((edit) => edit.owner), bytes, changedStreams: [...replacements.keys()] };
 }
