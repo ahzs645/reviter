@@ -166,8 +166,8 @@ export function plan(
   verifyUnlinked(walk);
 
   // Supported edits change values only. The same dependency census applies to every global assignment in the batch.
-  const dependencies = pending.globalParameterDependencies
-    ??= readDependencies(root, tags, idWidth, walker, elementIds, globals, pending);
+  const dependencies = (pending.globalParameterDependencies
+    ??= readDependencies(root, tags, idWidth, walker, elementIds, globals, pending)) as ProjectDependencies;
   if (dependencies.otherConsumers.has(edit.parameterId)) {
     throw unverified("A dimension or element property depends on this global parameter.");
   }

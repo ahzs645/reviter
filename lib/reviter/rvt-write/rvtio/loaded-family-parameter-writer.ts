@@ -180,7 +180,7 @@ export function plan(
     if (rowStart < 0 || flag < rowStart || flag >= rowEnd || inheritedValue.offset + inheritedValue.length > flag) {
       throw unverified("The inherited parameter does not have a verified inline layout.");
     }
-    let row = display.body.slice(rowStart, rowEnd);
+    let row: Uint8Array = display.body.slice(rowStart, rowEnd);
     row[flag - rowStart] = 0;
     row = ParameterWriter.replaceValue(row, inheritedValue.offset - rowStart, inheritedValue.length, replacement);
     const updated = insertNamedParam(body, store, row);

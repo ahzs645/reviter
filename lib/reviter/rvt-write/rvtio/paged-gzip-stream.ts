@@ -21,9 +21,18 @@ export const SEGMENT_LENGTH = 353;
 export const PAGE_STRIDE = PAGE_DATA_LENGTH + SEGMENT_LENGTH;
 export const PREFIX_LENGTH = 8;
 
+const inflated = new WeakMap<RvtRoot, Map<string, Uint8Array | null>>();
+
+/** The inflated stream, or null; each stream of a file is inflated once (the caller gets its own copy). */
 export function readPagedGzipStream(root: RvtRoot, storageName: string, streamName: string): Uint8Array | null {
-  const raw = root.tryOpenStream(`${storageName}/${streamName}`);
-  return raw ? decompressPagedGzip(raw) : null;
+  let cache = inflated.get(root);
+  if (!cache) inflated.set(root, (cache = new Map()));
+  const path = `${storageName}/${streamName}`.toUpperCase();
+  if (!cache.has(path)) {
+    const raw = root.tryOpenStream(`${storageName}/${streamName}`);
+    cache.set(path, raw ? decompressPagedGzip(raw) : null);
+  }
+  return cache.get(path)?.slice() ?? null;
 }
 
 export function decompressPagedGzip(raw: Uint8Array): Uint8Array | null {

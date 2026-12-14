@@ -50,7 +50,7 @@ export type RecordEdit = ParameterWriter.PlanResult["records"][number];
 
 /** `edit with { ... }`. */
 export function editWith(edit: Edit, changes: Partial<{ elementId: bigint; parameterId: bigint; value: string | null }>): Edit {
-  return ParameterWriter.edit(
+  return new ParameterWriter.Edit(
     changes.elementId ?? edit.elementId,
     changes.parameterId ?? edit.parameterId,
     "value" in changes ? (changes.value ?? null) : edit.value,
@@ -61,7 +61,8 @@ export function recordEdit(partition: number, channel: number, owner: bigint, bo
   return ParameterWriter.recordEdit(partition, channel, owner, body);
 }
 
-export function isWallOrOpeningParameter(parameter: bigint): boolean {
+export function isWallOrOpeningParameter(id: bigint | number): boolean {
+  const parameter = BigInt(id);
   return parameter === WALL_USER_HEIGHT_PARAM || parameter === WALL_BASE_OFFSET || parameter === WALL_TOP_OFFSET
     || isOpeningConstraint(parameter);
 }
@@ -253,7 +254,7 @@ export function plan(root: RvtRoot, tags: PartitionTags, idWidth: number, schema
   let value: number | null = null;
   let original: Capture | null = null;
   if (levelMove === null && openingEdit === null) {
-    const measured = ParameterMeasurement.parse(UnitType.UT_Length, edit.value!);
+    const measured = ParameterMeasurement.parse(UnitType.UT_Length, edit.value ?? "");
     if (measured === null || measured === undefined || !(offsetEdit || measured >= MinimumVerifiedHeight))
       throw new RvtWriteRefused("invalid-parameter-value", offsetEdit
         ? "A wall offset requires a finite length with an explicit unit."

@@ -5,15 +5,13 @@
  * (MIT, copyright (c) 2026 mahach666; see THIRD-PARTY-NOTICES.md), dispatching
  * to the other writers of this folder as RvtIO does.
  *
- * Differences: the `ProjectInformation` XML field is replaced in the text
- * rather than by re-saving an `XDocument` (the field must hold no markup, as in
- * RvtIO); the decoded partition records of a file are kept between scans.
+ * Differences: the `ProjectInformation` archive is deflated by fflate (its XML
+ * matches RvtIO's byte for byte); the decoded partition records of a file are
+ * kept between scans.
  */
 
-import { inflateSync } from "fflate";
-
 import { readPartition, PartitionFramingError, type PartitionRecord, type PartitionTags } from "../partition-stream.ts";
-import { projectXmlField, readSingleEntryZip, writeSingleEntryZip, xmlEscape } from "../project-info.ts";
+import { readSingleEntryZip, writeSingleEntryZip } from "../project-info.ts";
 import { RvtWriteRefused } from "../source.ts";
 import { BuiltInCategory, BuiltInParameter, builtInParameterName, StorageType, UnitType } from "./built-ins.ts";
 import * as DatumNameWriter from "./datum-name-writer.ts";
@@ -32,6 +30,7 @@ import type { RvtRoot } from "./root.ts";
 import { FormatsSchema, readTfSchema, SchemaRelease, type SchemaDocument, type SchemaField } from "./tf-schema.ts";
 import * as UserParameterWriter from "./user-parameter-writer.ts";
 import * as WallHeightWriter from "./wall-height-writer.ts";
+import { elementsOf, loadXDocument, saveXDocument, XmlError } from "./xml-linq.ts";
 import { bodyTag, CaptureKind, WideBlockWalker, type Capture, type Walk } from "./wide-block-walker.ts";
 
 /** One parameter edit; `value` null clears the value. */
@@ -203,7 +202,29 @@ export function tagsOf(formats: FormatsSchema): PartitionTags | null {
     : null;
 }
 
+/** A record as `scanPartitions` hands it over (RvtIO's `PartitionFraming.Record`). */
+export type ScannedRecord = PartitionRecord;
+
+/** The record an earlier edit of the batch produced, if any. */
+export function pendingRecord(pending: Pending, partition: number, block: number, channel: number, owner: bigint): RvtPartitionRecordEdit | undefined {
+  return pending.record(partition, block, channel, owner);
+}
+
 const decodedPartitions = new WeakMap<RvtRoot, Map<number, PartitionRecord[]>>();
+
+/** The records of `Partitions/<number>` as stored, decoded once per file; throws `PartitionFramingError`. */
+export function decodePartition(root: RvtRoot, tags: PartitionTags, idWidth: number, number: number): PartitionRecord[] {
+  let cache = decodedPartitions.get(root);
+  if (!cache) decodedPartitions.set(root, (cache = new Map()));
+  let records = cache.get(number);
+  if (!records) {
+    const stored = root.tryOpenStream(`Partitions/${number}`);
+    if (!stored) throw new PartitionFramingError(`Partition ${number} is missing.`);
+    records = readPartition(stored, tags, idWidth as 4 | 8);
+    cache.set(number, records);
+  }
+  return records;
+}
 
 /** Every record of every partition (`Partitions/<n>`), as edited by `pending` so far; removed project owners are left out. */
 export function scanPartitions(
@@ -213,18 +234,13 @@ export function scanPartitions(
   visit: (partition: number, record: PartitionRecord) => void,
   pending: Pending,
 ): void {
-  let cache = decodedPartitions.get(root);
-  if (!cache) decodedPartitions.set(root, (cache = new Map()));
   for (const number of root.partitionNumbers()) {
-    let records = cache.get(number);
-    if (!records) {
-      try {
-        records = readPartition(root.tryOpenStream(`Partitions/${number}`)!, tags, idWidth as 4 | 8);
-      } catch (error) {
-        if (error instanceof PartitionFramingError) throw unverified(`Partition ${number} could not be read exactly (${error.message}).`);
-        throw error;
-      }
-      cache.set(number, records);
+    let records: PartitionRecord[];
+    try {
+      records = decodePartition(root, tags, idWidth, number);
+    } catch (error) {
+      if (error instanceof PartitionFramingError) throw unverified(`Partition ${number} could not be read exactly (${error.message}).`);
+      throw error;
     }
     for (const stored of records) {
       if (stored.block === 0 && pending.isRemoved(number, stored.owner)) continue;
@@ -441,30 +457,34 @@ function isProjectElementReferenceClass(name: string | undefined): boolean {
 
 const normalizeXmlText = (value: string) => value.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
 
+/**
+ * RvtIO's `EditProjectInformation`: the XML is loaded and saved as `XDocument` does, so its bytes match RvtIO's; the
+ * archive is deflated by fflate rather than .NET's `ZipArchive`, so the compressed bytes differ.
+ */
 function editProjectInformation(root: RvtRoot, pending: Pending, field: string, oldValue: string, newValue: string): Uint8Array | null {
   const source = pending.openMetadata(root, "ProjectInformation");
   if (!source) throw unverified("The ProjectInformation stream is missing.");
   let entry;
-  let xml: string;
+  let doc;
   try {
     entry = readSingleEntryZip(source);
-    xml = new TextDecoder("utf-8", { fatal: true }).decode(entry.data);
+    doc = loadXDocument(entry.data);
   } catch (error) {
-    if (error instanceof RvtWriteRefused) throw error;
-    throw new RvtWriteRefused("unverified-parameter-storage", "The ProjectInformation stream could not be decoded.");
+    if (error instanceof XmlError) throw new RvtWriteRefused("unverified-parameter-storage", "The ProjectInformation stream could not be decoded.");
+    throw error;
   }
-  let target;
-  try {
-    target = projectXmlField(xml, field);
-  } catch {
-    throw unverified(`The stored parameter and its ProjectInformation XML field '${field}' do not match.`);
-  }
-  if (normalizeXmlText(target.text) !== normalizeXmlText(oldValue)) {
+  const atom = "http://www.w3.org/2005/Atom";
+  const partAtom = "urn:schemas-autodesk-com:partatom";
+  const values = elementsOf(elementsOf(elementsOf(elementsOf(doc.elements({ ns: atom, local: "entry" }), { ns: partAtom, local: "features" }),
+    { ns: partAtom, local: "feature" }), { ns: partAtom, local: "group" }), { ns: atom, local: field })
+    .filter((e) => e.attribute("type") === "system");
+  const target = values.length === 1 ? values[0]! : null;
+  if (!target || target.hasElements || normalizeXmlText(target.value) !== normalizeXmlText(oldValue)) {
     throw unverified(`The stored parameter and its ProjectInformation XML field '${field}' do not match.`);
   }
   if (oldValue === newValue) return null;
-  const updated = xml.slice(0, target.start) + xmlEscape(newValue).replace(/\r/g, "&#xD;") + xml.slice(target.end);
-  return writeSingleEntryZip(entry, new TextEncoder().encode(updated));
+  target.value = newValue;
+  return writeSingleEntryZip(entry, saveXDocument(doc));
 }
 
 /** The value a global parameter drives into an element property (agent C's `GlobalParameterWriter.PropertyValue`). */
@@ -617,8 +637,10 @@ export function plan(
     partition = number;
   }, pending);
 
-  if (body === null) throw unverified(`No project record was found for element ${edit.elementId}.`);
-  const elementBody: Uint8Array = body;
+  // Assigned in the scan callback, which the compiler does not follow.
+  const found = body as Uint8Array | null;
+  if (found === null) throw unverified(`No project record was found for element ${edit.elementId}.`);
+  const elementBody: Uint8Array = found;
   const classId = elementBody.length < 2 ? -1 : bodyTag(elementBody);
   const ownerClass = walker.class(classId)?.name;
   if (ownerClass === "ParamElemGlobal") {
@@ -675,7 +697,7 @@ export function plan(
     GlobalParameterWriter.verifyElementParameter(walker, walk, idWidth, elementIds, globals, edit.parameterId, driven?.globalId ?? null);
   }
 
-  const referenceBody: Uint8Array | null = reference;
+  const referenceBody = reference as Uint8Array | null;
   const targetTag = referenceBody === null ? -1 : bodyTag(referenceBody);
   const targetClass = walker.class(targetTag)?.name;
   const target = referenceBody === null ? null : walker.run(referenceBody, 0, referenceBody.length, targetTag);
@@ -687,7 +709,7 @@ export function plan(
     (targetClass !== "FamilyInstance" || integer(target, "FamilyInstance.m_superInstanceId") === -1n)
       ? referenceId
       : null;
-  const definitionBody: Uint8Array | null = definition;
+  const definitionBody = definition as Uint8Array | null;
   const hasProjectBinding = edit.userDefined && UserParameterWriter.hasProjectBinding(walker, definitionBody);
   let sharedProjectReference = false;
   let projectReference: ProjectFamilyReference | null = null;
@@ -735,7 +757,7 @@ export function plan(
   }
   let storage: StorageType;
   let replacement: Uint8Array;
-  let quantity: number | null;
+  let quantity: UnitType | null;
   if (driven !== null) {
     ({ storage, replacement, quantity } = prepareDriven(driven));
   } else if (edit.userDefined) {
@@ -816,7 +838,7 @@ export function plan(
     return ImportedImageReference.readName(walker, records, imageId) !== null || LinkedImageReference.isVerifiedTarget(walker, records, imageId);
   }
 
-  function prepareDriven(value: DrivenValue): { storage: StorageType; replacement: Uint8Array; quantity: number | null } {
+  function prepareDriven(value: DrivenValue): { storage: StorageType; replacement: Uint8Array; quantity: UnitType | null } {
     if (!edit.userDefined) {
       const format = cost
         ? new FormulaParameterStorage(StorageType.Double, UnitType.UT_Currency, ParameterFormulaEvaluator.ValueKind.Number)
@@ -840,8 +862,3 @@ export function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
 
 /** The schema as a `SchemaDocument`, for writers that take it. */
 export type { SchemaDocument };
-
-/** Inflates a deflate payload (shared helper). */
-export function inflate(bytes: Uint8Array): Uint8Array {
-  return inflateSync(bytes);
-}

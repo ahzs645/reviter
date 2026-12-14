@@ -14,11 +14,11 @@ import * as ParameterWriter from "./parameter-writer.ts";
 import type { RvtRoot } from "./root.ts";
 import * as UserParameterWriter from "./user-parameter-writer.ts";
 import type { Capture, WideBlockWalker } from "./wide-block-walker.ts";
-import { savedRelease } from "./wall-opening-warnings.ts";
+import { parseBasicFileInfoProperties } from "../../basic-file-info.ts";
+import { SchemaRelease } from "./tf-schema.ts";
 import {
   Archive,
   cutAt,
-  editWith,
   ElementChannel,
   fitsModelRadius,
   GeometryChannel,
@@ -102,7 +102,7 @@ export function moveOpenings(
     return found;
   };
   const valueOf = (opening: Archive, id: bigint, parameter: number, type: StorageType): Capture => {
-    const found = ParameterWriter.findValue(walker, opening.walk, ParameterWriter.edit(id, BigInt(parameter), null), type);
+    const found = ParameterWriter.findValue(walker, opening.walk, new ParameterWriter.Edit(id, BigInt(parameter), null), type);
     if (found === null || found === undefined)
       throw layout();
     return found.value;
@@ -177,7 +177,7 @@ export function moveOpenings(
           throw layout();
         nextUpperLevel = openingLevel;
       } else {
-        const measurement = ParameterMeasurement.parse(UnitType.UT_Length, openingEdit.value!);
+        const measurement = ParameterMeasurement.parse(UnitType.UT_Length, openingEdit.value ?? "");
         if (measurement === null || measurement === undefined)
           throw new RvtWriteRefused("invalid-parameter-value", "An opening offset requires a finite length with an explicit unit.");
         else if (parameter === BigInt(BuiltInParameter.WALL_BASE_OFFSET))
@@ -396,5 +396,14 @@ export function findOpeningGeometry(
   return { faces, edges: edgeHeights };
 }
 
-// `editWith` is re-exported for the partial files that build edits for an opening.
-export { editWith };
+/**
+ * `SchemaRelease.Saved(BasicFileInfoReader.Read(root)["RevitVersion"])`. Reviter's BasicFileInfo parser gives the
+ * labelled `Format` (or the release of the build), which is where RvtIO's reader takes `RevitVersion` from too.
+ */
+export function savedRelease(root: RvtRoot): number | null {
+  const stream = root.tryOpenStream("BasicFileInfo");
+  if (stream === null)
+    return null;
+  const format = parseBasicFileInfoProperties(stream).format;
+  return SchemaRelease.saved(format === undefined ? null : String(format));
+}

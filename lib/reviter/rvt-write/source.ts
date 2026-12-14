@@ -28,7 +28,31 @@ export type RvtWriteRefusalCode =
   | "unsupported-parameter-owner"
   | "read-only-parameter"
   | "invalid-parameter-value"
-  | "unverified-parameter-storage";
+  | "unverified-parameter-storage"
+  // RvtIO's other refusal codes, raised by the port in ./rvtio/.
+  | "unsupported-parameter-clear"
+  | "unsupported-parameter-file"
+  | "missing-family-type"
+  | "relative-reference-relocation"
+  | "unreadable-transmission-data"
+  | "unknown-file-kind"
+  | "unrecognised-release"
+  | "release-mismatch"
+  | "missing-framing-markers"
+  | "unknown-id-width"
+  | "missing-partitions"
+  | "partition-checksum-failed"
+  | "corrupt-page-parity"
+  | "unreadable-paged-stream"
+  | "invalid-stream-target"
+  | "invalid-record-target"
+  | "missing-partition"
+  | "missing-record"
+  | "duplicate-edit"
+  | "invalid-output-path"
+  | "unsupported-construct"
+  | "unrecognized-reference"
+  | "degenerate-geometry";
 
 /** A write refused before anything was produced; `code` follows RvtIO's refusal codes. */
 export class RvtWriteRefused extends Error {

@@ -204,7 +204,18 @@ export function readPartition(stored: Uint8Array, tags: PartitionTags, idWidth: 
   return frame(stored, tags, idWidth).records;
 }
 
+const framedStreams = new WeakMap<Uint8Array, { tags: PartitionTags; idWidth: number; framed: Framed }>();
+
+/** The framing of a stored stream; a buffer framed again with the same tags (the stream of an open file) is walked once. */
 function frame(stored: Uint8Array, tags: PartitionTags, idWidth: 4 | 8): Framed {
+  const cached = framedStreams.get(stored);
+  if (cached && cached.idWidth === idWidth && JSON.stringify(cached.tags) === JSON.stringify(tags)) return cached.framed;
+  const framed = frameStream(stored, tags, idWidth);
+  framedStreams.set(stored, { tags, idWidth, framed });
+  return framed;
+}
+
+function frameStream(stored: Uint8Array, tags: PartitionTags, idWidth: 4 | 8): Framed {
   const pages = verifyPages(stored);
   if (pages.status === "bad-page" || pages.status === "bad-tail") {
     throw new PartitionFramingError(`Partition stream fails page parity at page ${pages.page} (${pages.status}).`);
@@ -390,6 +401,7 @@ function writeEditedChain(
   tags: PartitionTags,
   idWidth: 4 | 8,
   replacement: (owner: bigint) => Uint8Array | undefined,
+  removed: (owner: bigint) => boolean = () => false,
 ): void {
   let batch = new Output();
   let batchCount = 0;
@@ -427,6 +439,7 @@ function writeEditedChain(
     const bodyStart = items.offset;
     const storedBody = items.take(length);
     items.u32();
+    if (removed(owner)) continue;
     const newBody = replacement(owner);
     const header = newBody ? recordHeader(idWidth, chain.channel, owner, newBody) : chain.inflated.subarray(itemStart, bodyStart);
     const body = newBody ?? storedBody;
@@ -450,17 +463,28 @@ function editKey(block: number, channel: number, owner: bigint): string {
   return `${block}:${channel}:${owner}`;
 }
 
+/** A new project element (block 0) with its records for channels 101, 102 and 103 (RvtIO's `PartitionOwnerAddition`). */
+export type PartitionOwnerAddition = { owner: bigint; bodies: readonly Uint8Array[] };
+
+/** Project owners (block 0) to add or remove with their three records (RvtIO's `PartitionStreamEditor.Apply` additions and removals). */
+export type PartitionOwnerChanges = { additions?: readonly PartitionOwnerAddition[]; removals?: ReadonlySet<bigint> };
+
 /**
  * The stored partition stream with the bodies of the named records replaced.
  * Each edit must name exactly one existing record (block, channel, owner) of
  * the stream; the output is walked again and must hold the same records in
  * the same order, with only the edited bodies changed.
+ *
+ * `owners` adds project owners (appended before the terminator of each
+ * channel's last chain of block 0) or removes them (all three records), and
+ * rewrites block 0's owner count, as RvtIO's `PartitionStreamEditor` does.
  */
 export function editPartition(
   stored: Uint8Array,
   tags: PartitionTags,
   idWidth: 4 | 8,
   edits: readonly PartitionRecordEdit[],
+  owners: PartitionOwnerChanges = {},
 ): Uint8Array {
   const framed = frame(stored, tags, idWidth);
   const terminator = idWidth === 8 ? 0xffffffffffffffffn : 0xffffffffn;
@@ -477,7 +501,37 @@ export function editPartition(
     if (matches !== 1) throw new PartitionFramingError(`Record ${key} occurs ${matches} times in the stream.`);
     editMap.set(key, edit.body);
   }
-  if (!editMap.size) return stored.slice();
+  const additions = owners.additions ?? [];
+  const removals = owners.removals ?? new Set<bigint>();
+  if (!editMap.size && !additions.length && !removals.size) return stored.slice();
+  const local = framed.records.filter((record) => record.block === 0);
+  if (removals.size) {
+    const removable = [...removals].every((owner) =>
+      local.filter((record) => record.owner === owner).map((record) => record.channel).sort().join() === "101,102,103");
+    if (removals.has(terminator) || !removable || [...removals].some((owner) => [101, 102, 103].some((c) => editMap.has(editKey(0, c, owner))))) {
+      throw new PartitionFramingError("Removing a project owner requires exactly one record in each channel and no replacement edit.");
+    }
+  }
+  const newRecords = new Map<string, Uint8Array>();
+  if (additions.length) {
+    for (const channel of [101, 102, 103]) {
+      const records = local.filter((record) => record.channel === channel);
+      if (records.slice(0, -1).some((record) => record.owner === terminator)) {
+        throw new PartitionFramingError("A project channel has records after its terminator.");
+      }
+    }
+    const known = new Set(local.map((record) => record.owner));
+    for (const addition of additions) {
+      if (addition.owner === 0n || addition.owner >= terminator || known.has(addition.owner) || addition.bodies.length !== 3 ||
+        addition.bodies.some((bytes) => bytes.length < 2)) {
+        throw new PartitionFramingError("An added project owner requires a distinct ID and three tagged records.");
+      }
+      known.add(addition.owner);
+      for (let channel = 101; channel <= 103; channel += 1) newRecords.set(editKey(0, channel, addition.owner), addition.bodies[channel - 101]!);
+    }
+  }
+  const changesOwners = additions.length > 0 || removals.size > 0;
+  const isRemoved = (owner: bigint) => removals.has(owner);
 
   const { body } = framed;
   const output = new Output();
@@ -486,20 +540,37 @@ export function editPartition(
   unsignedSignature[0] = tags.signatureMarker & 0xff;
   unsignedSignature[1] = tags.signatureMarker >>> 8;
   framed.blocks.forEach((block, index) => {
-    const edited = block.chains.some((chain) =>
+    const edited = (index === 0 && changesOwners) || block.chains.some((chain) =>
       [...editMap.keys()].some((key) => key.startsWith(`${index}:${chain.channel}:`)),
     );
     if (!edited) {
       output.push(body.subarray(block.start, block.end));
       return;
     }
-    output.push(body.subarray(block.start, block.headerEnd));
+    const appendChains = new Map<number, Chain>();
+    const removedHere = index === 0 ? isRemoved : () => false;
+    if (index === 0 && changesOwners) {
+      if (block.key !== "" || new Set(block.chains.map((chain) => chain.channel)).size !== 3) {
+        throw new PartitionFramingError("Changing project owners requires all three channels in the local block.");
+      }
+      const header = body.slice(block.start, block.headerEnd);
+      const view = new DataView(header.buffer);
+      const count = view.getUint32(6, true) - removals.size + additions.length;
+      if (count < 0 || count > 0xffffffff) throw new RangeError("Arithmetic operation resulted in an overflow.");
+      view.setUint32(6, count, true);
+      output.push(header);
+      if (additions.length) for (const chain of block.chains) appendChains.set(chain.channel, chain);
+    } else {
+      output.push(body.subarray(block.start, block.headerEnd));
+    }
     for (const chain of block.chains) {
       const replacement = (owner: bigint) => editMap.get(editKey(index, chain.channel, owner));
-      if (!chainHasEdit(chain, idWidth, replacement)) {
+      if (appendChains.get(chain.channel) === chain) {
+        writeEditedChain(output, appendOwners(chain, idWidth, terminator, additions), tags, idWidth, replacement, removedHere);
+      } else if (!chainHasEdit(chain, idWidth, replacement, removedHere)) {
         output.push(body.subarray(chain.segmentStart, chain.segmentEnd));
       } else {
-        writeEditedChain(output, chain, tags, idWidth, replacement);
+        writeEditedChain(output, chain, tags, idWidth, replacement, removedHere);
       }
     }
     output.push(body.subarray(block.emptySegmentStart, block.emptySegmentStart + 18));
@@ -508,10 +579,22 @@ export function editPartition(
   output.push(body.subarray(framed.terminal.start, framed.terminal.end));
   const encoded = encodePagesPadded(output.join());
 
-  // Verify: same records in the same order, only the edited bodies changed.
-  const after = frame(encoded, tags, idWidth).records;
-  if (after.length !== framed.records.length) throw new PartitionFramingError("The edited stream holds another number of records.");
-  framed.records.forEach((record, i) => {
+  // Verify: same records in the same order (less removed owners, plus the added ones), only the edited bodies changed.
+  let after = frame(encoded, tags, idWidth).records;
+  const before = framed.records.filter((record) => !(record.block === 0 && removals.has(record.owner)));
+  if (newRecords.size) {
+    after = after.filter((record) => {
+      const key = editKey(record.block, record.channel, record.owner);
+      const expected = newRecords.get(key);
+      if (!expected) return true;
+      newRecords.delete(key);
+      if (!sameBytes(record.body, expected)) throw new PartitionFramingError("An added project record differs from its verified body.");
+      return false;
+    });
+    if (newRecords.size) throw new PartitionFramingError("An added project record is missing after rewriting.");
+  }
+  if (after.length !== before.length) throw new PartitionFramingError("The edited stream holds another number of records.");
+  before.forEach((record, i) => {
     const other = after[i]!;
     const want = editMap.get(editKey(record.block, record.channel, record.owner)) ?? record.body;
     if (
@@ -519,8 +602,7 @@ export function editPartition(
       other.channel !== record.channel ||
       other.owner !== record.owner ||
       other.key !== record.key ||
-      other.body.length !== want.length ||
-      other.body.some((value, k) => value !== want[k])
+      !sameBytes(other.body, want)
     ) {
       throw new PartitionFramingError(`Record ${i} differs after editing.`);
     }
@@ -528,14 +610,54 @@ export function editPartition(
   return encoded;
 }
 
-function chainHasEdit(chain: Chain, idWidth: 4 | 8, replacement: (owner: bigint) => Uint8Array | undefined): boolean {
+function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  for (let k = 0; k < a.length; k += 1) if (a[k] !== b[k]) return false;
+  return true;
+}
+
+/** RvtIO's `PartitionStreamEditor.AppendOwners`: the chain with the added owners' records before its terminator. */
+function appendOwners(chain: Chain, idWidth: 4 | 8, terminator: bigint, additions: readonly PartitionOwnerAddition[]): Chain {
+  const input = chain.inflated;
+  const sizeOffset = idWidth + (chain.channel === 101 ? 0 : 4);
+  const view = new DataView(input.buffer, input.byteOffset, input.byteLength);
+  let at = 0;
+  while (at < input.length) {
+    const owner = idWidth === 8 ? view.getBigUint64(at, true) : BigInt(view.getUint32(at, true));
+    if (owner === terminator) {
+      if (input.length - at !== sizeOffset + 8 || view.getUint32(at + sizeOffset, true) !== 0) {
+        throw new PartitionFramingError("Unexpected project channel terminator.");
+      }
+      break;
+    }
+    at += sizeOffset + view.getUint32(at + sizeOffset, true) + 8;
+  }
+  const output = new Output();
+  output.push(input.subarray(0, at));
+  for (const addition of additions) {
+    const record = addition.bodies[chain.channel - 101]!;
+    const header = recordHeader(idWidth, chain.channel, addition.owner, record);
+    output.push(header);
+    output.push(record);
+    output.push(header.subarray(header.length - 4));
+  }
+  output.push(input.subarray(at));
+  return { ...chain, inflated: output.join() };
+}
+
+function chainHasEdit(
+  chain: Chain,
+  idWidth: 4 | 8,
+  replacement: (owner: bigint) => Uint8Array | undefined,
+  removed: (owner: bigint) => boolean = () => false,
+): boolean {
   const items = new Cursor(chain.inflated);
   while (items.offset < chain.inflated.length) {
     const owner = items.owner(idWidth);
     if (chain.channel !== 101) items.u32();
     const length = items.u32();
     items.take(length + 4);
-    if (replacement(owner)) return true;
+    if (removed(owner) || replacement(owner)) return true;
   }
   return false;
 }

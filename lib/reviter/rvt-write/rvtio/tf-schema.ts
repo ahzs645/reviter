@@ -216,9 +216,15 @@ export function tryParseTfSchema(data: Uint8Array): SchemaDocument | null {
 
 /** RvtIO's `TfSchemaReader.Read`: the schema of an open file, or null. */
 export function readTfSchema(root: RvtRoot): SchemaDocument | null {
-  const stream = readPagedGzipStream(root, "Formats", "Latest");
-  return stream ? tryParseTfSchema(stream) : null;
+  if (!schemas.has(root)) {
+    const stream = readPagedGzipStream(root, "Formats", "Latest");
+    schemas.set(root, stream ? tryParseTfSchema(stream) : null);
+  }
+  return schemas.get(root)!;
 }
+
+/** Each file's schema is parsed once; a `SchemaDocument` is not changed by its readers. */
+const schemas = new WeakMap<RvtRoot, SchemaDocument | null>();
 
 /** RvtIO's `FormatsSchema`: the stored fields of each class, by id and by name. */
 export type FormatsField = { name: string; type: number; mods: number; ref: number | null; count: number | null };
