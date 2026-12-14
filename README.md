@@ -559,11 +559,15 @@ and isolated from the geometry decoder.
 ## Writing to .rvt files
 
 `npm run rvt:set-parameter -- <source.rvt> <output.rvt> <elementId> <PARAMETER> "<value>"`
-writes Project Information, Mark, Comments, type identity, level and grid
-names, and text, integer and Yes/No project or shared parameters into a copy of
-a Revit file, without Revit. The checks are ported from RvtIO, and every edit
-outside what RvtIO has verified is refused. See
-[docs/rvt-writing.md](docs/rvt-writing.md).
+writes parameter values into a copy of a Revit project or family without
+Revit: Mark, Comments, type identity and Cost, images, Project Information,
+level and grid names, level elevations, wall heights and constraints, project,
+shared and global parameters (text, numbers with units, Yes/No, materials,
+family types), values declared inside loaded families, and family-type values
+in an `.rfa`. The writer is a near line-by-line port of RvtIO's, with its
+checks and refusals, and matches RvtIO's output byte for byte on every edit
+compared. See [docs/rvt-writing.md](docs/rvt-writing.md), including what has
+only been compared on RvtIO's test projects.
 
 ## Printing sheets
 

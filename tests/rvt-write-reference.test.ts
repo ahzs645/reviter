@@ -22,6 +22,7 @@ import { ELEMENT_TEXT_PARAMETERS, setElementText, type ElementTextParameter } fr
 import { readPartition } from "../lib/reviter/rvt-write/partition-stream.ts";
 import { openRvtForWrite, RvtWriteRefused } from "../lib/reviter/rvt-write/source.ts";
 import { setUserParameter } from "../lib/reviter/rvt-write/user-parameter.ts";
+import { parseParameterId, setParameters } from "../lib/reviter/rvt-write/rvtio/rvt-writer.ts";
 
 type Reference = {
   model: BenchmarkModel;
@@ -44,6 +45,11 @@ function write(file: Uint8Array, edit: Reference) {
   if (edit.parameter === "DATUM_TEXT") return setDatumName(file, id, edit.value);
   if (edit.parameter in ELEMENT_TEXT_PARAMETERS) return setElementText(file, id, edit.parameter as ElementTextParameter, edit.value);
   return setUserParameter(file, id, BigInt(edit.parameter), edit.value);
+}
+
+/** The same edit through the port of RvtIO's writer. */
+function writeWithPort(file: Uint8Array, edit: Reference) {
+  return setParameters(file, [{ elementId: BigInt(edit.elementId), parameterId: parseParameterId(edit.parameter), value: edit.value }]);
 }
 
 function changes(source: Uint8Array, result: Uint8Array) {
@@ -76,24 +82,26 @@ test("the reference covers writes and refusals of every ported writer", () => {
   }
 });
 
-for (const model of [...new Set(reference.edits.map((edit) => edit.model))]) {
-  const path = inputs ? join(inputs, BENCHMARK_MODELS[model].rvt) : "";
-  test(`writes to ${model} match RvtIO record for record`, { skip: !existsSync(path) && "set RVT_BENCHMARK_INPUTS to run" }, () => {
-    const file = new Uint8Array(readFileSync(path));
-    for (const edit of reference.edits.filter((entry) => entry.model === model)) {
-      const label = `${edit.elementId} ${edit.parameter}=${JSON.stringify(edit.value)}`;
-      let outcome: string;
-      let bytes: Uint8Array | undefined;
-      try {
-        const result = write(file, edit);
-        outcome = result.changedStreams.length ? "written" : "unchanged";
-        bytes = result.bytes;
-      } catch (error) {
-        if (!(error instanceof RvtWriteRefused)) throw error;
-        outcome = `refused:${error.code}`;
+for (const [name, writer] of [["Reviter's writers", write], ["the RvtIO port", writeWithPort]] as const) {
+  for (const model of [...new Set(reference.edits.map((edit) => edit.model))]) {
+    const path = inputs ? join(inputs, BENCHMARK_MODELS[model].rvt) : "";
+    test(`${name}: writes to ${model} match RvtIO record for record`, { skip: !existsSync(path) && "set RVT_BENCHMARK_INPUTS to run" }, () => {
+      const file = new Uint8Array(readFileSync(path));
+      for (const edit of reference.edits.filter((entry) => entry.model === model)) {
+        const label = `${edit.elementId} ${edit.parameter}=${JSON.stringify(edit.value)}`;
+        let outcome: string;
+        let bytes: Uint8Array | undefined;
+        try {
+          const result = writer(file, edit);
+          outcome = result.changedStreams.length ? "written" : "unchanged";
+          bytes = result.bytes;
+        } catch (error) {
+          if (!(error instanceof RvtWriteRefused)) throw error;
+          outcome = `refused:${error.code}`;
+        }
+        assert.equal(outcome, edit.rvtio, label);
+        if (outcome === "written") assert.deepEqual(changes(file, bytes!), { streams: edit.streams, records: edit.records }, label);
       }
-      assert.equal(outcome, edit.rvtio, label);
-      if (outcome === "written") assert.deepEqual(changes(file, bytes!), { streams: edit.streams, records: edit.records }, label);
-    }
-  });
+    });
+  }
 }

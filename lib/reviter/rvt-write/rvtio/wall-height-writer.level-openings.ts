@@ -14,7 +14,7 @@ import * as ParameterWriter from "./parameter-writer.ts";
 import type { RvtRoot } from "./root.ts";
 import * as UserParameterWriter from "./user-parameter-writer.ts";
 import type { Capture, WideBlockWalker } from "./wide-block-walker.ts";
-import { parseBasicFileInfoProperties } from "../../basic-file-info.ts";
+import * as BasicFileInfoReader from "./basic-file-info-reader.ts";
 import { SchemaRelease } from "./tf-schema.ts";
 import {
   Archive,
@@ -396,14 +396,7 @@ export function findOpeningGeometry(
   return { faces, edges: edgeHeights };
 }
 
-/**
- * `SchemaRelease.Saved(BasicFileInfoReader.Read(root)["RevitVersion"])`. Reviter's BasicFileInfo parser gives the
- * labelled `Format` (or the release of the build), which is where RvtIO's reader takes `RevitVersion` from too.
- */
+/** `SchemaRelease.Saved(BasicFileInfoReader.Read(root)["RevitVersion"])`. */
 export function savedRelease(root: RvtRoot): number | null {
-  const stream = root.tryOpenStream("BasicFileInfo");
-  if (stream === null)
-    return null;
-  const format = parseBasicFileInfoProperties(stream).format;
-  return SchemaRelease.saved(format === undefined ? null : String(format));
+  return SchemaRelease.saved(BasicFileInfoReader.read(root).get("RevitVersion") ?? null);
 }

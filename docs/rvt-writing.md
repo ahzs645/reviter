@@ -1,44 +1,64 @@
 # Writing RVT files
 
-Reviter can write a small, verified set of changes back into a Revit project
-without Revit. The code is in `lib/reviter/rvt-write/`. It is a TypeScript port
-of parts of [RvtIO](https://github.com/IOExtend/RvtIO)'s write path (MIT; see
-`THIRD-PARTY-NOTICES.md`), and RvtIO was used to check it independently.
+Reviter can write parameter values back into a Revit project (`.rvt`) or
+family (`.rfa`) without Revit. The code is in `lib/reviter/rvt-write/`. The
+writer in `lib/reviter/rvt-write/rvtio/` is a near line-by-line TypeScript port
+of [RvtIO](https://github.com/IOExtend/RvtIO)'s write path at commit `01b3a9e`
+(MIT; see `THIRD-PARTY-NOTICES.md`). It writes what RvtIO writes, with RvtIO's
+checks, refusal codes and messages, and was compared with RvtIO's own output
+edit by edit (see "Checked against RvtIO" below).
 
 **Opening an edited file in Revit is the final check, and it has not been done
 yet.** Until it has, treat edited files as candidates, and keep the source.
 
 ## What can be written
 
-One command reads or writes every supported parameter, after RvtIO's
-`set-parameter`:
+One command reads or writes parameters, after RvtIO's `set-parameter`,
+`set-family-parameter` and `edit-parameters`:
 
 ```
 npm run rvt:set-parameter -- <source.rvt> <output.rvt> <elementId> <PARAMETER> "<value>"
+npm run rvt:set-parameter -- <source.rvt> <output.rvt> <elementId> <PARAMETER> --clear
+npm run rvt:set-parameter -- <source.rfa> <output.rfa> "<type name>" <PARAMETER> "<value>"
+npm run rvt:set-parameter -- <source.rvt|.rfa> <output> --edits <edits.json>
 npm run rvt:set-parameter -- <source.rvt> <elementId> <PARAMETER>        # read
 ```
 
-| PARAMETER | Written on | Writer |
-| --- | --- | --- |
-| `ALL_MODEL_MARK` | straight walls (`SWall`) in the Walls category; top-level loaded family instances of any category | `element-text.ts` |
-| `ALL_MODEL_INSTANCE_COMMENTS` | straight walls; door, window, furniture and generic-model family instances | `element-text.ts` |
-| `ALL_MODEL_TYPE_MARK` | wall types (`BasicWallType`); loaded family types of any category | `element-text.ts` |
-| `ALL_MODEL_TYPE_COMMENTS`, `ALL_MODEL_DESCRIPTION`, `ALL_MODEL_MANUFACTURER`, `ALL_MODEL_MODEL`, `ALL_MODEL_URL` | wall types; door, window, furniture and generic-model family types | `element-text.ts` |
-| `FIRE_RATING` | wall types; door family types | `element-text.ts` |
-| `DATUM_TEXT` | the name of a level, grid or multi-segment grid | `datum-name.ts` |
-| `PROJECT_NAME`, `PROJECT_NUMBER`, `PROJECT_ADDRESS`, `CLIENT_NAME`, `PROJECT_STATUS`, `PROJECT_ISSUE_DATE` | Project Information (the element id is not used) | `project-info.ts` |
-| a positive parameter id | a text, integer or Yes/No project or shared parameter bound to the element's category: walls, floors, roofs, ceilings, rooms, levels, grids and their types, family instances and types | `user-parameter.ts` |
+`PARAMETER` is a built-in name or id, or the positive element id of a
+project, shared or global parameter definition. An edits file is RvtIO's: a
+JSON array of `{ "elementId", "parameterId", "value" }` (`"typeName"` in a
+family), with `null` to clear. Every edit of a batch must succeed or nothing
+is written. Numbers take units as Revit shows them (`"3000 mm"`, `"12 ft"`), parsed and formatted as .NET does.
 
-Each class/category restriction is RvtIO's: it is what RvtIO verified against
-Revit, and anything outside it is refused. The older
-`npm run rvt:project-info` and `npm run rvt:element-text` commands still work.
+| PARAMETER | Written on | Port of |
+| --- | --- | --- |
+| `ALL_MODEL_MARK`, `ALL_MODEL_INSTANCE_COMMENTS` | straight walls; family instances (Comments: door, window, furniture and generic-model instances) | `ParameterWriter` |
+| `ALL_MODEL_TYPE_MARK`, `ALL_MODEL_TYPE_COMMENTS`, `ALL_MODEL_DESCRIPTION`, `ALL_MODEL_MANUFACTURER`, `ALL_MODEL_MODEL`, `ALL_MODEL_URL`, `FIRE_RATING`, `ALL_MODEL_COST` | wall types and family types (Fire Rating: wall and door types) | `ParameterWriter`, `LoadedFamilyParameterWriter` |
+| `ALL_MODEL_IMAGE`, `ALL_MODEL_TYPE_IMAGE` | walls, rooms, door, window, furniture and generic-model instances; wall types. The value is the id of an image (imported or linked) or of a level, or -1 | `ImportedImageReference`, `LinkedImageReference` |
+| `PROJECT_NAME`, `PROJECT_NUMBER`, `PROJECT_ADDRESS`, `CLIENT_NAME`, `PROJECT_STATUS`, `PROJECT_ISSUE_DATE` | Project Information (element id 0 or its id) | `ParameterWriter` |
+| `DATUM_TEXT` | the name of a level, grid or multi-segment grid | `DatumNameWriter` |
+| `LEVEL_ELEV` | a level, moving the walls, openings and plan views that depend on it | `LevelElevationWriter`, `WallHeightWriter` |
+| `WALL_USER_HEIGHT_PARAM`, `WALL_BASE_OFFSET`, `WALL_TOP_OFFSET`, `WALL_BASE_CONSTRAINT`, `WALL_HEIGHT_TYPE` | straight walls and the rectangular openings they host, with joins, room bounding and opening warnings | `WallHeightWriter`, `WallOpening*`, `WallGeometryArchive` |
+| a project or shared parameter id | text, integer, Yes/No, number with units, currency, material and family-type values bound to the element's category; clearing a shared parameter that hides when empty | `UserParameterWriter`, `ParameterMeasurement`, `ProjectFamilyReference` |
+| a parameter declared inside a loaded family | the family's own value on a loaded family instance or type, with its formulas re-evaluated | `LoadedFamilyParameterWriter`, `FamilyFormulaPropagation`, `ParameterFormulaEvaluator` |
+| a global parameter id, as both ids | the global's value and every element value it drives | `GlobalParameterWriter` |
+| in an `.rfa`: a family parameter or supported built-in, by type name | the family type's value, with formulas and the `PartAtom` XML | `StandaloneFamilyParameterWriter` |
+
+Each owner, category and storage restriction is RvtIO's: it is what RvtIO
+verified against Revit, and anything outside it is refused. The older
+`npm run rvt:project-info` and `npm run rvt:element-text` commands, and the
+reading mode of `rvt:set-parameter`, still use Reviter's earlier writers and
+readers (`element-text.ts`, `user-parameter.ts`, `datum-name.ts`,
+`project-info.ts`); on every edit compared, they give the same bytes as the
+port.
 
 Every command:
 - Never changes the source.
 - Never replaces an existing file: it writes a temporary file and links it into
   place.
 - Refuses an output in another folder unless you pass `--allow-relocation`,
-  because a move changes where relative links resolve.
+  because a move changes where relative links resolve; linked images are
+  checked as RvtIO checks them.
 - Exits with code 3 and RvtIO's refusal code (`error [code]: message`) when the
   file or edit is outside what has been verified, and writes nothing when the
   value already matches.
@@ -66,83 +86,40 @@ Every command:
      signs its bytes.
    - The output is walked again, and must hold the same records in the same
      order with only the edited bodies changed.
-4. **Project Information** (`project-info.ts`). The field is stored twice, in
-   the `ProjectInfo` element record and in the `.project.xml` inside the
-   `ProjectInformation` ZIP. Both are changed together.
-   - **The record.** The record's class tag must be the schema's
-     `ProjectInfo`, and there must be exactly one such record in the project's
-     own block. The text fields are a table of
-     `[u32 count] count × ([i64 built-in id] [u32 n] [n UTF-16 units])`.
-     Exactly one offset must parse as a table holding the field. RvtIO finds
-     this table with a schema walk instead; this check is narrower.
-   - **The XML.** Exactly one `type="system"` XML element must hold the field,
-     and its text must equal the stored value. Only that text changes; the rest
-     of the XML and the ZIP entry's name, time, date and flags are kept.
-5. **Record walk** (`record-walker.ts`, ported from RvtIO's `WideBlockWalker`).
-   An element record is read field by field from the class schema in
-   `Formats/Latest`: the class chain's stored fields, base class first, then
-   every object an owned pointer queued, in queue order. A walk counts only when
-   it ends exactly at the end of the body. RvtIO's extensible-storage entity
-   schemas are not ported: a record holding an entity is read through its root
-   fields only, and the writers refuse it.
-6. **Mark, Comments and type identity** (`element-text.ts`, following
-   RvtIO's `ParameterWriter` and `LoadedFamilyParameterWriter`). Text values
-   live in the element's `m_pParamValueSetAString` store: a sorted array of
-   `(m_paramId, m_value)` rows. An existing value is replaced in place; a new
-   one is inserted at its sorted position and the count raised; an element
-   without a store gets one. The body is walked again and must read the new
-   value. The write is refused unless:
+4. **Project Information**. The field is stored twice, in the `ProjectInfo`
+   element record and in the `.project.xml` inside the `ProjectInformation`
+   ZIP, and both are changed together. Only the XML text changes; the ZIP
+   entry's name, time, date and flags are kept, where RvtIO writes .NET's
+   (the XML inside is identical).
+5. **Record walk** (`rvtio/wide-block-walker.ts`, a port of RvtIO's
+   `WideBlockWalker` with its extensible-storage entity schemas). An element
+   record is read field by field from the class schema in `Formats/Latest`:
+   the class chain's stored fields, base class first, then every object an
+   owned pointer queued, in queue order. A walk counts only when it ends
+   exactly at the end of the body.
+6. **Planning** (`rvtio/parameter-writer.ts` and the writers it calls). Each
+   edit is planned against the source plus the edits already planned in its
+   batch, as RvtIO does. The checks are RvtIO's, among them:
    - the element is in `Global/ElemTable` and has exactly one header and one
-     body record in the project's own block, and the header is in no design
-     option;
-   - the owner class and category are among those in the table above;
-   - the body walks exactly, with `Element.m_id` equal to the element id;
-   - it is no group member;
-   - every global-parameter association (`ParamIdPair` rows) is an ordinary one
-     to a global parameter of the project, and none controls this parameter
-     (`read-only-parameter` if one does);
-   - the parameter has at most one value row anywhere, in the text store;
-   - a first value needs a record without extensible-storage entities.
-
-   For a family instance or type, the family checks (`family-checks.ts`)
-   must also hold:
-   - an instance is top-level (`m_superInstanceId` -1);
-   - its master type, its effective type and its loaded family are unique;
-   - the family is not in place and has the element's category;
-   - the family does not declare its own value for the parameter;
-   - the instance, or the type and every type derived from its master, stores
-     the parameter only in its value sets.
-
-   Some families declare an identity field themselves and keep the value in
-   each type's own `FamilyParams` row instead of a value set. On a door,
-   window, furniture or generic-model type, that row is rewritten, and so is
-   the stored copy in each derived type, which must hold the same value. The
-   field must not be used by a family formula.
-7. **Datum names** (`datum-name.ts`, following RvtIO's `DatumNameWriter`).
-   The name is trimmed and must not be empty or hold any of
-   `` {}[]|;<>?`~\: `` or a tab or line break.
-   - Every `Level`, `Grid` and `GridChain` must walk exactly and have one
-     saved name: `DatumPlane.m_text`, or `GridChain.commonText` for a chain.
-   - No other level (for a level), or grid or chain (for a grid), may already
-     have the name.
-   - A grid inside a multi-segment grid is `read-only-parameter`.
-   - Renaming the multi-segment grid renames each member as well. Its member
-     map (`m_curveTagToGridsInChain`) must list exactly the grids that point to
-     it and share its name.
-   - Each renamed datum needs a main-model header in its own category and
-     partition, no group membership, and the association check above.
-8. **Project and shared parameters** (`user-parameter.ts`, following RvtIO's
-   `UserParameterWriter`).
-   - The definition (`ParamElemProject` or `ParamElemExternal`) must walk
-     exactly and not be read-only.
-   - Exactly one of its `ParamBinding`s must name the element's category, as
-     an instance binding for an instance and a type binding for a type.
-   - Values go into the value set of their storage: `ParamValueSetAString`
-     for text, `ParamValueSetInt` for integer and Yes/No.
-   - Integer values must lie within the definition's bounds; Yes/No takes 0
-     or 1.
-   - On a family instance or type, the parameter must be bound in the
-     project, and the family checks of step 6 apply.
+     body record in the project's own block, in no design option and no
+     group, and its body walks exactly;
+   - the owner class, category and parameter storage are ones RvtIO verified;
+   - global-parameter associations: a parameter a global drives is
+     `read-only-parameter`, except through the global itself;
+   - on a loaded family: the family checks of `LoadedFamilyParameterWriter`
+     (top-level instance, unique types and family, not in place, where the
+     family declares or stores the value, formulas that depend on it);
+   - numbers: units and ranges as `ParameterMeasurement` parses them, and a
+     change that formulas would not reproduce exactly is refused;
+   - walls and levels: the wall's constraints, joins, room bounding, hosted
+     openings and their cuts, dependent plan views, and the warnings Revit
+     keeps for openings. A change that needs Revit to regenerate geometry it
+     cannot reproduce is refused.
+   Value sets are rewritten in place, inserted at their sorted position, or
+   created; every changed body is walked again and must read the new value.
+   An edit that adds or removes warning elements also rewrites
+   `Global/ElemTable` and `Global/Latest` and adds or removes the elements'
+   partition records.
 
 The write is refused for workshared or cloud models, releases outside
 2020–2027, an element id width that doesn't match the release, a schema
@@ -196,52 +173,63 @@ Tests:
 
 ## Checked against RvtIO (2026-12-14)
 
-Each edit below was run through both RvtIO's `set-parameter` (commit
-`01b3a9e`) and Reviter. Every edit gave the same outcome, with the same
-refusal code where refused. Where both wrote, the changed streams and the
-changed partition records were byte-identical.
+Each edit below was run through RvtIO's `set-parameter`, `edit-parameters` or
+`set-family-parameter` (commit `01b3a9e`) and through Reviter. "Agree" means
+the same outcome and, for a refusal, the same code and message. Where both
+wrote, every changed partition record and every other changed stream was
+byte-identical, except the ProjectInformation ZIP wrapper described in step 4.
 
-| Writer | Model | Edits | Written by both | Not written by either | Disagreements |
-| --- | --- | --- | --- | --- | --- |
-| Mark, Comments on walls and family instances (22 categories) | RAC | 132 | 59 | 73 | 0 |
-| Type identity on wall and family types (11 categories) | RAC | 52 | 38 | 14 | 0 |
-| Type identity on wall and family types | School | 48 | 38 | 10 | 0 |
-| Datum names (levels, grids; duplicates, prohibited characters, unchanged) | RAC, School, Snowdon, UNBC | 49 | 28 | 21 (2 of them unchanged values) | 0 |
-| Project/shared parameters (room text, door text and Yes/No, refusals) | RAC, School, Snowdon | 27 | 18 | 9 | 0 |
+**The Autodesk sample models** (RAC, School, Snowdon, UNBC):
 
-The refusals include family instances in categories whose Comments RvtIO has
-not verified, group members, a Yes/No value of 2 or "yes", an area or a wall
-outside the parameter's bindings, a duplicate level name and a missing
-element.
+| Edits | Agree | Written by both |
+| --- | --- | --- |
+| Mark and Comments on walls and family instances (RAC) | 132 / 132 | 59 |
+| Type identity (RAC, School) | 100 / 100 | 76 |
+| Level and grid names (all four) | 49 / 49 | 28 |
+| Text, integer and Yes/No project and shared parameters (all four) | 28 / 28 | 18 |
+| Cost, numbers with units, shared parameters, Project Information, clearing, images, read-only parameters (all four) | 220 / 220 | 64 |
+| Numbers with units, Cost and images, a second selection (all four) | 353 / 353 | 79 |
+| Values declared inside loaded families (all four) | 186 / 186 | 106 |
+| Global parameters (Snowdon, the only sample with globals) | 33 / 33 | 0 |
+| Wall heights, offsets and constraints, and level elevations (all four) | 632 / 632 | 0 |
+| Linked images and outputs in another folder | 24 / 24 | — |
 
-Not covered by the samples: no sample has a multi-segment grid, so that path
-was not compared. The only bound parameters on owners RvtIO supports are room
-text parameters and School's door text and Yes/No parameters, so integer
-bounds other than 0–1 were checked only by the unit test.
+**Small test projects and families built by RvtIO's own test suite**
+(`tests/rvtio-synthetic-reference.test.ts`, which runs on every test run):
 
-`tests/rvt-write-reference.test.ts` replays 26 of these edits against
-`tests/fixtures/rvtio-write-reference.json`, which records RvtIO's outcome and
-the SHA-256 of every record it changed. Set `RVT_BENCHMARK_INPUTS` to the
-folder holding the sample models to run it.
+| Edits or batches | Agree | Written by both |
+| --- | --- | --- |
+| Wall heights, offsets, constraints and hosted openings (12 projects) | 296 / 296 | 78 |
+| Level elevations, with dependent walls, openings and plan views (8 projects) | 210 / 210 | 55 |
+| Global parameters, including the values they drive | 106 / 106 | 68 |
+| Project, shared and loaded-family parameters, with units, materials, family types and clearing | 196 / 196 | 121 |
+| Built-in parameters on family types and instances | 122 / 122 | 56 |
+| `.rfa` family-type parameters (97 families) | 97 / 97 | 56 |
+| Total | 1,027 / 1,027 | 434 |
 
-## Not yet written
+What this does and does not show:
+- On the sample models RvtIO refuses every wall-height, level-elevation and
+  global-parameter edit tried, so for those writers the sample models confirm
+  only the refusals. Their writes were compared on RvtIO's test projects
+  above, which are small but were built to exercise them.
+- The path that adds or removes opening-warning elements (and rewrites
+  `Global/ElemTable` and `Global/Latest`) is reached by no edit RvtIO writes
+  in either set: it was ported line by line but never compared.
+- No sample model binds a material or family-type parameter, and only plain
+  numbers and areas among the unit types could be written; materials, family
+  types, lengths, angles and slopes are covered only by RvtIO's test projects
+  and by the unit tests (`tests/rvtio-parameter-measurement.test.ts`, checked
+  against .NET on 32,836 values).
+- No sample has a multi-segment grid.
 
-These RvtIO operations are not ported yet; each needs its storage checks
-ported and compared against RvtIO's output before it is added:
-- **Numbers with units, Cost and Currency** (`ParameterMeasurement`,
-  `ParameterFormulaEvaluator.VerifyStableChange`), **materials** and **family
-  type references** (`ProjectFamilyReference`) in project and shared
-  parameters; **clearing** a shared parameter value.
-- **Values of parameters declared inside a loaded family**
-  (`LoadedFamilyParameterWriter.Plan`, with formula re-evaluation).
-- **Global parameters** (`GlobalParameterWriter`, which also updates every
-  element a global drives).
-- **Level elevation** (`LevelElevationWriter`). Moving a level also moves
-  dependent walls, openings, plan views and sketch planes, through
-  `WallHeightWriter`.
-- **Wall heights and openings** (`WallHeightWriter`, about 1,600 lines with
-  the opening and warning checks).
-- **Images** (`ALL_MODEL_IMAGE`, `ALL_MODEL_TYPE_IMAGE`).
-- **Family (`.rfa`) edits** (`StandaloneFamilyParameterWriter`).
-- `Global/*` stream rewrites and extensible-storage entity schemas in the
-  record walk.
+`tests/rvt-write-reference.test.ts` replays 26 of the sample-model edits
+through both Reviter's earlier writers and the port; set
+`RVT_BENCHMARK_INPUTS` to the folder holding the sample models to run it.
+
+## Not written
+
+As in RvtIO, everything outside the verified owners, categories and storage
+is refused rather than guessed. Beyond that, these are not ported:
+- RvtIO's downgrade, census, energy-analysis and legacy-conversion writers
+  (`Downgrade*`, `Legacy*`, `EnergyAnalysis*`), which are not parameter edits.
+- Editing a workshared or cloud model.
