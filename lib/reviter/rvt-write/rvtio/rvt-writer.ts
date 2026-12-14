@@ -9,19 +9,18 @@
  *
  * Differences: works on bytes, so the output is a patched copy of the source
  * compound file (every untouched stream and sector is kept, where RvtIO's
- * `ContainerRewriter` writes a new container); `BasicFileInfo` is read with
- * Reviter's parser; output-path checks (existing file, missing folder) are
+ * `ContainerRewriter` writes a new container); output-path checks (existing file, missing folder) are
  * left to the caller; without both paths the output is taken to be saved in
  * the source's folder. Not ported: `SaveAs`, `Rewrite` with paged-stream
  * edits, and `InspectCapabilities` as a public API.
  */
 
-import { parseBasicFileInfoProperties } from "../../basic-file-info.ts";
 import { patchCompoundFile, verifyPatchedCompoundFile } from "../cfb-patch.ts";
 import { verifyPages } from "../page-codec.ts";
 import { editPartition, PartitionFramingError, type PartitionOwnerAddition, type PartitionTags } from "../partition-stream.ts";
 import { RvtWriteRefused, type RvtWriteRefusalCode } from "../source.ts";
 import { builtInParameterId } from "./built-ins.ts";
+import * as BasicFileInfoReader from "./basic-file-info-reader.ts";
 import { dotnetTrim } from "./dotnet-number.ts";
 import * as ExternalReferenceRelocation from "./external-reference-relocation.ts";
 import { InvalidDataError, readPrefix } from "./paged-stream-codec.ts";
@@ -300,16 +299,13 @@ function inspectRoot(root: RvtRoot, sourcePath: string | null, inspectImageLinks
   checked: (path: string) => boolean = () => false): Inspection {
   const bfiBytes = root.tryOpenStream("BasicFileInfo");
   const hasBasicFileInfo = bfiBytes !== null;
-  const bfi = bfiBytes !== null ? parseBasicFileInfoProperties(bfiBytes) : null;
-  const properties = bfi?.properties ?? {};
-  const format = properties.Format !== undefined && /^[0-9]{4}$/.test(properties.Format) ? properties.Format
-    : bfi?.format !== undefined ? String(bfi.format) : undefined;
-  const savedRelease = SchemaRelease.saved(format);
-  const isWorkshared = parseWorksharingState(properties.Worksharing);
-  const isCloudModel = parseCloudModelState(properties.IsSingleUserCloudModel, properties["Central Model Path"]);
+  const bfi = bfiBytes !== null ? BasicFileInfoReader.parse(bfiBytes) : new Map<string, string>();
+  const savedRelease = SchemaRelease.saved(bfi.get("RevitVersion"));
+  const isWorkshared = parseWorksharingState(bfi.get("Worksharing"));
+  const isCloudModel = parseCloudModelState(bfi.get("IsSingleUserCloudModel"), bfi.get("Central Model Path"));
 
   const streamPaths = root.streamPaths();
-  const fileKind = detectFileKind(root, bfi?.lastSavePath ?? properties.LastSavePath ?? null, sourcePath);
+  const fileKind = detectFileKind(root, bfi.get("LastSavePath") ?? null, sourcePath);
   const partitionNumbers = streamPaths.map(partitionNumber).filter((n): n is number => n !== null).sort((a, b) => a - b);
 
   let parityFailure: Support | null = null;
