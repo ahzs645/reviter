@@ -118,11 +118,11 @@ function xmlUnescape(text: string): string {
   });
 }
 
-function xmlEscape(text: string): string {
+export function xmlEscape(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-type ZipEntry = {
+export type ZipEntry = {
   name: Uint8Array;
   versionMadeBy: number;
   versionNeeded: number;
@@ -135,7 +135,7 @@ type ZipEntry = {
 };
 
 /** The single entry of the ProjectInformation ZIP, with the header fields Revit wrote. */
-function readSingleEntryZip(zip: Uint8Array): ZipEntry {
+export function readSingleEntryZip(zip: Uint8Array): ZipEntry {
   const fail = (why: string): never => {
     throw new RvtWriteRefused("unverified-parameter-storage", `The ProjectInformation archive layout is unsupported: ${why}.`);
   };
@@ -178,7 +178,7 @@ function readSingleEntryZip(zip: Uint8Array): ZipEntry {
   };
 }
 
-function writeSingleEntryZip(entry: ZipEntry, data: Uint8Array): Uint8Array {
+export function writeSingleEntryZip(entry: ZipEntry, data: Uint8Array): Uint8Array {
   const compressed = deflateSync(data, { level: 9 });
   const crc = crc32(data);
   const n = entry.name.length;
@@ -232,7 +232,7 @@ function writeSingleEntryZip(entry: ZipEntry, data: Uint8Array): Uint8Array {
   return out;
 }
 
-function projectXmlField(xml: string, field: string): { start: number; end: number; text: string } {
+export function projectXmlField(xml: string, field: string): { start: number; end: number; text: string } {
   const pattern = new RegExp(`<${field}\\b([^>]*)>([^<]*)</${field}>`, "g");
   const matches = [...xml.matchAll(pattern)].filter((match) => /\btype="system"/.test(match[1]!));
   if (matches.length !== 1) {
