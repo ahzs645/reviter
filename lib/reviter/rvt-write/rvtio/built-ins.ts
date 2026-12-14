@@ -4986,9 +4986,35 @@ export function builtInParameterId(name: string): number | undefined {
   return Object.hasOwn(BuiltInParameter, name) ? BuiltInParameter[name as keyof typeof BuiltInParameter] : undefined;
 }
 
-/** The name of a built-in parameter id, for messages. Several names can share an id; the first declared is given. */
+/**
+ * The name .NET's `Enum.ToString` gives for each id that several `BuiltInParameter` names share. .NET picks by binary
+ * search over the sorted values, not by declaration order, so the choice is recorded here (read from RvtIO's own
+ * assembly) rather than derived.
+ */
+const SHARED_ID_NAMES: ReadonlyMap<number, string> = new Map([
+  [-1017021, "REBAR_BAR_ALLOWED_BAR_TYPES"],
+  [-1010003, "GENERIC_DEPTH"],
+  [-1007900, "ARC_WALL_CNTR_MRK_VISIBLE"],
+  [-1002002, "SYMBOL_FAMILY_NAME_PARAM"],
+  [-1002001, "SYMBOL_NAME_PARAM"],
+  [-1001405, "ALL_MODEL_TYPE_MARK"],
+  [-1001303, "FAMILY_WINDOW_INSET_PARAM"],
+  [-1001302, "FAMILY_THICKNESS_PARAM"],
+  [-1001301, "GENERIC_WIDTH"],
+  [-1001300, "FAMILY_HEIGHT_PARAM"],
+  [-1001211, "DOOR_OPERATION_TYPE"],
+  [-1001208, "CASEWORK_FINISH"],
+  [-1001207, "GENERIC_CONSTRUCTION_TYPE"],
+  [-1001206, "FIRE_RATING"],
+  [-1001205, "DOOR_COST"],
+  [-1001203, "DOOR_NUMBER"],
+]);
+
+/** The name of a built-in parameter id as RvtIO's messages give it (`BuiltInParameter.ToString()`), or the id. */
 export function builtInParameterName(id: number | bigint): string {
   const value = Number(id);
+  const shared = SHARED_ID_NAMES.get(value);
+  if (shared !== undefined) return shared;
   for (const [name, entry] of Object.entries(BuiltInParameter)) if (entry === value) return name;
   return String(id);
 }
