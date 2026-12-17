@@ -1,0 +1,186 @@
+.dwg-edit {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  color: #153648;
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  background: #f3f6f9;
+}
+.dwg-edit * {
+  box-sizing: border-box;
+}
+.dwg-edit :is(button, input:not([type='checkbox']), select, textarea) {
+  font: inherit;
+  border: 1px solid #c8d5dc;
+  background: white;
+  color: #163544;
+  padding: 8px 10px;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.dwg-edit :is(button, select) {
+  cursor: pointer;
+}
+.dwg-edit button:hover {
+  background: #eef6f5;
+}
+.dwg-edit button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+.dwg-edit :is(.de-primary, button[aria-pressed='true']) {
+  background: #075f55;
+  border-color: #075f55;
+  color: white;
+}
+.dwg-edit .de-primary:hover {
+  background: #024038;
+}
+.de-tools,
+.de-row,
+.de-switch,
+.de-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.de-tools {
+  grid-column: 1/-1;
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid #d5e0e7;
+}
+.de-space {
+  flex: 1;
+}
+.de-canvas {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  grid-area: 2/2;
+  background: #f7f9fb;
+}
+.de-canvas > svg {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  display: block;
+  user-select: none;
+}
+.de-canvas circle {
+  cursor: move;
+}
+.de-zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+}
+.de-zoom button {
+  box-shadow: 0 1px 4px #1431441c;
+  min-width: 38px;
+}
+.dwg-edit aside {
+  overflow-y: auto;
+  background: white;
+  border-right: 1px solid #d5e0e7;
+  padding: 16px 18px;
+  grid-area: 2/1;
+}
+.dwg-edit h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+.dwg-edit p {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: #475d69;
+}
+.dwg-edit p[role='status'] {
+  margin: 12px 0;
+  color: #075f55;
+  font-weight: 650;
+}
+.dwg-edit .de-hint {
+  padding: 12px;
+  background: #fff4df;
+  color: #754721;
+  border-radius: 6px;
+}
+.dwg-edit label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 13px 0;
+}
+.dwg-edit aside :is(select, input:not([type='checkbox']), textarea) {
+  display: block;
+  width: 100%;
+  font-weight: 400;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.dwg-edit textarea {
+  resize: vertical;
+}
+.dwg-edit .de-snap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 780px) {
+  .dwg-edit {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(175px, 44%) minmax(0, 1fr);
+    font-size: 12px;
+    overflow: auto;
+  }
+  .de-tools {
+    gap: 4px;
+    padding: 6px;
+  }
+  .de-tools select {
+    flex: 1;
+    min-width: 96px;
+  }
+  .de-space {
+    flex-basis: 100%;
+    height: 0;
+  }
+  .dwg-edit button,
+  .dwg-edit .de-tools select {
+    padding: 6px 8px;
+  }
+  .de-canvas {
+    grid-area: 2/1;
+  }
+  .dwg-edit aside {
+    grid-area: 3/1;
+    padding: 10px 12px;
+  }
+  .de-zoom {
+    right: 6px;
+    bottom: 6px;
+  }
+  .dwg-edit h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 780px) {
+  .de-canvas circle[data-corner] {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(1.85);
+  }
+  .de-canvas circle[data-pin] {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(1.55);
+  }
+}

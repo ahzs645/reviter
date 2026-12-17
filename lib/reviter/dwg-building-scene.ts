@@ -20,7 +20,7 @@ type DrawingFloor = {
 export type CadSceneFloor = {
  id:string;name:string;ordinal:number;alignmentStatus:string;
  walls:Float32Array;source:Float32Array;abstractSource:Float32Array;doors:Float32Array;treads:Float32Array;stairs:Float32Array;
- regions:{roomKey:string;title:string;shared:boolean;positions:Float32Array}[];
+ regions:{roomKey:string;title:string;shared:boolean;assumption?:string;positions:Float32Array}[];
  surfaces:{id:string;roomKey:string;title:string;positions:Float32Array;openingEdges:Float32Array;reason:string;remainingReview:string[]}[];
  doorSymbols:{id:string;handle:string;widthMetres:number;supportingWallHandles:string[];positions:Float32Array}[];
  bounds:[number,number,number,number];
@@ -28,6 +28,7 @@ export type CadSceneFloor = {
 export type CadBuildingScene = {
  code:string;floors:CadSceneFloor[];
  sourceSha256:string;geometrySha256:string;
+ reviewLinks?:{id:string;kind:'stairs'|'elevator';title:string;reason:string;fromFloorId:string;toFloorId:string;from:Point;to:Point}[];
  links:{id:string;fromFloorId:string;toFloorId:string;from:Point;to:Point;status:string;overlapRatio:number}[];
  assumptionWarnings:string[];
  assumedLinks:{id:string;family:string;fromFloorId:string;toFloorId:string;from:Point;to:Point;missingIntermediateOrdinals:number[];reason:string}[];

@@ -218,6 +218,7 @@ def build(package,out,recipe=None,interpret_building=None):
     if surface_hash:report['floorSurfacesSha256']=surface_hash;report['limits'].append('Source-bound reviewed floor comparisons protect confirmed open-to-below inner rings. Remaining perimeter and bridge floor need review.')
     shutil.copytree(package,out,ignore=shutil.ignore_patterns('*.zip'))
     if surface_text:
+        (out/'evidence').mkdir(exist_ok=True)
         if surface_file.exists():
             history=out/'evidence/floor-surface-history';history.mkdir(exist_ok=True)
             shutil.copy2(surface_file,history/(digest(surface_file)+'.json'))

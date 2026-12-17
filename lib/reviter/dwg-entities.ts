@@ -389,6 +389,18 @@ function polylineIsClosed(raw: RawEntity, type: string): boolean {
   return (flag & (type === "LWPOLYLINE" ? LWPOLYLINE_CLOSED_BIT : POLYLINE_CLOSED_BIT)) !== 0;
 }
 
+/**
+ * ELLIPSE stores its centre and major axis in world coordinates. The minor
+ * axis is normal × major. A downward normal therefore reverses the angular
+ * parameters about the major axis without reflecting the centre or major axis.
+ * Return a positive-Z sweep for both plan samples and the analytical DXF.
+ */
+export function planarEllipseParameters(raw: RawEntity) {
+  const start = radians(raw.startAngle) ?? 0;
+  const end = radians(raw.endAngle) ?? Math.PI * 2;
+  return ocsMirrored(raw) ? { start: -end, end: -start } : { start, end };
+}
+
 function readDwgEntity(raw: RawEntity): DwgEntity | null {
   const layer = typeof raw.layer === "string" ? raw.layer : "0";
   const type = typeof raw.type === "string" ? raw.type : "";
@@ -432,8 +444,7 @@ function readDwgEntity(raw: RawEntity): DwgEntity | null {
       // The DWG carries the minor/major ratio; a renderer that assumes a half
       // ratio draws every ellipse in the drawing at the wrong proportion.
       const axisRatio = number(raw.axisRatio) ?? number(raw.minorToMajorRatio) ?? 1;
-      const start = radians(raw.startAngle) ?? 0;
-      const end = radians(raw.endAngle) ?? Math.PI * 2;
+      const { start, end } = planarEllipseParameters(raw);
       const major = Math.hypot(majorAxis[0], majorAxis[1]);
       const rotation = Math.atan2(majorAxis[1], majorAxis[0]);
       const minor = major * axisRatio;
@@ -790,6 +801,8 @@ export function convertDwgEntities(
      * smaller than a campus survey can say so.
      */
     maxEntities?: number;
+    /** Optional provenance for derived plans, including expanded INSERTs. */
+    onSource?: (drawing: DwgEntity, source: RawEntity) => void;
   } = {},
 ): DwgEntity[] {
   const owner = options.ownerHandle;
@@ -821,7 +834,11 @@ export function convertDwgEntities(
     if (entity.type === "INSERT") {
       // Without block definitions the reference's linework cannot be drawn,
       // but the attribute values it carries are still real text in the file.
+      const start = out.length;
       expandInsert(entity, blocks, IDENTITY, 0, out, budget);
+      if (options.onSource) {
+        for (let i = start; i < out.length; i++) options.onSource(out[i]!, entity);
+      }
       if (budget.remaining <= 0) {
         takeEntitySlot(budget);
         break;
@@ -831,6 +848,7 @@ export function convertDwgEntities(
     const converted = convertDwgEntity(entity);
     if (!converted) continue;
     if (!takeEntitySlot(budget)) break;
+    options.onSource?.(converted, entity);
     out.push(converted);
   }
   return out;

@@ -90,6 +90,8 @@ export function cadRingsOverlapInterior(a:Point[][],b:Point[][]):boolean{
  for(const [p,q] of aa)for(const [r,s] of bb)if(opposite(orientation(p,r,s),orientation(q,r,s))&&opposite(orientation(r,p,q),orientation(s,p,q)))return true;
  // Coincident rings can overlap with all vertices on the boundary. Probe each
  // edge midpoint and a short normal offset, retaining the polygon's real holes.
- for(const [p,q] of aa){const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy);if(len<eps)continue;for(const sign of [-1,1]){const m:Point=[(p[0]+q[0])/2+sign*dy/len*eps*10,(p[1]+q[1])/2-sign*dx/len*eps*10];if(inside(m,a,aa)&&inside(m,b,bb))return true;}}
+ // Check the small obstacle first. Most probes miss it, avoiding a full
+ // scan of the same multi-thousand-edge floor for every floor segment.
+ for(const [p,q] of aa){const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy);if(len<eps)continue;for(const sign of [-1,1]){const m:Point=[(p[0]+q[0])/2+sign*dy/len*eps*10,(p[1]+q[1])/2-sign*dx/len*eps*10];if(inside(m,b,bb)&&inside(m,a,aa))return true;}}
  return false;
 }

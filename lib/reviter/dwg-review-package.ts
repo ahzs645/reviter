@@ -1,3 +1,4 @@
+import {cadEditContext,emptyCadEdits,validateCadEdits} from './dwg-review-edits.ts'
 import {validateCadCirculationReview,cadInterpretedGeometry,type CadCirculationReview} from './dwg-circulation-review.ts';
 import {validateCadStairAssumptions,type CadStairAssumptions} from './dwg-stair-assumptions.ts';
 import {validateCadFloorSurfaces,validateCadSurfacePaths,type CadFloorSurfaces} from './dwg-floor-surfaces.ts';
@@ -17,7 +18,7 @@ export function isCadReviewArchive(bytes: Uint8Array): boolean {
 /** Only source-bound JSON is imported. Never execute the package's HTML. */
 export async function readCadReviewPackage(bytes: Uint8Array) {
   if(bytes.byteLength>256*1024*1024) throw new Error("CAD ZIP exceeds 256 MB.");
-  const names=new Set(["checksums.json","geometry.json","floor-analysis.json","coverage-audit.json","intake.json","building-evidence.json","drawing-paths.json","stair-assumptions.json","floor-surfaces.json","circulation-review.json"]);
+  const names=new Set(["checksums.json","drawing-edits.json","geometry.json","floor-analysis.json","coverage-audit.json","intake.json","building-evidence.json","drawing-paths.json","stair-assumptions.json","floor-surfaces.json","circulation-review.json"]);
   let selectedBytes=0;
   const files=unzipSync(bytes,{filter:f=>{if(!names.has(f.name))return false;
     if((selectedBytes+=f.originalSize)>256*1024*1024||f.originalSize>160*1024*1024) throw new Error("CAD review file exceeds 160 MB.");return true;}});
@@ -37,6 +38,7 @@ export async function readCadReviewPackage(bytes: Uint8Array) {
     if(typeof f.name!=='string'||/[\\/]/.test(f.name))throw new Error('Invalid drawing filename.');return 'source/'+f.name;
   }));
   if(intake.conversionEvidence?.floorDxfSha256)sourceNames.add('stage/floorplans.dxf');
+  if(intake.conversionEvidence?.conversionSha256)sourceNames.add('stage/conversion.json');
   const evidence:CadBuildingEvidence|null=files['building-evidence.json']?read('building-evidence.json'):null;
   if(evidence){
     if(evidence.format!=='reviter-cad-building-evidence'||evidence.version!==1||evidence.sourceSha256!==geometry.sourceSha256||evidence.geometrySha256!==analysis.geometrySha256
@@ -54,6 +56,8 @@ export async function readCadReviewPackage(bytes: Uint8Array) {
   for(const d of evidence?.documents??[])if(!sources[d.path]||await digest(sources[d.path]!)!==d.sha256)throw new Error('Supporting document checksum changed: '+d.path);
   if(intake.conversionEvidence?.floorDxfSha256&&(!sources['stage/floorplans.dxf']||await digest(sources['stage/floorplans.dxf']!)!==intake.conversionEvidence.floorDxfSha256))
     throw new Error('Converted drawing checksum changed.');
+  if(intake.conversionEvidence?.conversionSha256&&(!sources['stage/conversion.json']||await digest(sources['stage/conversion.json']!)!==intake.conversionEvidence.conversionSha256))
+    throw new Error('Drawing provenance checksum changed.');
   if(!Array.isArray(geometry.floors)||!geometry.floors.length||geometry.floors.length>200||!Array.isArray(analysis.floors)
     ||new Set(geometry.floors.map((f:{id:string})=>f.id)).size!==geometry.floors.length
     ||geometry.floors.some((f:{id:string})=>!analysis.floors.some((r:{id:string})=>r.id===f.id)))throw new Error("Inconsistent CAD floor identities.");
@@ -66,5 +70,8 @@ export async function readCadReviewPackage(bytes: Uint8Array) {
   if(surfaces){if(!paths)throw new Error('Reviewed floor surfaces require regenerated path evidence.');validateCadSurfacePaths(surfaces,paths,await digest(files['floor-surfaces.json']!),geometry);}
   else if(paths?.floorSurfacesSha256)throw new Error('Drawing path surface evidence is missing.');
   const assumptions:CadStairAssumptions|null=files['stair-assumptions.json']?validateCadStairAssumptions(read('stair-assumptions.json'),geometry,analysis):null;
-  return {circulation,originalGeometry:geometry,surfaces,assumptions,paths,geometry:interpreted,analysis:analysis as ReturnType<typeof analyzeCadFloors>&{geometrySha256:string;sourceSha256:string},coverage:files['coverage-audit.json']?read('coverage-audit.json'):null,evidence};
+  const context=cadEditContext({sourceSha256:geometry.sourceSha256,geometrySha256:analysis.geometrySha256,
+    analysisSha256:manifest['floor-analysis.json'],pathsSha256:paths?manifest['drawing-paths.json']:null},interpreted,analysis,paths,surfaces);
+  const edits=files['drawing-edits.json']?validateCadEdits(read('drawing-edits.json'),context):emptyCadEdits(context);
+  return {context,edits,circulation,originalGeometry:geometry,surfaces,assumptions,paths,geometry:interpreted,analysis:analysis as ReturnType<typeof analyzeCadFloors>&{geometrySha256:string;sourceSha256:string},coverage:files['coverage-audit.json']?read('coverage-audit.json'):null,evidence};
 }

@@ -9,7 +9,6 @@ import { cadFloorAnalysisPreview } from "../lib/reviter/dwg-floor-analysis-view.
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
-const json = async (path: string) => JSON.parse(await readFile(path, "utf8"));
 async function run(command: string, args: string[]) {
   await new Promise<void>((done, fail) => {
     const process = spawn(command, args, { stdio: "inherit", cwd: root });
@@ -41,6 +40,9 @@ async function main() {
     boundFiles.push({ path: resolve(intakePath, "source", file.name), sha256: file.sha256 });
   }
   boundFiles.push({ path: resolve(reviewPath, "stage/floorplans.dxf"), sha256: intake.conversionEvidence.floorDxfSha256 });
+  if (intake.conversionEvidence.conversionSha256) {
+    boundFiles.push({ path: resolve(reviewPath, "stage/conversion.json"), sha256: intake.conversionEvidence.conversionSha256 });
+  }
   const checkBindings = async () => { for (const file of boundFiles) if (hash(await readFile(file.path)) !== file.sha256) throw new Error(`Source binding changed: ${file.path}`); };
   await checkBindings();
   const controlsBytes = options.has("--controls") ? await readFile(resolve(options.get("--controls")!)) : null;

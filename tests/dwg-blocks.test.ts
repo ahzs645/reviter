@@ -235,3 +235,23 @@ test("attributes of a block nested in a block move with the outer reference", ()
   assert.equal(number?.insert, "W1", "the model-space reference, not the one inside the block");
   assert.equal(number?.block, "WING");
 });
+
+test("export can trace expanded strokes to the owning INSERT and plain strokes to their own handle", () => {
+  const blocks = dwgBlockDefinitions(database({ DOOR: unitLine }));
+  const sources = new Map<object, unknown>();
+  const entities = convertDwgEntities([
+    { type: "INSERT", name: "DOOR", handle: "A", insertionPoint: { x: 5, y: 0 } },
+    { ...unitLine[0], handle: "B" },
+  ], { blocks, onSource: (entity, raw) => sources.set(entity, raw.handle) });
+  assert.deepEqual(entities.map(e => sources.get(e)), ["A", "B"]);
+});
+
+test("a negative Z ellipse retains its world centre and major axis and reverses the minor axis", () => {
+  const ellipse = { type: "ELLIPSE", center: { x: 10, y: 20 }, majorAxisEndPoint: { x: 0, y: 4 },
+    axisRatio: 0.5, startAngle: 0, endAngle: Math.PI / 2 };
+  const [up, down] = convertDwgEntities([ellipse, { ...ellipse, extrusionDirection: { x: 0, y: 0, z: -1 } }]);
+  assert.deepEqual(up!.points![0], [10, 24]);
+  assert.deepEqual(up!.points!.at(-1), [8, 20]);
+  assert.deepEqual(down!.points![0], [12, 20]);
+  assert.deepEqual(down!.points!.at(-1), [10, 24]);
+});

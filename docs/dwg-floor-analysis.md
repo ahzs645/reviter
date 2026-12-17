@@ -1,5 +1,7 @@
 # Source-bound DWG floor analysis
 
+Starting from an original attributed drawing? Follow [From an attributed DWG to a local floor review](dwg-import.md).
+
 Run `npm run cad:analyze` to reproduce the room/door/stair analysis developed in the separate OpenIndoorMaps CAD preview, using Reviter's current guarded door recognizer and floor-reference fitter. The output remains a separate drawing review package. It does not merge into the native model, create floor stops, assign access or generate routes.
 
 ## Input and command
